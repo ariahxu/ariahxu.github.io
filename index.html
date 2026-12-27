@@ -3,22 +3,21 @@
 <title>Aria Xu</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="description" content="Aria Xu, student at Troy High School: robotics, CAD and swimming.">
-<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the Troy Rex team and its CAD on a compact four-motor Mecanum robot, swims for school and club, and loves R&amp;B music. Ocean and ink-wash themed: misty mountains, blossom and a sunlit sea at the top, watercolor whales below, with each section its own wave, growing deeper down to a kelp-covered sea floor. Links to SwimCloud, Instagram, GitHub and LinkedIn.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0a3045;--w1:#0f6680;--w2:#0b4c6b;--wm:#0a405e;--w3:#083552;--w4:#042031;--soft:#cbe4ea;--foam:#f2fafa;--coral:#ffa68c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--w4)}
-body{margin:0;background:var(--w1);color:var(--foam);font:17px/1.7 Mulish,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(56px,9vw,116px);line-height:1}h2{font-size:clamp(36px,4.6vw,56px)}h3{font-size:clamp(25px,2.6vw,32px)}
+body{margin:0;background:var(--w1);color:var(--foam);font:19px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(68px,10.5vw,136px);line-height:.95;letter-spacing:-.015em}h2{font-size:clamp(42px,5.4vw,66px)}h3{font-size:clamp(29px,3vw,37px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:6px}a:hover{text-decoration-color:var(--coral);text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 .in{width:min(1140px,100% - 48px);margin-inline:auto}
 .hero{position:relative;height:min(860px,100vh);min-height:640px;color:var(--ink);background:#dbe7e4;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .in{position:relative}
-nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline}
-.hi{margin-top:clamp(36px,9vh,96px)}.hi p{margin-top:20px;font-size:clamp(18px,1.7vw,21px);line-height:1.55;max-width:34ch}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:18px;text-decoration:none}nav a:hover{text-decoration:underline}
+.hi{margin-top:clamp(36px,9vh,96px)}.hi p{margin-top:20px;font-size:clamp(20px,1.9vw,24px);line-height:1.45;max-width:36ch}
 .hero .blossom{position:absolute;top:0;right:0;width:clamp(210px,40vw,600px);height:auto;pointer-events:none}.mark img{display:block;width:44px;height:44px}
 .whale{position:absolute;right:5%;bottom:calc(var(--crest)*.62);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
 .pool{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}.pool img{position:absolute;inset:0;width:100%;height:100%}.pool img:first-child{inset:-6%;width:112%;height:112%}
@@ -27,28 +26,28 @@ nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;a
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
 :root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(28px,4vw,60px)}section{padding-bottom:calc(var(--crest) + clamp(48px,6vw,90px))}
 .wave{position:absolute;left:0;top:calc(var(--crest)*-1);width:100%;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}.in{position:relative}
-#robot{background:var(--w1);padding-top:clamp(40px,5vw,72px)}#swim{background:var(--w2)}#music{background:var(--wm)}#music p{font-size:clamp(18px,1.7vw,21px)}#skills{background:var(--w3)}footer{background:var(--w4);padding-bottom:0}
+#robot{background:var(--w1);padding-top:clamp(40px,5vw,72px)}#swim{background:var(--w2)}#music{background:var(--wm)}#music p{font-size:clamp(20px,1.9vw,24px)}#skills{background:var(--w3)}footer{background:var(--w4);padding-bottom:0}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
 .two p{margin-top:20px;color:var(--soft);max-width:58ch}.two svg{display:block;width:100%;max-width:480px;margin-inline:auto}
 figcaption{text-align:center;font-size:14px;color:var(--soft)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px)}.facts p{margin-top:10px;color:var(--soft);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px)}.facts p{margin-top:8px;color:var(--soft);font-size:18px}
 .links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center;font-weight:600}
 .lanes{margin-top:44px}.lanes div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-bottom:26px}.lanes h3{flex:1}.plate{display:grid;place-items:center;width:168px;height:104px;border-radius:18px;background:#fff}.plate img{display:block;width:140px;height:auto}.plate .seal{width:92px}.seal{border-radius:50%}
-.logos{display:flex;align-items:center;gap:20px;width:fit-content;margin-top:22px;padding:8px 20px 8px 10px;border-radius:50px;background:#ffffffe0}.logos a{display:block}.logos img{display:block;height:64px;width:auto}.logos a,.plate{transition:transform .2s}.logos a:hover,.plate:hover{transform:translateY(-3px)}.logos .seal{height:76px}.lanes p{font-size:18px;color:var(--soft)}
+.logos{display:flex;align-items:center;gap:20px;width:fit-content;margin-top:22px;padding:8px 20px 8px 10px;border-radius:50px;background:#ffffffe0}.logos a{display:block}.logos img{display:block;height:64px;width:auto}.logos a,.plate{transition:transform .2s}.logos a:hover,.plate:hover{transform:translateY(-3px)}.logos .seal{height:76px}.lanes p{font-size:20px;color:var(--soft)}
 .lanes div::before,.lanes::after{content:"";display:block;width:100%;height:8px;background:radial-gradient(circle,var(--coral) 3px,#0000 3.6px) 0 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 14px 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 28px 0/42px 8px}
 .lanes div::before{margin-bottom:20px}
-.sk{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px clamp(36px,5vw,72px);margin:36px 0 0;padding:0;list-style:none;font:clamp(34px,4.4vw,56px)/1.25 Marcellus,Georgia,serif;color:#a9dbe4}
+.sk{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px clamp(36px,5vw,72px);margin:36px 0 0;padding:0;list-style:none;font:600 clamp(40px,5vw,64px)/1.2 "Cormorant Garamond",Georgia,serif;color:#a9dbe4}
 .two #sound{max-width:none}.deck{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:8px;min-height:104px}.deck iframe{display:block;border:0;border-radius:12px}
-button{font:600 15px Mulish,system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 #cd{width:104px;height:104px;border-radius:50%;box-shadow:0 8px 22px #03192780}
 .disc{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--wm) 0 8%,#f2fafa 8.6% 12%,var(--coral) 12.6% 31%,#f2fafa 31.6% 33.5%,#0000 34.2%),repeating-radial-gradient(circle,#ffffff26 0 1px,#0000 1px 4px),conic-gradient(#e9f5f7,#8fcfdc 40deg,#f7fbfb 75deg,#ffd3c4 110deg,#dceff3 150deg,#7fc0d0 215deg,#f7fbfb 250deg,#c9d8f0 295deg,#e9f5f7);animation:spin 3.2s linear infinite paused}
 #cd[aria-pressed=true] .disc{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
-.say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:15px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-footer .links a{font-size:19px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
+.say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:17px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes p{align-self:start;font-size:16px}.logos .seal{height:62px}.logos img{height:52px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
-@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:24px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.5)}nav a{font-size:15px}}
+@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:24px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.5)}nav a{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc{animation:none}.logos a,.plate{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
@@ -67,7 +66,7 @@ footer .links a{font-size:19px}.floor{display:block;width:100%;height:clamp(150p
 <p>I led the CAD on this Mecanum-wheeled robot, working with the Troy Rex high school robotics team. Its wheels let it drive sideways as well as forward and back.</p>
 <p>It builds on work by the team’s mentor, Jinming Xu, to adapt Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
 <div class="links"><a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch the robot</a><a href="https://jinming-xu.github.io/projects.html#projects-robotics">Read the project page</a></div></div>
-<figure id="bot"><svg viewBox="20 10 480 440" role="img" aria-label="Simplified top view of the robot: four Mecanum wheels, a motor board, a Jetson and a depth camera" font-family="Mulish,sans-serif" font-size="18" font-weight="600" text-anchor="middle"><defs><clipPath id="w"><rect width="62" height="132" rx="16"/></clipPath></defs>
+<figure id="bot"><svg viewBox="20 10 480 440" role="img" aria-label="Simplified top view of the robot: four Mecanum wheels, a motor board, a Jetson and a depth camera" font-family="Alegreya Sans,sans-serif" font-size="18" font-weight="600" text-anchor="middle"><defs><clipPath id="w"><rect width="62" height="132" rx="16"/></clipPath></defs>
 <rect x="120" y="50" width="280" height="376" rx="36" fill="#f2fafa"/><path d="M120 390V390A36 36 0 0 0 156 426H364A36 36 0 0 0 400 390V378A36 36 0 0 1 364 414H156A36 36 0 0 1 120 378Z" fill="#a9cfd8"/><g id="wheels"></g>
 <rect x="180" y="28" width="160" height="40" rx="20" fill="#07324a"/><g fill="#a9dbe4"><circle cx="212" cy="48" r="9"/><circle cx="260" cy="48" r="9"/><circle cx="308" cy="48" r="9"/></g><text x="260" y="97" fill="#0a3045">Depth camera</text>
 <rect x="190" y="116" width="140" height="92" rx="14" fill="#ffa68c"/><text x="260" y="168" fill="#0a3045">Jetson</text>
