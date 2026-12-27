@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aria Xu</title>
-<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, plus a swimming section, with links to SwimCloud, GitHub and LinkedIn. Light aqua, deep ocean blue and coral, with a large top-view drawing of the robot.">
+<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, plus a swimming section, with links to SwimCloud, GitHub and LinkedIn. Deep ocean blue with light aqua and coral, and a large top-view drawing of the robot.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#081c26);--ink:light-dark(#0c2836,#f0f9fb);--soft:light-dark(#40596a,#afc8d3);--line:light-dark(#cfe0e6,#25485a);--main:#86dbe8;--dark:#0c2836;--red:#d63e1f;--fit:#0b6fa8}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#081c26);--ink:light-dark(#0c2836,#f0f9fb);--soft:light-dark(#40596a,#afc8d3);--line:light-dark(#cfe0e6,#25485a);--main:#0a3d62;--aqua:#86dbe8;--dark:#0c2836;--red:#d63e1f;--fit:#0b6fa8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,figure{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:20px;line-height:1.25}
-a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #ff7a5c;outline-offset:3px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,20px,calc(50vw - 620px))}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,94vh);background:var(--main);color:var(--dark)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,94vh);background:var(--main);color:#fff}
 .txt{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:20px clamp(20px,4vw,56px) 40px max(20px,5vw,calc(50vw - 620px))}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
 .txt p{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:30ch;margin-top:20px}
-.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;background:var(--dark)}.shot svg{width:100%;max-width:600px;max-height:660px}.shot figcaption{color:#b5d0db;font-size:15px}
+.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;background:var(--aqua)}.shot svg{width:100%;max-width:600px;max-height:660px}.shot figcaption{color:var(--dark);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:32px}
 .two p{max-width:62ch;margin-top:8px;color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding:0;list-style:none}.steps li{border-top:2px solid var(--ink);padding-top:14px}.steps b{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}.steps p{margin-top:6px;color:var(--soft);font-size:16px}
@@ -25,7 +25,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:flex;align-items:center
 .lanes div{padding:28px 0;border-top:10px solid;border-image:repeating-linear-gradient(90deg,#ff7a5c 0 28px,#fff 28px 56px) 10;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px}.lanes h3{font-size:clamp(26px,3vw,36px);font-weight:800}.lanes p{font-size:19px}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}.links a{min-height:44px;display:flex;align-items:center;font-weight:700}
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}.skills h3{font-size:clamp(26px,3vw,36px);font-weight:800}.skills p{color:var(--soft);margin-top:6px}
-footer{background:var(--main);color:var(--dark)}footer .links{margin-top:14px}footer .links a{font-size:20px}
+footer{background:var(--main);color:#fff}footer .links{margin-top:14px}footer .links a{font-size:20px}
 @media(max-width:760px){.two,.steps,.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding-bottom:32px;gap:36px}.shot{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
