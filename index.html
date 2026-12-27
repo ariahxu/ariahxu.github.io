@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aria Xu</title>
-<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, with links to GitHub and LinkedIn. Bright yellow and near-black, with a large top-view drawing of the robot.">
+<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, plus a swimming section, with links to GitHub and LinkedIn. Bright yellow and near-black, with a large top-view drawing of the robot.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15180f);--ink:light-dark(#171a10,#f3f5e6);--soft:light-dark(#4d5143,#bfc4ae);--line:light-dark(#d9dccb,#3a3f2d);--ball:#d8ee3a;--dark:#171a10;--red:#e3211c;--fit:#0a7d32}
@@ -21,6 +21,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:flex;align-items:center
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:32px}
 .two p{max-width:62ch;margin-top:8px;color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding:0;list-style:none}.steps li{border-top:2px solid var(--ink);padding-top:14px}.steps b{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}.steps p{margin-top:6px;color:var(--soft);font-size:16px}
+.swim{background:#0b6fa8;color:#fff}.lanes{margin-top:32px;border-bottom:10px solid;border-image:repeating-linear-gradient(90deg,#d8ee3a 0 28px,#fff 28px 56px) 10}
+.lanes div{padding:28px 0;border-top:10px solid;border-image:repeating-linear-gradient(90deg,#d8ee3a 0 28px,#fff 28px 56px) 10;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px}.lanes h3{font-size:clamp(26px,3vw,36px);font-weight:800}.lanes p{font-size:19px}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}.links a{min-height:44px;display:flex;align-items:center;font-weight:700}
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}.skills h3{font-size:clamp(26px,3vw,36px);font-weight:800}.skills p{color:var(--soft);margin-top:6px}
 footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}footer .links a{font-size:20px}
@@ -29,8 +31,8 @@ footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}fo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="hero"><div class="txt">
-<nav aria-label="Main"><a href="#robot">Robot</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led the CAD for a compact four-motor robot.</p></div></div>
+<nav aria-label="Main"><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led the CAD for a compact four-motor robot, and I swim for my school and club.</p></div></div>
 <figure class="shot"><svg viewBox="0 0 520 470" role="img" aria-label="Simplified top view of the robot: four Mecanum wheels, a motor board, a Jetson and a depth camera" font-family="Schibsted Grotesk,sans-serif" font-size="19" font-weight="700" text-anchor="middle"><defs><clipPath id="w"><rect width="70" height="140" rx="12"/></clipPath></defs>
 <rect x="120" y="50" width="280" height="380" rx="18" fill="#8d9478"/><rect x="120" y="50" width="280" height="370" rx="18" fill="#c9cfb4"/><g id="wheels"></g>
 <rect x="175" y="26" width="170" height="44" rx="22" fill="#f3f5e6"/><circle cx="205" cy="48" r="11" fill="#171a10"/><circle cx="260" cy="48" r="11" fill="#171a10"/><circle cx="315" cy="48" r="11" fill="#171a10"/><text x="260" y="98" fill="#171a10">Depth camera</text>
@@ -42,6 +44,7 @@ footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}fo
 <div><h3>The project</h3><p>Led by Jinming Xu, who mentors the team, it adapts Infineon’s IMR reference platform to the tight packaging of competition robotics. An NVIDIA Jetson handles computing, and an Intel RealSense camera provides color and depth.</p></div></div>
 <ul class="steps"><li><b>4 motors</b><p>One redesigned board carries four motor controllers, replacing two boards.</p></li><li><b>About 50% smaller</b><p>Combining the boards cuts the footprint they need by about half.</p></li><li><b>8 mm grid</b><p>Six mounting holes match FIRST U-channels, so the board bolts straight into competition structures.</p></li></ul>
 <div class="links"><a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch the robot</a><a href="https://jinming-xu.github.io/projects.html#projects-robotics">Read the project page</a></div></section>
+<section class="band swim" id="swim"><h2>Swimming</h2><div class="lanes"><div><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div></section>
 <section class="band" id="skills"><h2>Skills</h2><div class="skills"><div><h3>CAD</h3><p>Led the CAD on the four-motor robot.</p></div><div><h3>Robotics</h3><p>Worked with the Troy Rex team.</p></div><div><h3>Python</h3><p>Programming.</p></div><div><h3>ROS</h3><p>Robot Operating System, the open-source framework for robot software.</p></div></div></section>
 </main>
 <footer class="band" id="contact"><h2>Get in touch</h2><div class="links"><a href="https://github.com/ariahxu">ariahxu on GitHub</a><a href="https://www.linkedin.com/in/aria-xu-753972425/">Aria Xu on LinkedIn</a></div></footer>
