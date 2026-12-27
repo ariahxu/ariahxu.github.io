@@ -5,9 +5,9 @@
 <meta name="description" content="Aria Xu, student at Troy High School: robotics, CAD and swimming.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0a3045;--w1:#0f6680;--w2:#0b4c6b;--wm:#0a405e;--w3:#083552;--w4:#042031;--soft:#cbe4ea;--foam:#f2fafa;--coral:#ffa68c}
+:root{color-scheme:light;--ink:#0a3045;--w1:#0f6680;--w2:#0b4c6b;--wm:#0a405e;--w3:#083552;--w4:#042031;--soft:#d8ecf0;--foam:#f2fafa;--coral:#ffa68c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:var(--w4)}
+html{scroll-behavior:smooth;background:#03182a}
 body{margin:0;background:var(--w1);color:var(--foam);font:19px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(68px,10.5vw,136px);line-height:.95;letter-spacing:-.015em}h2{font-size:clamp(42px,5.4vw,66px)}h3{font-size:clamp(29px,3vw,37px)}
@@ -19,14 +19,19 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:6px}a:hover{
 nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:18px;text-decoration:none}nav a:hover{text-decoration:underline}
 .hi{margin-top:clamp(36px,9vh,96px)}.hi p{margin-top:20px;font-size:clamp(20px,1.9vw,24px);line-height:1.45;max-width:36ch}
 .hero .blossom{position:absolute;top:0;right:0;width:clamp(210px,40vw,600px);height:auto;pointer-events:none}.mark img{display:block;width:44px;height:44px}
-.whale{position:absolute;right:5%;bottom:calc(var(--crest)*.62);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
+.whale{position:absolute;right:5%;bottom:clamp(-90px,-5vw,-20px);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
 .pool{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}.pool img{position:absolute;inset:0;width:100%;height:100%}.pool img:first-child{inset:-6%;width:112%;height:112%}
 .turtle{position:absolute;right:max(24px,calc(50% - 540px));top:clamp(56px,7vw,100px);width:clamp(104px,18vw,220px);height:auto;overflow:visible}
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-:root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(28px,4vw,60px)}section{padding-bottom:calc(var(--crest) + clamp(48px,6vw,90px))}
-.wave{position:absolute;left:0;top:calc(var(--crest)*-1);width:100%;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}.in{position:relative}
-#robot{background:var(--w1);padding-top:clamp(40px,5vw,72px)}#swim{background:var(--w2)}#music{background:var(--wm)}#music p{font-size:clamp(20px,1.9vw,24px)}#skills{background:var(--w3)}footer{background:var(--w4);padding-bottom:0}
+section,footer{position:relative;padding-block:clamp(60px,8vw,120px)}
+.in{position:relative}
+#robot{padding-top:clamp(40px,5vw,72px)}#music .two p{font-size:clamp(20px,1.9vw,24px)}footer{padding-bottom:0}
+.sea{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#0f6680,#0d6079 14%,#0b526d 32%,#09415c 50%,#073049 66%,#052338 82%,#03182a)}
+.ray{position:absolute;z-index:-1;top:0;left:-6%;width:112%;height:clamp(1500px,150vw,2300px);pointer-events:none;transform-origin:70% -300px;animation:sway 19s ease-in-out infinite alternate}.ray.b{animation-duration:27s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-2.2deg);opacity:.65}to{transform:rotate(2.2deg);opacity:1}}
+.zone{display:flex;align-items:center;gap:18px;margin-bottom:clamp(36px,5vw,64px);font-size:18px;color:var(--soft)}.zone::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffffff50,#fff0)}.zone b{font:600 24px "Cormorant Garamond",Georgia,serif;color:var(--foam)}
+#motes i{position:absolute;z-index:-1;border-radius:50%;background:#9fe6ea;animation:glow 7s ease-in-out infinite alternate}@keyframes glow{from{opacity:.08}to{opacity:.6}}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
 .two p{margin-top:20px;color:var(--soft);max-width:58ch}.two svg{display:block;width:100%;max-width:480px;margin-inline:auto}
 .cad{display:block;max-width:480px;margin-inline:auto;border-radius:36px;transition:transform .25s}.cad:hover{transform:scale(1.03)}figcaption{text-align:center;font-size:14px;color:var(--soft)}
@@ -34,7 +39,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;a
 .code{grid-template-columns:1fr 1fr;padding-top:clamp(32px,4vw,52px);border-top:1px solid #ffffff40}.code .links{margin-top:8px}
 .links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center;font-weight:600}
 .lanes{margin-top:44px}.lanes div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-bottom:26px}.lanes h3{flex:1}.plate{display:grid;place-items:center;width:168px;height:104px;border-radius:18px;background:#fff}.plate img{display:block;width:140px;height:auto}.plate .seal{width:92px}.seal{border-radius:50%}
-.logos{display:flex;align-items:center;gap:20px;width:fit-content;margin-top:22px;padding:8px 20px 8px 10px;border-radius:50px;background:#ffffffe0}.logos a{display:block}.logos img{display:block;height:64px;width:auto}.logos a,.plate{transition:transform .2s}.logos a:hover,.plate:hover{transform:translateY(-3px)}.logos .seal{height:76px}.lanes p{font-size:20px;color:var(--soft)}
+
 .lanes div::before,.lanes::after{content:"";display:block;width:100%;height:8px;background:radial-gradient(circle,var(--coral) 3px,#0000 3.6px) 0 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 14px 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 28px 0/42px 8px}
 .lanes div::before{margin-bottom:20px}
 .sk{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px clamp(36px,5vw,72px);margin:36px 0 0;padding:0;list-style:none;font:600 clamp(40px,5vw,64px)/1.2 "Cormorant Garamond",Georgia,serif;color:#a9dbe4}
@@ -46,10 +51,10 @@ button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;backgrou
 .say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:17px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes p{align-self:start;font-size:16px}.logos .seal{height:62px}.logos img{height:52px}}
+@media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes p{align-self:start;font-size:16px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
-@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:24px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.5)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc{animation:none}.logos a,.plate,.cad{transition:none}}
+@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:24px}.whale{right:-6px;width:180px;bottom:-34px}nav a{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,#motes i{animation:none}#motes i{opacity:.35}.plate,.cad{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
@@ -61,9 +66,10 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <g data-k=".28"><g class="drift b"><rect x="-120" y="946" width="1680" height="900" fill="#1f7690"/><image href="art/wave-2.webp" x="-120" y="648" width="1680" height="300"/></g></g>
 <g data-k=".42"><g class="drift"><rect x="-120" y="1020" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="722" width="1680" height="300"/></g></g></svg>
 <img class="blossom" src="art/blossom.webp" width="1000" height="760" alt=""><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p><div class="logos"><a href="https://www.instagram.com/troycoltswimdive/"><img class="seal" src="troy-high.png" width="447" height="447" alt="Troy High swim and dive on Instagram"></a><a href="https://www.instagram.com/lifetimemichiganswimteam/"><img src="life-time-swim.png" width="700" height="335" alt="Life Time Michigan swim team on Instagram"></a></div></div></div></header>
+<div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
+<div class="sea"><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt=""><div id="motes" aria-hidden="true"></div>
 <main>
-<section id="robot"><div class="in"><div class="two"><div><h2>A compact <span style="white-space:nowrap">four-motor</span> robot</h2>
+<section id="robot"><div class="in"><p class="zone"><b>Sunlight zone</b> 0 to 200 m</p><div class="two"><div><h2>A compact <span style="white-space:nowrap">four-motor</span> robot</h2>
 <p>I led the CAD on this Mecanum-wheeled robot, working with the Troy Rex high school robotics team. Its wheels let it drive sideways as well as forward and back.</p>
 <p>It builds on work by the team’s mentor, Jinming Xu, to adapt Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
 <div class="links"><a href="https://github.com/robofest-troy/CAD_files">View the CAD files</a><a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch the robot</a><a href="https://jinming-xu.github.io/projects.html#projects-robotics">Read the project page</a></div></div>
@@ -75,20 +81,19 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <figcaption>Click the robot to open its CAD files. Simplified top view, not to scale.</figcaption></figure></div>
 <div class="facts"><div><h3>Four motors</h3><p>One redesigned board carries four motor controllers, replacing two boards.</p></div><div><h3>Half the footprint</h3><p>Combining the boards cuts the space they need by about 50%.</p></div><div><h3>8 mm grid</h3><p>Six mounting holes match FIRST U-channels, so the board bolts straight into competition structures.</p></div></div>
 <div class="facts code"><div><h3>Messages over CAN bus</h3><p>I also used CAN bus to send messages to my robot. It’s the same kind of network cars use to connect their electronics.</p><div class="links"><a href="https://github.com/robofest-troy/sending_our_own_CAN_messages">See the CAN code</a></div></div><div><h3>Driving with ROS 2</h3><p>An example of my ROS work: a ROS 2 package for driving a robot on Mecanum wheels.</p><div class="links"><a href="https://github.com/robofest-troy/meccanum_drv_ros2">See the ROS 2 code</a></div></div></div></div></section>
-<section id="swim"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-swim.webp" width="2000" height="330" alt="">
+<section id="swim">
 <img class="whale" id="whale" src="art/whale.webp" width="860" height="460" alt="" loading="lazy"><div class="in"><h2>Swimming</h2><div class="lanes"><div><a class="plate" href="https://www.instagram.com/troycoltswimdive/" aria-label="Troy High swim and dive on Instagram"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></a><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><a class="plate" href="https://www.instagram.com/lifetimemichiganswimteam/" aria-label="Life Time Michigan swim team on Instagram"><img src="life-time-swim.png" width="700" height="335" alt=""></a><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div>
 <div class="links"><a href="https://www.swimcloud.com/swimmer/1835180/">See my times on SwimCloud</a></div></div></section>
-<section id="music"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-music.webp" width="2000" height="330" alt="">
-<div class="in two"><div><h2>Music</h2><p>R&amp;B is the music I love most, with plenty of K-pop in the mix. Now and then I drift into other genres, and I’m always open to hearing something new.</p></div>
+<section id="music"><div class="in"><p class="zone"><b>Twilight zone</b> 200 to 1,000 m</p><div class="two"><div><h2>Music</h2><p>R&amp;B is the music I love most, with plenty of K-pop in the mix. Now and then I drift into other genres, and I’m always open to hearing something new.</p></div>
 <div><svg id="sound" viewBox="0 0 480 200" fill="none" stroke-linecap="round" aria-hidden="true"></svg>
 <div class="deck"><button id="cd" aria-label="Play music" aria-pressed="false"><span class="disc"></span></button><div><div id="player"></div></div></div>
-<div class="say"><span id="say" role="status">Tap the CD for a song from my playlist</span><button id="next">Next song</button></div></div></div></section>
-<section id="skills"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-skills.webp" width="2000" height="330" alt="">
+<div class="say"><span id="say" role="status">Tap the CD for a song from my playlist</span><button id="next">Next song</button></div></div></div></div></section>
+<section id="skills">
 <div class="in two"><div><h2>Skills</h2><ul class="sk"><li>CAD</li><li>Robotics</li><li>Python</li><li>ROS</li></ul></div><div class="pool"><img src="art/light.webp" width="900" height="900" alt="" loading="lazy"><img id="ring" src="art/whales.webp" width="1200" height="1200" alt="Watercolor whales circling a pool of light" loading="lazy"></div></div></section>
 </main>
-<footer id="contact"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-contact.webp" width="2000" height="330" alt="">
+<footer id="contact">
 <svg class="turtle" id="turtle" viewBox="0 0 240 200" aria-hidden="true"><g transform="rotate(-24 120 100)" stroke-linecap="round" stroke-linejoin="round"><g fill="#6fb7c4"><path d="M150 62C158 34 184 14 214 16C206 40 190 62 166 78Z"/><path d="M150 138C160 164 182 182 210 184C206 160 190 138 166 122Z"/><path d="M66 70C50 56 34 52 18 56C24 72 42 84 62 88Z"/><path d="M66 130C50 144 34 148 18 144C24 128 42 116 62 112Z"/><path d="M172 84C190 76 214 82 220 100C214 118 190 124 172 116Z"/></g><g fill="#0a3045"><circle cx="207" cy="92" r="3"/><circle cx="207" cy="108" r="3"/></g><path d="M52 100C54 66 88 48 122 50C156 52 180 74 182 100C180 126 156 148 122 150C88 152 54 134 52 100Z" fill="#1b6f8d"/><path d="M66 100C68 74 94 61 122 62C149 64 168 80 170 100C168 120 149 136 122 138C94 139 68 126 66 100Z" fill="#2f8fa9"/><path d="M96 100L108 80H134L146 100L134 120H108ZM108 80L98 64M134 80L144 66M146 100H169M134 120L144 134M108 120L98 136M96 100H67" fill="none" stroke="#a9dbe4" stroke-width="2.500"/></g><g fill="none" stroke="#6fb7c4" stroke-width="2.500"><circle cx="222" cy="22" r="7"/><circle cx="204" cy="6" r="3.500"/></g></svg><div class="in"><h2>Get in touch</h2><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu">ariahxu on GitHub</a></div></div>
-<svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer>
+<svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer></div>
 <script>{
 const $=i=>document.getElementById(i);
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
@@ -96,14 +101,15 @@ $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,
 $('kelp').innerHTML=[[470,150,'#0d5975'],[500,205,'#0f6a86'],[532,120,'#0d5975'],[905,130,'#0d5975'],[938,190,'#0f6a86'],[966,110,'#0d5975'],[90,170,'#0f6a86'],[124,120,'#0d5975'],[1320,185,'#0f6a86'],[1352,125,'#0d5975']].map(([x,h,c])=>{const at=t=>[x+Math.sin(t*5)*12,240-h*t];let d='',l='';
 for(let i=0;i<=20;i++){const[a,b]=at(i/20);d+=(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1);if(i>3&&i%2){const s=i%4===1?1:-1,k=26*(1.15-i/26);l+=`<path d="M${a} ${b}q${s*k*.35} ${-k*.9} ${s*k} ${-k}q${-s*k*.15} ${k*.75} ${-s*k} ${k}Z"/>`}}
 return `<g fill="${c}"><path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>${l}</g>`}).join('');
+// Drifting glow specks, only in the deeper half
+$('motes').innerHTML=Array.from({length:34},()=>{const z=2+Math.random()*3;return `<i style="left:${(Math.random()*98).toFixed(1)}%;top:${(56+Math.random()*41).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-delay:-${(Math.random()*14).toFixed(1)}s"></i>`}).join('');
 // Scrolling lifts each wave layer at its own speed and drives the robot upward
-const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),sound=$('sound'),whale=$('whale'),ring=$('ring'),turtle=$('turtle'),lifts=[...document.querySelectorAll('.lift')],still=matchMedia('(prefers-reduced-motion:reduce)');
+const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),sound=$('sound'),whale=$('whale'),ring=$('ring'),turtle=$('turtle'),still=matchMedia('(prefers-reduced-motion:reduce)');
 let queued=false;
 const move=()=>{queued=false;const on=!still.matches,y=on?Math.max(0,scrollY):0,vh=innerHeight;
 if(y<vh*1.3||!on)for(const g of layers)g.setAttribute('transform',`translate(0 ${(-y*g.dataset.k).toFixed(1)})`);
 const p=bot.parentElement.getBoundingClientRect(),reach=innerWidth>760?64:22,t=Math.max(-1,Math.min(1,(p.bottom-bot.offsetHeight/2-vh/2)/(vh*.6)));
 bot.style.transform=on?`translateY(${(t*reach).toFixed(1)}px)`:'';
-for(const l of lifts){const q=Math.max(0,Math.min(1,l.parentElement.getBoundingClientRect().top/vh));l.style.transform=`translateY(${((on?q*.34:.12)-.3)*l.offsetHeight*.58}px)`}
 if(sound.getBoundingClientRect().top<vh*1.2||!sound.firstChild)sound.innerHTML=[['#1a7596',74,.9],['#3f9db3',56,.6],['#a9dbe4',38,.3],['#ffa68c',62,0]].map(([c,a,o],i)=>{let d='';
 for(let x=0;x<=480;x+=6)d+=(x?'L':'M')+x+' '+(100+Math.sin(x/(24+i*3)+o*4+y*.006*(1+i*.3))*a*Math.sin(Math.PI*x/480)**2).toFixed(1);return `<path d="${d}" stroke="${c}" stroke-width="${i===3?4:3}"/>`}).join('');
 if(on){const wt=whale.parentElement.getBoundingClientRect();whale.style.transform=`translateX(${Math.max(-70,Math.min(70,(wt.bottom-vh*.7)*-.16)).toFixed(1)}px)`;ring.style.transform=`rotate(${(y*.035).toFixed(2)}deg)`;turtle.style.transform=`translateY(${Math.max(-10,Math.min(60,(turtle.parentElement.getBoundingClientRect().top-vh*.4)*.14)).toFixed(1)}px)`}
