@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aria Xu</title>
-<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, plus a swimming section, with links to SwimCloud, GitHub and LinkedIn. Bright yellow and near-black, with a large top-view drawing of the robot.">
+<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot. Lists skills in CAD, Python, robotics and ROS, plus a swimming section, with links to SwimCloud, GitHub and LinkedIn. Light aqua, deep ocean blue and coral, with a large top-view drawing of the robot.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15180f);--ink:light-dark(#171a10,#f3f5e6);--soft:light-dark(#4d5143,#bfc4ae);--line:light-dark(#d9dccb,#3a3f2d);--ball:#d8ee3a;--dark:#171a10;--red:#e3211c;--fit:#0a7d32}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#081c26);--ink:light-dark(#0c2836,#f0f9fb);--soft:light-dark(#40596a,#afc8d3);--line:light-dark(#cfe0e6,#25485a);--main:#86dbe8;--dark:#0c2836;--red:#d63e1f;--fit:#0b6fa8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -13,19 +13,19 @@ h1,h2,h3,p,ul,figure{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spac
 h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:20px;line-height:1.25}
 a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .band{padding:clamp(48px,7vw,96px) max(5vw,20px,calc(50vw - 620px))}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,94vh);background:var(--ball);color:var(--dark)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,94vh);background:var(--main);color:var(--dark)}
 .txt{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:20px clamp(20px,4vw,56px) 40px max(20px,5vw,calc(50vw - 620px))}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{display:flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
 .txt p{font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:30ch;margin-top:20px}
-.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;background:var(--dark)}.shot svg{width:100%;max-width:600px;max-height:660px}.shot figcaption{color:#c8cdb6;font-size:15px}
+.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;background:var(--dark)}.shot svg{width:100%;max-width:600px;max-height:660px}.shot figcaption{color:#b5d0db;font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:32px}
 .two p{max-width:62ch;margin-top:8px;color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;padding:0;list-style:none}.steps li{border-top:2px solid var(--ink);padding-top:14px}.steps b{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}.steps p{margin-top:6px;color:var(--soft);font-size:16px}
-.swim{background:#0b6fa8;color:#fff}.lanes{margin-top:32px;border-bottom:10px solid;border-image:repeating-linear-gradient(90deg,#d8ee3a 0 28px,#fff 28px 56px) 10}
-.lanes div{padding:28px 0;border-top:10px solid;border-image:repeating-linear-gradient(90deg,#d8ee3a 0 28px,#fff 28px 56px) 10;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px}.lanes h3{font-size:clamp(26px,3vw,36px);font-weight:800}.lanes p{font-size:19px}
+.swim{background:#0b6fa8;color:#fff}.lanes{margin-top:32px;border-bottom:10px solid;border-image:repeating-linear-gradient(90deg,#ff7a5c 0 28px,#fff 28px 56px) 10}
+.lanes div{padding:28px 0;border-top:10px solid;border-image:repeating-linear-gradient(90deg,#ff7a5c 0 28px,#fff 28px 56px) 10;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px}.lanes h3{font-size:clamp(26px,3vw,36px);font-weight:800}.lanes p{font-size:19px}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}.links a{min-height:44px;display:flex;align-items:center;font-weight:700}
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}.skills h3{font-size:clamp(26px,3vw,36px);font-weight:800}.skills p{color:var(--soft);margin-top:6px}
-footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}footer .links a{font-size:20px}
+footer{background:var(--main);color:var(--dark)}footer .links{margin-top:14px}footer .links a{font-size:20px}
 @media(max-width:760px){.two,.steps,.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.txt{padding-bottom:32px;gap:36px}.shot{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -34,10 +34,10 @@ footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}fo
 <nav aria-label="Main"><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led the CAD for a compact four-motor robot, and I swim for my school and club.</p></div></div>
 <figure class="shot"><svg viewBox="0 0 520 470" role="img" aria-label="Simplified top view of the robot: four Mecanum wheels, a motor board, a Jetson and a depth camera" font-family="Schibsted Grotesk,sans-serif" font-size="19" font-weight="700" text-anchor="middle"><defs><clipPath id="w"><rect width="70" height="140" rx="12"/></clipPath></defs>
-<rect x="120" y="50" width="280" height="380" rx="18" fill="#8d9478"/><rect x="120" y="50" width="280" height="370" rx="18" fill="#c9cfb4"/><g id="wheels"></g>
-<rect x="175" y="26" width="170" height="44" rx="22" fill="#f3f5e6"/><circle cx="205" cy="48" r="11" fill="#171a10"/><circle cx="260" cy="48" r="11" fill="#171a10"/><circle cx="315" cy="48" r="11" fill="#171a10"/><text x="260" y="98" fill="#171a10">Depth camera</text>
-<rect x="185" y="120" width="150" height="96" rx="6" fill="#d8ee3a"/><text x="260" y="175" fill="#171a10">Jetson</text>
-<rect x="160" y="240" width="200" height="150" rx="6" fill="#0a7d32"/><text x="260" y="322" fill="#fff">Motor board</text><g fill="#f3f5e6"><rect x="172" y="252" width="44" height="32" rx="3"/><rect x="304" y="252" width="44" height="32" rx="3"/><rect x="172" y="346" width="44" height="32" rx="3"/><rect x="304" y="346" width="44" height="32" rx="3"/></g></svg><figcaption>Simplified top view, not to scale</figcaption></figure></header>
+<rect x="120" y="50" width="280" height="380" rx="18" fill="#86a6b3"/><rect x="120" y="50" width="280" height="370" rx="18" fill="#c3d9e1"/><g id="wheels"></g>
+<rect x="175" y="26" width="170" height="44" rx="22" fill="#f0f9fb"/><circle cx="205" cy="48" r="11" fill="#0c2836"/><circle cx="260" cy="48" r="11" fill="#0c2836"/><circle cx="315" cy="48" r="11" fill="#0c2836"/><text x="260" y="98" fill="#0c2836">Depth camera</text>
+<rect x="185" y="120" width="150" height="96" rx="6" fill="#ff7a5c"/><text x="260" y="175" fill="#0c2836">Jetson</text>
+<rect x="160" y="240" width="200" height="150" rx="6" fill="#0b6fa8"/><text x="260" y="322" fill="#fff">Motor board</text><g fill="#f0f9fb"><rect x="172" y="252" width="44" height="32" rx="3"/><rect x="304" y="252" width="44" height="32" rx="3"/><rect x="172" y="346" width="44" height="32" rx="3"/><rect x="304" y="346" width="44" height="32" rx="3"/></g></svg><figcaption>Simplified top view, not to scale</figcaption></figure></header>
 <main>
 <section class="band" id="robot"><h2>A compact four-motor robot</h2>
 <div class="two"><div><h3>My role: CAD lead</h3><p>I led the CAD on this Mecanum-wheeled robot, working with the Troy Rex high school robotics team. Mecanum wheels let a robot drive sideways as well as forward and back.</p></div>
@@ -49,5 +49,5 @@ footer{background:var(--ball);color:var(--dark)}footer .links{margin-top:14px}fo
 </main>
 <footer class="band" id="contact"><h2>Get in touch</h2><div class="links"><a href="https://github.com/ariahxu">ariahxu on GitHub</a><a href="https://www.linkedin.com/in/aria-xu-753972425/">Aria Xu on LinkedIn</a></div></footer>
 <script>{
-document.getElementById('wheels').innerHTML=[[40,70,1],[410,70,-1],[40,270,-1],[410,270,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="70" height="140" fill="#4a5040"/>${[-40,-10,20,50,80,110,140].map(v=>`<path d="M-5 ${v+(d>0?40:0)}L75 ${v+(d>0?0:40)}" stroke="#a3aa8f" stroke-width="15"/>`).join('')}</g>`).join('');
+document.getElementById('wheels').innerHTML=[[40,70,1],[410,70,-1],[40,270,-1],[410,270,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="70" height="140" fill="#3b5c6c"/>${[-40,-10,20,50,80,110,140].map(v=>`<path d="M-5 ${v+(d>0?40:0)}L75 ${v+(d>0?0:40)}" stroke="#93b3c0" stroke-width="15"/>`).join('')}</g>`).join('');
 }</script></body></html>
