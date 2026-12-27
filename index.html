@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aria Xu</title>
 <meta name="description" content="Aria Xu, student at Troy High School: robotics, CAD and swimming.">
-<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the CAD on a compact four-motor Mecanum robot and swims for school and club. Ocean themed: a sunlit sea at the top, with the water growing deeper down to a kelp-covered sea floor. Links to SwimCloud, GitHub and LinkedIn.">
+<meta name="claude:search" content="Personal website and portfolio of Aria Xu, a student at Troy High School who led the Troy Rex team and its CAD on a compact four-motor Mecanum robot and swims for school and club. Ocean themed: a sunlit sea at the top, with each section its own wave, growing deeper down to a kelp-covered sea floor. Links to SwimCloud, GitHub and LinkedIn.">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0a3045;--w1:#0d5975;--w2:#0a4560;--w3:#07324a;--w4:#042031;--soft:#cbe4ea;--foam:#f2fafa;--coral:#ffa68c}
+:root{color-scheme:light;--ink:#0a3045;--w1:#0f6680;--w2:#0b4c6b;--w3:#083552;--w4:#042031;--soft:#cbe4ea;--foam:#f2fafa;--coral:#ffa68c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--w4)}
 body{margin:0;background:var(--w1);color:var(--foam);font:17px/1.7 Mulish,system-ui,sans-serif;overflow-x:clip}
@@ -20,20 +20,22 @@ nav{display:flex;flex-wrap:wrap;gap:0 28px;padding-top:18px}nav a{display:flex;a
 .hi{margin-top:clamp(36px,9vh,96px)}.hi p{margin-top:20px;font-size:clamp(18px,1.7vw,21px);line-height:1.55;max-width:34ch}
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-section,footer{position:relative;padding-block:clamp(72px,9vw,132px)}
-.wave{position:absolute;left:0;top:-1px;width:100%;height:clamp(28px,4vw,60px);display:block}
+:root{--crest:clamp(80px,12vw,180px)}section,footer{position:relative;padding-block:clamp(28px,4vw,60px)}section{padding-bottom:calc(var(--crest) + clamp(48px,6vw,90px))}
+.wave{position:absolute;left:0;bottom:calc(100% - 2px);width:100%;height:var(--crest);display:block;overflow:visible}
 #robot{background:var(--w1);padding-top:clamp(40px,5vw,72px)}#swim{background:var(--w2)}#skills{background:var(--w3)}footer{background:var(--w4);padding-bottom:0}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
 .two p{margin-top:20px;color:var(--soft);max-width:58ch}.two svg{display:block;width:100%;max-width:480px;margin-inline:auto}
 figcaption{text-align:center;font-size:14px;color:var(--soft)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px)}.facts p{margin-top:10px;color:var(--soft);font-size:16px}
 .links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center;font-weight:600}
-.lanes{margin-top:44px}.lanes div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding-bottom:30px}.lanes p{font-size:18px;color:var(--soft)}
+.lanes{margin-top:44px}.lanes div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-bottom:26px}.lanes h3{flex:1}.plate{display:grid;place-items:center;width:168px;height:104px;border-radius:18px;background:#fff}.plate img{display:block;width:140px;height:auto}.plate .seal{width:92px}.seal{border-radius:50%}
+.logos{display:flex;align-items:center;gap:20px;width:fit-content;margin-top:22px;padding:8px 20px 8px 10px;border-radius:50px;background:#ffffffe0}.logos img{height:64px;width:auto}.logos .seal{height:76px}.lanes p{font-size:18px;color:var(--soft)}
 .lanes div::before,.lanes::after{content:"";display:block;width:100%;height:8px;background:radial-gradient(circle,var(--coral) 3px,#0000 3.6px) 0 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 14px 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 28px 0/42px 8px}
-.lanes div::before{margin-bottom:26px}
+.lanes div::before{margin-bottom:20px}
 .sk{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 48px;margin:36px 0 0;padding:0;list-style:none;font:clamp(34px,5vw,64px)/1.2 Marcellus,Georgia,serif;color:#a9dbe4}
 footer .links a{font-size:19px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}.sk{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes p{align-self:start;font-size:16px}.logos .seal{height:62px}.logos img{height:52px}}
 @media(max-width:480px){nav{gap:0 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift{animation:none}}
 </style></head><body>
@@ -41,18 +43,18 @@ footer .links a{font-size:19px}.floor{display:block;width:100%;height:clamp(150p
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9dfe6"/><stop offset=".55" stop-color="#fbeadd"/></linearGradient>
 <linearGradient id="far" x2="0" y2="1"><stop stop-color="#a5d6da"/><stop offset="1" stop-color="#5fb0bf"/></linearGradient>
 <linearGradient id="mid" x2="0" y2="1"><stop stop-color="#4fa3b5"/><stop offset="1" stop-color="#2c839b"/></linearGradient>
-<linearGradient id="near" x2="0" y2="1"><stop stop-color="#23778f"/><stop offset="1" stop-color="#0d5975"/></linearGradient></defs>
+<linearGradient id="near" x2="0" y2="1"><stop stop-color="#23778f"/><stop offset="1" stop-color="#0f6680"/></linearGradient></defs>
 <rect width="1440" height="900" fill="url(#sky)"/><g data-k="-.28"><circle cx="1170" cy="505" r="150" fill="#fff3df" opacity=".55"/><circle cx="1170" cy="505" r="92" fill="#ffc9ad"/></g>
 <rect y="530" width="1440" height="370" fill="url(#far)"/><g id="glint" fill="#fff0e2"></g>
 <g data-k=".14"><path class="drift" d="M-100 652C40 612 150 612 290 648S560 690 710 650S990 606 1130 646S1400 690 1560 644V1500H-100Z" fill="url(#mid)"/></g>
 <g data-k=".28"><path class="drift b" d="M-100 742C70 700 210 716 350 750S640 784 800 738S1100 706 1250 744S1440 776 1560 738V1500H-100Z" fill="url(#near)"/></g>
-<g data-k=".42"><path class="drift" d="M-100 838C80 800 240 806 400 838S720 872 880 834S1200 806 1330 836S1480 856 1560 834V1500H-100Z" fill="#0d5975"/></g></svg>
+<g data-k=".42"><path class="drift" d="M-100 838C80 800 240 806 400 838S720 872 880 834S1200 806 1330 836S1480 856 1560 834V1500H-100Z" fill="#0f6680"/></g></svg>
 <div class="in"><nav aria-label="Main"><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led the CAD for a compact four-motor robot, and I swim for my school and club.</p></div></div></header>
+<div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p><div class="logos"><img class="seal" src="troy-high.png" width="447" height="447" alt="Troy High School"><img src="life-time-swim.png" width="700" height="335" alt="Life Time Swim Michigan"></div></div></div></header>
 <main>
 <section id="robot"><div class="in"><div class="two"><div><h2>A compact <span style="white-space:nowrap">four-motor</span> robot</h2>
 <p>I led the CAD on this Mecanum-wheeled robot, working with the Troy Rex high school robotics team. Its wheels let it drive sideways as well as forward and back.</p>
-<p>The project is led by Jinming Xu, who mentors the team. It adapts Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
+<p>It builds on work by the team’s mentor, Jinming Xu, to adapt Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
 <div class="links"><a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch the robot</a><a href="https://jinming-xu.github.io/projects.html#projects-robotics">Read the project page</a></div></div>
 <figure id="bot"><svg viewBox="20 10 480 440" role="img" aria-label="Simplified top view of the robot: four Mecanum wheels, a motor board, a Jetson and a depth camera" font-family="Mulish,sans-serif" font-size="18" font-weight="600" text-anchor="middle"><defs><clipPath id="w"><rect width="62" height="132" rx="16"/></clipPath></defs>
 <rect x="120" y="50" width="280" height="376" rx="36" fill="#f2fafa"/><path d="M120 390V390A36 36 0 0 0 156 426H364A36 36 0 0 0 400 390V378A36 36 0 0 1 364 414H156A36 36 0 0 1 120 378Z" fill="#a9cfd8"/><g id="wheels"></g>
@@ -61,13 +63,13 @@ footer .links a{font-size:19px}.floor{display:block;width:100%;height:clamp(150p
 <rect x="162" y="232" width="196" height="152" rx="14" fill="#0d5975"/><text x="260" y="314" fill="#fff">Motor board</text><g fill="#a9dbe4"><rect x="176" y="246" width="42" height="30" rx="6"/><rect x="302" y="246" width="42" height="30" rx="6"/><rect x="176" y="340" width="42" height="30" rx="6"/><rect x="302" y="340" width="42" height="30" rx="6"/></g></svg>
 <figcaption>Simplified top view, not to scale</figcaption></figure></div>
 <div class="facts"><div><h3>Four motors</h3><p>One redesigned board carries four motor controllers, replacing two boards.</p></div><div><h3>Half the footprint</h3><p>Combining the boards cuts the space they need by about 50%.</p></div><div><h3>8 mm grid</h3><p>Six mounting holes match FIRST U-channels, so the board bolts straight into competition structures.</p></div></div></div></section>
-<section id="swim"><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1260 62 1080 58 900 32S540 4 360 32S120 58 0 34Z" fill="#0d5975"/></svg>
-<div class="in"><h2>Swimming</h2><div class="lanes"><div><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div>
+<section id="swim"><svg class="wave" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="lift" d="M-80 58C160 -4 420 8 660 62S1140 96 1520 12V150H-80Z" fill="#2a87a2"/><path d="M0 92C200 30 380 20 600 74S1040 150 1440 50V180H0Z" fill="var(--w2)"/></svg>
+<div class="in"><h2>Swimming</h2><div class="lanes"><div><span class="plate"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></span><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><span class="plate"><img src="life-time-swim.png" width="700" height="335" alt=""></span><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div>
 <div class="links"><a href="https://www.swimcloud.com/swimmer/1835180/">See my times on SwimCloud</a></div></div></section>
-<section id="skills"><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V36C1300 8 1120 6 940 34S600 62 420 34S140 6 0 30Z" fill="#0a4560"/></svg>
+<section id="skills"><svg class="wave" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="lift" d="M-80 20C220 84 440 104 740 46S1240 -6 1520 66V150H-80Z" fill="#176d8f"/><path d="M0 60C260 130 480 140 760 84S1200 24 1440 96V180H0Z" fill="var(--w3)"/></svg>
 <div class="in"><h2>Skills</h2><ul class="sk"><li>CAD</li><li>Robotics</li><li>Python</li><li>ROS</li></ul></div></section>
 </main>
-<footer id="contact"><svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1260 62 1080 58 900 32S540 4 360 32S120 58 0 34Z" fill="#07324a"/></svg>
+<footer id="contact"><svg class="wave" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path class="lift" d="M-80 58C160 -4 420 8 660 62S1140 96 1520 12V150H-80Z" fill="#0f4f70"/><path d="M0 92C200 30 380 20 600 74S1040 150 1440 50V180H0Z" fill="var(--w4)"/></svg>
 <div class="in"><h2>Get in touch</h2><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu">ariahxu on GitHub</a></div></div>
 <svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer>
 <script>{
@@ -79,12 +81,13 @@ $('kelp').innerHTML=[[470,150,'#0d5975'],[500,205,'#0f6a86'],[532,120,'#0d5975']
 for(let i=0;i<=20;i++){const[a,b]=at(i/20);d+=(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1);if(i>3&&i%2){const s=i%4===1?1:-1,k=26*(1.15-i/26);l+=`<path d="M${a} ${b}q${s*k*.35} ${-k*.9} ${s*k} ${-k}q${-s*k*.15} ${k*.75} ${-s*k} ${k}Z"/>`}}
 return `<g fill="${c}"><path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>${l}</g>`}).join('');
 // Scrolling lifts each wave layer at its own speed and drives the robot upward
-const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),lifts=[...document.querySelectorAll('.lift')],still=matchMedia('(prefers-reduced-motion:reduce)');
 let queued=false;
 const move=()=>{queued=false;const on=!still.matches,y=on?Math.max(0,scrollY):0,vh=innerHeight;
 if(y<vh*1.3||!on)for(const g of layers)g.setAttribute('transform',`translate(0 ${(-y*g.dataset.k).toFixed(1)})`);
 const p=bot.parentElement.getBoundingClientRect(),reach=innerWidth>760?64:22,t=Math.max(-1,Math.min(1,(p.bottom-bot.offsetHeight/2-vh/2)/(vh*.6)));
 bot.style.transform=on?`translateY(${(t*reach).toFixed(1)}px)`:'';
+for(const l of lifts){const q=(l.ownerSVGElement.getBoundingClientRect().top/vh);l.setAttribute('transform',`translate(0 ${on?(Math.max(0,Math.min(1,q))*50-34).toFixed(1):-20})`)}
 for(const g of rolls)g.setAttribute('transform',`translate(0 ${(-(y*.4)%28).toFixed(1)})`)};
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(move)}};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);still.addEventListener('change',queue);move();
