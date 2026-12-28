@@ -202,7 +202,7 @@ inView.observe($('music'));
 // Drawn at reduced size and about 30 frames a second, only while on screen. Without WebGL the plain gradient and ray images stay.
 {const sea=$('sea'),cv=$('water'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',FS=`precision highp float;
-uniform vec2 R;uniform float S,O,H,T;
+uniform vec2 R,P;uniform float S,O,H,T;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return v;}
@@ -218,7 +218,7 @@ vec2 warp=vec2(fbm(q*1.4+vec2(T*.05,-T*.03)),fbm(q*1.4+vec2(-T*.04,T*.045)+9.));
 float murk=fbm(q*vec2(1.1,2.2)+warp*1.9+vec2(T*.03,-T*.02));
 vec3 c=depth(p.y/H)*(1.+inn*(murk-.47)*1.05);
 // Light from the sun: a glow around it, and shafts whose flicker follows the waves above
-vec2 v=p-vec2(w*.7,-520.);float a=v.x/v.y+.016*sin(p.y/290.+T*.6)+(warp.x-.5)*.06;
+vec2 v=p-P;float a=v.x/v.y+.016*sin(p.y/290.+T*.6)+(warp.x-.5)*.06;
 float glow=exp(-dot(v,v)/(1500.*1500.));
 float broad=n(vec2(a*7.+T*.04,T*.1)),mid=n(vec2(a*19.-T*.06,T*.2+7.)),fine=n(vec2(a*54.+T*.08,T*.34+3.));
 // Hazy shafts: many thin streaks inside soft wide ones, losing their edges with depth
@@ -245,10 +245,12 @@ gl_FragColor=vec4(c+(h(gl_FragCoord.xy+fract(T))-.5)/200.,1.);}`;
 const make=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o};
 if(gl){const g=gl.createProgram();gl.attachShader(g,make(gl.VERTEX_SHADER,VS));gl.attachShader(g,make(gl.FRAGMENT_SHADER,FS));gl.linkProgram(g);
 if(gl.getProgramParameter(g,gl.LINK_STATUS)){gl.useProgram(g);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(g,0,'a');gl.linkProgram(g);gl.useProgram(g);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U={};for(const k of 'RSOHT')U[k]=gl.getUniformLocation(g,k);
+const U={};for(const k of 'RPSOHT')U[k]=gl.getUniformLocation(g,k);
 let scale=.5,seen=false,run=0,prev=0,slow=0,count=0,clock=40;document.documentElement.classList.add('live');
 const draw=()=>{const b=sea.getBoundingClientRect(),W=Math.round(cv.clientWidth*scale),V=Math.round(cv.clientHeight*scale);if(!W||!V)return;
 if(cv.width!==W||cv.height!==V){cv.width=W;cv.height=V;gl.viewport(0,0,W,V)}
+// The rays fan out from wherever the sun is, and widen as it sinks
+const sun=$('sun').getBoundingClientRect();gl.uniform2f(U.P,sun.left+sun.width/2-b.left,Math.min(-300,sun.top+sun.height/2-b.top));
 gl.uniform2f(U.R,W,V);gl.uniform1f(U.S,scale);gl.uniform1f(U.O,cv.getBoundingClientRect().top-b.top);gl.uniform1f(U.H,b.height);gl.uniform1f(U.T,clock);gl.drawArrays(gl.TRIANGLES,0,3)};
 const loop=t=>{run=0;if(!seen||still.matches)return;run=requestAnimationFrame(loop);const gap=t-prev;if(gap<30)return;prev=t;clock+=Math.min(gap,100)/1000;
 // Slower devices get a smaller drawing
