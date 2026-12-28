@@ -9,8 +9,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:#03182a}
 body{margin:0;background:var(--w1);color:var(--foam);font:19px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(68px,10.5vw,136px);line-height:.95;letter-spacing:-.015em}h2{font-size:clamp(42px,5.4vw,66px)}h3{font-size:clamp(29px,3vw,37px)}
+h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(68px,10.5vw,136px);line-height:.95;letter-spacing:-.015em}h2{font-size:clamp(42px,5.4vw,66px)}h3{font-size:clamp(29px,3vw,37px)}h4{font-size:clamp(26px,2.5vw,31px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:6px}a:hover{text-decoration-color:var(--coral);text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 .in{width:min(1140px,100% - 48px);margin-inline:auto}
 .hero{position:relative;height:min(1040px,100vh);min-height:680px;color:var(--ink);background:#dbe7e4;overflow:hidden}
@@ -37,7 +37,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18p
 .two p{margin-top:20px;color:var(--soft);max-width:58ch}.two svg{display:block;width:100%;max-width:480px;margin-inline:auto}
 .cad{display:block;max-width:480px;margin-inline:auto;border-radius:36px;transition:transform .25s}.cad:hover{transform:scale(1.03)}figcaption{text-align:center;font-size:14px;color:var(--soft)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(44px,6vw,80px)}.facts p{margin-top:8px;color:var(--soft);font-size:18px}
-.code{grid-template-columns:1fr 1fr;padding-top:clamp(32px,4vw,52px);border-top:1px solid #ffffff40}.code .links{margin-top:8px}
+.box{padding:clamp(22px,3.4vw,44px);border:1px solid #ffffff38;border-radius:22px;background:#07324a66}.box+.box{margin-top:clamp(20px,2.6vw,32px)}.box>h3{font-size:clamp(34px,3.8vw,48px)}.box>h3+.two{margin-top:20px}.box .big{font-size:clamp(29px,3vw,37px)}.box>p{margin-top:16px;color:var(--soft);max-width:62ch}.box .two h3{font-size:clamp(34px,3.8vw,48px)}.box .links{margin-top:14px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px}.photo figcaption{margin-top:12px;font-size:16px}
 .links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center;font-weight:600}
 .lanes{margin-top:44px}.lanes div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-bottom:26px}.lanes h3{flex:1}.plate{display:grid;place-items:center;width:168px;height:104px;border-radius:18px;background:#fff}.plate img{display:block;width:140px;height:auto}.plate .seal{width:92px}.seal{border-radius:50%}
 
@@ -75,7 +76,8 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
 <div class="sea"><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt=""><div id="motes" aria-hidden="true"></div>
 <main>
-<section id="robot"><div class="in"><div class="zone"><h2>Robot</h2><span>0 to 200 m</span></div><div class="two"><div><h3 class="big">A compact <span style="white-space:nowrap">four-motor</span> robot</h3>
+<section id="robot"><div class="in"><div class="zone"><h2>Robot</h2><span>0 to 200 m</span></div><article class="box"><h3>Troy Rex</h3>
+<div class="two"><div><h4 class="big">A compact <span style="white-space:nowrap">four-motor</span> robot</h4>
 <p>I led the CAD on this Mecanum-wheeled robot for the Troy Rex high school robotics team, and made everything in the CAD files myself in Onshape. Its wheels let it drive sideways as well as forward and back.</p>
 <p>It builds on work by the team’s mentor, Jinming Xu, to adapt Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
 <div class="links"><a href="https://github.com/ariahxu/CAD_files" target="_blank" rel="noopener">View the CAD files</a><a href="https://www.youtube.com/watch?v=YmhTDOwL-zs" target="_blank" rel="noopener">Watch the robot</a><a href="https://jinming-xu.github.io/projects.html#projects-robotics" target="_blank" rel="noopener">Read the project page</a></div></div>
@@ -85,8 +87,10 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <rect x="190" y="116" width="140" height="92" rx="14" fill="#ffa68c"/><text x="260" y="168" fill="#0a3045">Jetson</text>
 <rect x="162" y="232" width="196" height="152" rx="14" fill="#0d5975"/><text x="260" y="314" fill="#fff">Motor board</text><g fill="#a9dbe4"><rect x="176" y="246" width="42" height="30" rx="6"/><rect x="302" y="246" width="42" height="30" rx="6"/><rect x="176" y="340" width="42" height="30" rx="6"/><rect x="302" y="340" width="42" height="30" rx="6"/></g></svg></a>
 <figcaption>Click the robot to open its CAD files. Simplified top view, not to scale.</figcaption></figure></div>
-<div class="facts"><div><h3>Four motors</h3><p>One redesigned board carries four motor controllers, replacing two boards.</p></div><div><h3>Half the footprint</h3><p>Combining the boards cuts the space they need by about 50%.</p></div><div><h3>8 mm grid</h3><p>Six mounting holes match FIRST U-channels, so the board bolts straight into competition structures.</p></div></div>
-<div class="facts code"><div><h3>Messages over CAN bus</h3><p>I wrote the code that sends messages to my robot over CAN bus, the same kind of network cars use to connect their electronics.</p><div class="links"><a href="https://github.com/ariahxu/sending_our_own_CAN_messages" target="_blank" rel="noopener">See the CAN code</a></div></div><div><h3>Driving with ROS 2</h3><p>Jinming Xu and I wrote most of this package, starting from the ros2_control example. It drives a robot on Mecanum wheels by sending commands over CAN bus, and I wrote the CAN code.</p><div class="links"><a href="https://github.com/ariahxu/meccanum_drv_ros2" target="_blank" rel="noopener">See the ROS 2 code</a></div></div></div></div></section>
+<div class="facts"><div><h4>Four motors</h4><p>One redesigned board carries four motor controllers, replacing two boards.</p></div><div><h4>Half the footprint</h4><p>Combining the boards cuts the space they need by about 50%.</p></div><div><h4>8 mm grid</h4><p>Six mounting holes match FIRST U-channels, so the board bolts straight into competition structures.</p></div></div></article>
+<article class="box"><div class="two"><div><h3>Driving with ROS 2</h3><p>Jinming Xu and I wrote most of this package, starting from the ros2_control example. It drives a robot on Mecanum wheels by sending commands over CAN bus, and I wrote the CAN code.</p><div class="links"><a href="https://github.com/ariahxu/meccanum_drv_ros2" target="_blank" rel="noopener">See the ROS 2 code</a></div></div>
+<figure class="photo"><img src="art/ros2.webp" width="1100" height="1174" alt="Sitting on the floor, assembling a robot with Mecanum wheels, a red motor board and colored wiring" loading="lazy"><figcaption>Working on a project for ROS 2</figcaption></figure></div></article>
+<article class="box"><h3>Messages over CAN bus</h3><p>I wrote the code that sends messages to my robot over CAN bus, the same kind of network cars use to connect their electronics.</p><div class="links"><a href="https://github.com/ariahxu/sending_our_own_CAN_messages" target="_blank" rel="noopener">See the CAN code</a></div></article></div></section>
 <section id="swim"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-swim.webp" width="2000" height="330" alt="">
 <img class="whale" id="whale" src="art/whale.webp" width="860" height="460" alt="" loading="lazy"><div class="in"><div class="zone"><h2>Swimming</h2><span>200 to 1,000 m</span></div><div class="lanes"><div><a class="plate" href="https://www.instagram.com/troycoltswimdive/" target="_blank" rel="noopener" aria-label="Troy High swim and dive on Instagram"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></a><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><a class="plate" href="https://www.instagram.com/lifetimemichiganswimteam/" target="_blank" rel="noopener" aria-label="Life Time Michigan swim team on Instagram"><img src="life-time-swim.png" width="700" height="335" alt=""></a><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div>
 <a class="times" href="https://www.swimcloud.com/swimmer/1835180/times/" target="_blank" rel="noopener"><span class="head"><strong>My best times</strong><span>Short course yards</span></span>
@@ -106,7 +110,7 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <footer id="contact"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-contact.webp" width="2000" height="330" alt="">
 <svg class="turtle" id="turtle" viewBox="0 0 240 200" aria-hidden="true"><g transform="rotate(-24 120 100)" stroke-linecap="round" stroke-linejoin="round"><g fill="#6fb7c4"><path d="M150 62C158 34 184 14 214 16C206 40 190 62 166 78Z"/><path d="M150 138C160 164 182 182 210 184C206 160 190 138 166 122Z"/><path d="M66 70C50 56 34 52 18 56C24 72 42 84 62 88Z"/><path d="M66 130C50 144 34 148 18 144C24 128 42 116 62 112Z"/><path d="M172 84C190 76 214 82 220 100C214 118 190 124 172 116Z"/></g><g fill="#0a3045"><circle cx="207" cy="92" r="3"/><circle cx="207" cy="108" r="3"/></g><path d="M52 100C54 66 88 48 122 50C156 52 180 74 182 100C180 126 156 148 122 150C88 152 54 134 52 100Z" fill="#1b6f8d"/><path d="M66 100C68 74 94 61 122 62C149 64 168 80 170 100C168 120 149 136 122 138C94 139 68 126 66 100Z" fill="#2f8fa9"/><path d="M96 100L108 80H134L146 100L134 120H108ZM108 80L98 64M134 80L144 66M146 100H169M134 120L144 134M108 120L98 136M96 100H67" fill="none" stroke="#a9dbe4" stroke-width="2.500"/></g><g fill="none" stroke="#6fb7c4" stroke-width="2.500"><circle cx="222" cy="22" r="7"/><circle cx="204" cy="6" r="3.500"/></g></svg><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div>
 <svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer></div>
-<button id="float" hidden>Pause music</button>
+<button id="float">Play ocean sound</button>
 <script>{
 const $=i=>document.getElementById(i);
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
@@ -139,31 +143,32 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 const starts=[41,44.5,75.8,33.4,23.6,40.6,41.2,40.6,34.2,35,37.5,74.6,65.1,44,45.6,35.5,51,28.6,50.6,28.1,31,55.6,42.7,23,45.8,28.5,43.1,54.8,48.4,33.3,30.3,50.8,28.9,53.6,44.2,54.3,35.5,40.4,45.8,49.8],cue={};
 const songs='7e2t41hCiR0sV4Lgv555v3 5Ld10bYh99Vb85kJnSGoSU 0eFMbKCRw8KByXyWBw8WO7 6Wobsw9uZ0D0xkfOjxXSq9 7GDgpad2BQVuDUzaxHFakc 3d3ELsqKlQ7WA0a10Isu3l 0aZG8KWrpRnsGL0loUkfSj 3gYWGRS64XrGSrjD3vvtga 1dAKL41zeVDP8PiLJDsRQv 2GquhrcHbl2zOnF5javAFp 0kPhwAgoX0tB2lIO3zmRik 3gmn76fCtpDazGMnN0QMHX 7AMGgAPFczs3wJgMqu6Eqi 5Mysty4YeFTdu2Xm7O2yHM 60VaORSJ5x1D4ZPSc0g2En 4QqROKO0RtV5CvxE7g90uw 6kKC35sKUh2FUx4M0qAL44 6pp6xf9zS55GD4nr318XUH 3entdIWiOuQfcXIkJEABsV 4MagTPnkPiDuIa4P8GtW1b 6T17ZI0glfM2IGLdUwtnLK 6wBpO4Xc4YgShnENGSFA1M 6tuTpe37ljVcrJeZAAKBE1 3Vr3zh0r7ALn8VLqCiRR10 6nICBdDevG4NZysIqDFPEa 4WFfPxJv1KRekG6mxn837K 7Ji60z4V0d0IUbuZMkpjJa 37xebnhvUyM8VyyDDeo65d 6HjYE79OOCGEhkIRfXLqrz 3G7MgLuWLzUJQflWOCDZit 1vvoCAUWVRBjCarEvB6Khd 1ZPeaPDjQOOC8hw1mNjyjF 1bvENXZkfwczh5twv5wVYQ 02HyFYmpzt02VJ8k0CqxKj 6bHo2Z2WrmB03XFMbr5E9m 0NqmROY1BA3g9A7ZqF8D6O 2NtidJuimmXzUsExfMYcvk 21LtZQQMQYwVIxc9O9Ygq8 4Aw8n6r2vuU0KUo1a2nftp 5q288Nbf39kqh2HtI2H2op'.split(' ').map((v,i)=>{const u='spotify:track:'+v;cue[u]=starts[i]-.5;return[Math.random(),u]}).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 const cd=$('cd'),say=$('say'),float=$('float');
-// Soft surf, made in the browser: it builds from far off on the way to the music section, then fades slowly under the song.
+// Soft surf, made in the browser: it starts with the page, swells on the way to the music section, then fades slowly under the song.
 // Spotify’s embed has no volume control, so this crossfade is what eases the song in.
-// It stops by itself after 45 seconds, and stays silent if the visitor paused the music.
+// Browsers that block sound until a visitor interacts start it on the first tap, click or key press.
 let deck=null,at=0,playing=false,here=false,want=false,ours=false,off=false,left=1e9,hint=0,skipped=0,last='',seeks=0,sought=0,started=false;
-let surf=null,near01=0,since=0,lead=0,spent=false;
+let surf=null,near01=0,lead=0,asked=false,hush=false;
 const makeSurf=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;const c=new A(),sr=c.sampleRate,N=sr*9,F=sr,b=c.createBuffer(2,N,sr);
 for(let ch=0;ch<2;ch++){const raw=new Float32Array(N+F),o=b.getChannelData(ch);let v=0;for(let i=0;i<N+F;i++){v=v*.985+(Math.random()*2-1)*.06;raw[i]=v}
 for(let i=0;i<N;i++){const k=i<F?i/F:1;o[i]=k<1?raw[i]*Math.sqrt(k)+raw[N+i]*Math.sqrt(1-k):raw[i]}}
 const src=c.createBufferSource(),low=c.createBiquadFilter(),swell=c.createGain(),out=c.createGain();src.buffer=b;src.loop=true;low.type='lowpass';low.frequency.value=650;swell.gain.value=.6;out.gain.value=0;out.gain.setValueAtTime(0,c.currentTime);
 for(const [f,p,a] of [[.12,swell.gain,.32],[.12,low.frequency,330],[.071,swell.gain,.1]]){const l=c.createOscillator(),g=c.createGain();l.frequency.value=f;g.gain.value=a;l.connect(g).connect(p);l.start()}
 src.connect(low).connect(swell).connect(out).connect(c.destination);src.start();return{c,out}};
-const tide=()=>{if(near01<.02){since=0;spent=false}
-let v=off||playing||spent||document.hidden?0:near01;
-if(v>.02&&!surf)surf=makeSurf();if(!surf)return;
-if(v>.02){if(surf.c.state==='suspended')surf.c.resume().catch(()=>{});else{since=since||Date.now();if(Date.now()-since>45000){spent=true;v=0}}}
-surf.out.gain.setTargetAtTime(v*.55,surf.c.currentTime,playing?3.5:1.2);
-if(v<.02&&surf.c.state==='running'&&surf.out.gain.value<.002)surf.c.suspend()};
+const wake=()=>{surf=surf||makeSurf();asked=true;if(surf&&surf.c.state==='suspended')surf.c.resume().catch(()=>{})};
+const tide=()=>{const v=off||playing||hush||document.hidden?0:.3+.7*near01;
+if(v&&!asked)wake();if(!surf)return;
+surf.out.gain.setTargetAtTime(v*.55,surf.c.currentTime,playing?3.5:1.6);
+if(!v&&surf.c.state==='running'&&surf.out.gain.value<.002){surf.c.suspend();asked=false}
+dock()};
 const reach=()=>{const b=$('music').getBoundingClientRect(),h=innerHeight,k=Math.min((h*1.9-b.top)/(h*1.5),(b.bottom-h*.1)/(h*.4));near01=Math.max(0,Math.min(1,k));near01*=near01};
-addEventListener('scroll',reach,{passive:true});reach();setInterval(tide,300);
-for(const n of ['pointerdown','keydown'])addEventListener(n,()=>{if(near01>.02&&!off&&!playing&&!spent){surf=surf||makeSurf();if(surf&&surf.c.state==='suspended')surf.c.resume().catch(()=>{})}});
+addEventListener('scroll',reach,{passive:true});reach();setInterval(tide,300);setTimeout(tide);
+for(const n of ['pointerdown','keydown'])addEventListener(n,e=>{if(e.target!==float&&!off&&!playing&&!hush)wake()});
 // The CD spins up over four seconds
 const disc=cd.firstElementChild,spinUp=()=>{const a=disc.getAnimations?.()[0];if(!a)return;const t0=performance.now();const step=t=>{if(!playing)return;const k=Math.max(0,Math.min(1,(t-t0)/4000));a.playbackRate=.05+.95*k*k;if(k<1)requestAnimationFrame(step)};a.playbackRate=.05;requestAnimationFrame(step)};
 const show=on=>{if(on&&!playing)setTimeout(spinUp);playing=on;cd.setAttribute('aria-pressed',on);cd.setAttribute('aria-label',on?'Pause music':'Play music');if(on){want=true;started=true;clearTimeout(hint);say.textContent='Playing from my playlist'}dock()};
-// Once the music has started it follows the visitor down the page, with a pause button in the corner
-const dock=()=>{float.hidden=!started||here;float.textContent=want?'Pause music':'Play music'};
+// The corner button controls the ocean first, then the music once a song has started
+const dock=()=>{const t=started?(want?'Pause music':'Play music'):surf&&surf.c.state==='running'&&!hush?'Mute ocean sound':'Play ocean sound';
+float.hidden=started&&here;if(float.textContent!==t)float.textContent=t};
 const play=()=>{want=true;ours=false;dock();if(!deck)return;deck.resume();clearTimeout(hint);if(!playing)say.textContent='Loading a song';hint=setTimeout(()=>{if(!playing)say.textContent='Tap the CD to play'},6000)};
 const pause=()=>{want=false;ours=true;dock();clearTimeout(hint);if(deck)deck.pause()};
 const skip=()=>{skipped=Date.now();last=songs[at];seeks=0;at=(at+1)%songs.length;left=1e9;show(false);deck.loadUri(songs[at]);play()};
@@ -180,7 +185,8 @@ window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:songs[
 const frame=document.querySelector('.deck iframe');if(frame)frame.loading='eager';
 c.addListener('playback_update',onUpdate);const reveal=()=>document.querySelector('.deck').classList.add('ready');setTimeout(reveal,6000);c.addListener('ready',()=>{reveal();if(want&&!playing)play()})});
 cd.onclick=()=>{if(playing){off=true;pause()}else{off=false;play()}};
-float.onclick=()=>{if(want){off=true;pause()}else{off=false;play()}};
+float.onclick=()=>{if(!started){if(surf&&surf.c.state==='running'&&!hush)hush=true;else{hush=false;wake()}setTimeout(dock,60);return}
+if(want){off=true;pause()}else{off=false;play()}};
 $('next').onclick=()=>{off=false;if(deck)skip()};
 // Load the player soon after the page itself, so it is ready long before anyone scrolls down to it
 const load=()=>setTimeout(()=>{const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.onerror=()=>say.textContent='The music player could not load';document.body.append(j)},800);
