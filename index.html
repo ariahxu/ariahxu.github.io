@@ -25,10 +25,12 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18p
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
 :root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:calc(var(--crest) + clamp(56px,7vw,110px))}#swim{padding-bottom:calc(var(--crest) + clamp(96px,14vw,200px))}
-.wave{position:absolute;left:0;top:calc(var(--crest)*-1);width:100%;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}#music .lift{opacity:.8}#skills .lift{opacity:.6}#contact .lift{opacity:.4}
+@keyframes swell{from{translate:-1.4% -3px}to{translate:1.4% 5px}}.wave{animation:swell 11s ease-in-out infinite alternate}.wave.lift{animation-duration:15s;animation-direction:alternate-reverse}
+.wave{position:absolute;left:-2%;top:calc(var(--crest)*-1);width:104%;max-width:none;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}#music .lift{opacity:.8}#skills .lift{opacity:.6}#contact .lift{opacity:.4}
 .in{position:relative}
 #robot{padding-top:clamp(56px,7vw,104px)}#music .two p{font-size:clamp(20px,1.9vw,24px)}footer{padding-bottom:0}
-.sea{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#0f6680,#0d6079 14%,#0b526d 32%,#09415c 50%,#073049 66%,#052338 82%,#03182a)}
+.sea{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:linear-gradient(#0f6680,#0a5c82 12%,#084a72 32%,#06365c 52%,#042444 72%,#03162a)}
+.water{position:absolute;z-index:-1;inset:0;pointer-events:none}.water canvas{position:sticky;top:0;display:none;width:100%;height:100vh}.live .water canvas{display:block}.live .ray{display:none}
 .ray{position:absolute;z-index:-1;top:0;left:-6%;width:112%;height:clamp(1500px,150vw,2300px);pointer-events:none;transform-origin:70% -300px;animation:sway 19s ease-in-out infinite alternate}.ray.b{animation-duration:27s;animation-direction:alternate-reverse}
 @keyframes sway{from{transform:rotate(-2.2deg);opacity:.65}to{transform:rotate(2.2deg);opacity:1}}
 .zone{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(32px,4vw,56px);font-size:19px;color:var(--soft);white-space:nowrap}.zone::after{content:"";flex:1;height:1px;align-self:center;background:linear-gradient(90deg,#ffffff50,#fff0)}.big{font-size:clamp(34px,3.8vw,48px)}footer .zone,#swim .zone{margin-bottom:0}
@@ -63,7 +65,7 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 @media(max-width:600px){.times li{grid-template-columns:1fr auto}.times .meet{grid-column:1/-1;text-align:left;font-size:16px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
 @media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,#motes i{animation:none}#motes i{opacity:.35}.plate,.cad,.times{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,.wave,#motes i{animation:none}#motes i{opacity:.35}.plate,.cad,.times{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
@@ -74,7 +76,7 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
 <img class="blossom" src="art/blossom.webp" width="1000" height="760" alt=""><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
-<div class="sea"><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt=""><div id="motes" aria-hidden="true"></div>
+<div class="sea" id="sea"><div class="water" aria-hidden="true"><canvas id="water"></canvas></div><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt=""><div id="motes" aria-hidden="true"></div>
 <main>
 <section id="robot"><div class="in"><div class="zone"><h2>Robot</h2><span>0 to 200 m</span></div><article class="box"><h3>Troy Rex</h3>
 <div class="two"><div><h4 class="big">A compact <span style="white-space:nowrap">four-motor</span> robot</h4>
@@ -193,4 +195,49 @@ const load=()=>setTimeout(()=>{const j=document.createElement('script');j.src='h
 if(document.readyState==='complete')load();else addEventListener('load',load);
 const inView=new IntersectionObserver(e=>{here=e[e.length-1].isIntersecting;clearTimeout(lead);dock();if(here&&!off&&!want)lead=setTimeout(play,surf&&surf.c.state==='running'?3500:1200)},{rootMargin:'-40% 0px -40% 0px'});
 inView.observe($('music'));
+// The water itself: depth color, drifting murk, light shafts from the sun and rippling light near the surface.
+// Drawn at reduced size and about 30 frames a second, only while on screen. Without WebGL the plain gradient and ray images stay.
+{const sea=$('sea'),cv=$('water'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',FS=`precision highp float;
+uniform vec2 R;uniform float S,O,H,T;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return v;}
+float ripple(vec2 uv,float t){vec2 p=mod(uv*6.2832,6.2832)-250.,i=p;float c=1.;
+for(int k=0;k<4;k++){float q=t*(1.-3.5/float(k+1));i=p+vec2(cos(q-i.x)+sin(q+i.y),sin(q-i.y)+cos(q+i.x));c+=1./length(vec2(p.x/(sin(i.x+q)/.005),p.y/(cos(i.y+q)/.005)));}
+c=1.17-pow(c/4.,1.4);return clamp(pow(abs(c),8.),0.,1.);}
+vec3 depth(float d){vec3 c=mix(vec3(15,102,128),vec3(10,92,130),smoothstep(0.,.12,d));c=mix(c,vec3(8,74,114),smoothstep(.12,.32,d));c=mix(c,vec3(6,54,92),smoothstep(.32,.52,d));c=mix(c,vec3(4,36,68),smoothstep(.52,.72,d));return mix(c,vec3(3,22,42),smoothstep(.72,1.,d))/255.;}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/S;float w=R.x/S;p.y+=O;
+float inn=smoothstep(0.,260.,p.y);vec2 q=p/900.;
+vec2 warp=vec2(fbm(q*1.4+vec2(T*.035,-T*.02)),fbm(q*1.4+vec2(-T*.028,T*.03)+9.));
+float murk=fbm(q*vec2(1.1,2.2)+warp*1.7+vec2(T*.02,-T*.015));
+vec3 c=depth(p.y/H)*(1.+inn*(murk-.47)*.75);
+vec2 v=p-vec2(w*.7,-620.);float a=v.x/v.y+.012*sin(p.y/310.+T*.45)+(warp.x-.5)*.05;
+float broad=n(vec2(a*7.+T*.025,T*.07)),mid=n(vec2(a*19.-T*.04,T*.13+7.)),fine=n(vec2(a*52.+T*.05,T*.22+3.));
+float shaft=smoothstep(.34,.95,broad*.55+mid*.45)*(.55+.45*fine)+.25*smoothstep(.5,1.,mid)*fine;
+shaft*=exp(-p.y/1500.)*(1.25-.7*murk)*exp(-a*a*.55);
+c*=1.-inn*.24*(1.-min(1.,shaft*2.))*exp(-p.y/2600.);c+=inn*shaft*vec3(.17,.36,.38);
+vec2 g=vec2(p.x+(warp.x-.5)*120.,p.y*1.7+(warp.y-.5)*120.)/620.;
+float net=ripple(g,T*.32+20.);
+c+=inn*net*vec3(.16,.34,.36)*(.55*exp(-p.y/700.)+.05*exp(-p.y/3200.));
+float band=fbm(vec2(p.x/520.+T*.03,p.y/120.+warp.y*3.-T*.05));c*=1.+inn*(band-.47)*.28;
+float l=dot(pow(max(c,0.),vec3(2.2)),vec3(.2126,.7152,.0722));c*=pow(1.+inn*pow(l/.145,3.),-.1515);
+gl_FragColor=vec4(c+(h(gl_FragCoord.xy+fract(T))-.5)/200.,1.);}`;
+const make=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o};
+if(gl){const g=gl.createProgram();gl.attachShader(g,make(gl.VERTEX_SHADER,VS));gl.attachShader(g,make(gl.FRAGMENT_SHADER,FS));gl.linkProgram(g);
+if(gl.getProgramParameter(g,gl.LINK_STATUS)){gl.useProgram(g);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(g,0,'a');gl.linkProgram(g);gl.useProgram(g);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U={};for(const k of 'RSOHT')U[k]=gl.getUniformLocation(g,k);
+let scale=.5,seen=false,run=0,prev=0,slow=0,count=0,clock=40;document.documentElement.classList.add('live');
+const draw=()=>{const b=sea.getBoundingClientRect(),W=Math.round(cv.clientWidth*scale),V=Math.round(cv.clientHeight*scale);if(!W||!V)return;
+if(cv.width!==W||cv.height!==V){cv.width=W;cv.height=V;gl.viewport(0,0,W,V)}
+gl.uniform2f(U.R,W,V);gl.uniform1f(U.S,scale);gl.uniform1f(U.O,cv.getBoundingClientRect().top-b.top);gl.uniform1f(U.H,b.height);gl.uniform1f(U.T,clock);gl.drawArrays(gl.TRIANGLES,0,3)};
+const loop=t=>{run=0;if(!seen||still.matches)return;run=requestAnimationFrame(loop);const gap=t-prev;if(gap<30)return;prev=t;clock+=Math.min(gap,100)/1000;
+// Slower devices get a smaller drawing
+if(gap<400){slow+=gap;if(++count===40){if(slow/40>55&&scale>.2)scale*=.65;slow=count=0}}
+draw()};
+const wakeSea=()=>{if(still.matches){if(seen)draw()}else if(seen&&!run)run=requestAnimationFrame(loop)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wakeSea()}).observe(sea);
+still.addEventListener('change',wakeSea);for(const n of ['scroll','resize'])addEventListener(n,()=>{if(still.matches&&seen)draw()},{passive:true});
+cv.addEventListener('webglcontextlost',()=>{seen=false;document.documentElement.classList.remove('live')});
+}}}
 }</script></body></html>
