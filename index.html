@@ -43,6 +43,10 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18p
 
 .lanes div::before,.lanes::after{content:"";display:block;width:100%;height:8px;background:radial-gradient(circle,var(--coral) 3px,#0000 3.6px) 0 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 14px 0/42px 8px,radial-gradient(circle,var(--foam) 3px,#0000 3.6px) 28px 0/42px 8px}
 .lanes div::before{margin-bottom:20px}
+.times{display:block;max-width:720px;margin-top:clamp(36px,4vw,52px);padding:clamp(20px,2.6vw,32px);border:1px solid #ffffff38;border-radius:18px;background:#07324a80;text-decoration:none;transition:transform .25s,border-color .25s}.times:hover{transform:translateY(-3px);border-color:var(--coral)}
+.times .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 20px;color:var(--soft);font-size:17px}.times strong{font:600 clamp(29px,3vw,37px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--foam)}
+.times ul{margin:14px 0 18px;padding:0;list-style:none}.times li{display:grid;grid-template-columns:6.5em 5em 1fr;gap:0 16px;padding:9px 0;border-top:1px solid #ffffff24}.times b{font-weight:700;font-variant-numeric:tabular-nums lining-nums;text-align:right}.times .meet{color:var(--soft);text-align:right}
+.times .more{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.times:hover .more{text-decoration-color:var(--coral);text-decoration-thickness:2px}
 .sk{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px clamp(36px,5vw,72px);margin:0;padding:0;list-style:none;font:600 clamp(40px,5vw,64px)/1.2 "Cormorant Garamond",Georgia,serif;color:#a9dbe4}
 #music .two,#skills .two{align-items:start}#ring{color:transparent}
 .two #sound{max-width:none}.deck{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:8px;min-height:104px}.deck iframe{display:block;border:0;border-radius:12px;opacity:0;transition:opacity 2s ease}.deck.ready iframe{opacity:1}
@@ -54,9 +58,10 @@ button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;backgrou
 footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes p{align-self:start;font-size:16px}}
+@media(max-width:600px){.times li{grid-template-columns:1fr auto}.times .meet{grid-column:1/-1;text-align:left;font-size:16px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
 @media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,#motes i{animation:none}#motes i{opacity:.35}.plate,.cad{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,#motes i{animation:none}#motes i{opacity:.35}.plate,.cad,.times{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
@@ -83,7 +88,13 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <div class="facts code"><div><h3>Messages over CAN bus</h3><p>I wrote the code that sends messages to my robot over CAN bus, the same kind of network cars use to connect their electronics.</p><div class="links"><a href="https://github.com/ariahxu/sending_our_own_CAN_messages" target="_blank" rel="noopener">See the CAN code</a></div></div><div><h3>Driving with ROS 2</h3><p>Jinming Xu and I wrote most of this package, starting from the ros2_control example. It drives a robot on Mecanum wheels by sending commands over CAN bus, and I wrote the CAN code.</p><div class="links"><a href="https://github.com/ariahxu/meccanum_drv_ros2" target="_blank" rel="noopener">See the ROS 2 code</a></div></div></div></div></section>
 <section id="swim"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-swim.webp" width="2000" height="330" alt="">
 <img class="whale" id="whale" src="art/whale.webp" width="860" height="460" alt="" loading="lazy"><div class="in"><div class="zone"><h2>Swimming</h2><span>200 to 1,000 m</span></div><div class="lanes"><div><a class="plate" href="https://www.instagram.com/troycoltswimdive/" target="_blank" rel="noopener" aria-label="Troy High swim and dive on Instagram"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></a><h3>Troy High School</h3><p>Swimmer on the school team</p></div><div><a class="plate" href="https://www.instagram.com/lifetimemichiganswimteam/" target="_blank" rel="noopener" aria-label="Life Time Michigan swim team on Instagram"><img src="life-time-swim.png" width="700" height="335" alt=""></a><h3>Life Time Troy</h3><p>Club swimmer in the Gold group</p></div></div>
-<div class="links"><a href="https://www.swimcloud.com/swimmer/1835180/times/" target="_blank" rel="noopener">See my times on SwimCloud</a></div></div></section>
+<a class="times" href="https://www.swimcloud.com/swimmer/1835180/times/" target="_blank" rel="noopener"><span class="head"><strong>My best times</strong><span>Short course yards</span></span>
+<ul><li><span>100 Free</span><b>1:01.19</b><span class="meet">Troy vs Berkley, Oct 2026</span></li>
+<li><span>100 Back</span><b>1:04.28</b><span class="meet">OAA Red League Meet, Nov 2026</span></li>
+<li><span>100 Breast</span><b>1:18.06</b><span class="meet">Troy vs Berkley, Oct 2026</span></li>
+<li><span>100 Fly</span><b>1:14.18</b><span class="meet">Troy vs Berkley, Sep 2025</span></li>
+<li><span>200 IM</span><b>2:28.05</b><span class="meet">OAA Red League Meet, Nov 2026</span></li>
+</ul><span class="more">See all my times on SwimCloud</span></a></div></section>
 <section id="music"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-music.webp" width="2000" height="330" alt=""><div class="in"><div class="zone"><h2>Music</h2><span>1,000 to 4,000 m</span></div><div class="two"><div><p>R&amp;B is the music I love most, with plenty of K-pop in the mix. Now and then I drift into other genres, and I’m always open to hearing something new.</p></div>
 <div><svg id="sound" viewBox="0 0 480 200" fill="none" stroke-linecap="round" aria-hidden="true"></svg>
 <div class="deck"><button id="cd" aria-label="Play music" aria-pressed="false"><span class="disc"></span></button><div><div id="player"></div></div></div>
