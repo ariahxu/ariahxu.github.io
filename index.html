@@ -54,6 +54,7 @@ button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;backgrou
 #cd{width:104px;height:104px;border-radius:50%;box-shadow:0 8px 22px #03192780}
 .disc{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--wm) 0 8%,#f2fafa 8.6% 12%,var(--coral) 12.6% 31%,#f2fafa 31.6% 33.5%,#0000 34.2%),repeating-radial-gradient(circle,#ffffff26 0 1px,#0000 1px 4px),conic-gradient(#e9f5f7,#8fcfdc 40deg,#f7fbfb 75deg,#ffd3c4 110deg,#dceff3 150deg,#7fc0d0 215deg,#f7fbfb 250deg,#c9d8f0 295deg,#e9f5f7);animation:spin 3.2s linear infinite paused}
 #cd[aria-pressed=true] .disc{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
+#float{position:fixed;z-index:5;right:clamp(16px,2.5vw,32px);bottom:clamp(16px,2.5vw,32px);min-height:44px;padding:0 20px;border:1px solid #ffffff59;border-radius:22px;background:#07324ae6;color:var(--foam)}#float:hover{border-color:var(--coral)}#float[hidden]{display:none}
 .say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:17px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
@@ -105,6 +106,7 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <footer id="contact"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-contact.webp" width="2000" height="330" alt="">
 <svg class="turtle" id="turtle" viewBox="0 0 240 200" aria-hidden="true"><g transform="rotate(-24 120 100)" stroke-linecap="round" stroke-linejoin="round"><g fill="#6fb7c4"><path d="M150 62C158 34 184 14 214 16C206 40 190 62 166 78Z"/><path d="M150 138C160 164 182 182 210 184C206 160 190 138 166 122Z"/><path d="M66 70C50 56 34 52 18 56C24 72 42 84 62 88Z"/><path d="M66 130C50 144 34 148 18 144C24 128 42 116 62 112Z"/><path d="M172 84C190 76 214 82 220 100C214 118 190 124 172 116Z"/></g><g fill="#0a3045"><circle cx="207" cy="92" r="3"/><circle cx="207" cy="108" r="3"/></g><path d="M52 100C54 66 88 48 122 50C156 52 180 74 182 100C180 126 156 148 122 150C88 152 54 134 52 100Z" fill="#1b6f8d"/><path d="M66 100C68 74 94 61 122 62C149 64 168 80 170 100C168 120 149 136 122 138C94 139 68 126 66 100Z" fill="#2f8fa9"/><path d="M96 100L108 80H134L146 100L134 120H108ZM108 80L98 64M134 80L144 66M146 100H169M134 120L144 134M108 120L98 136M96 100H67" fill="none" stroke="#a9dbe4" stroke-width="2.500"/></g><g fill="none" stroke="#6fb7c4" stroke-width="2.500"><circle cx="222" cy="22" r="7"/><circle cx="204" cy="6" r="3.500"/></g></svg><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div>
 <svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer></div>
+<button id="float" hidden>Pause music</button>
 <script>{
 const $=i=>document.getElementById(i);
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
@@ -133,12 +135,14 @@ const queue=()=>{if(!queued){queued=true;requestAnimationFrame(move)}};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);still.addEventListener('change',queue);move();
 // Music: a random song from the playlist, through Spotify's official embed.
 // Browsers may block sound until the visitor taps something, so the CD is also a play button.
-const songs='7e2t41hCiR0sV4Lgv555v3 5Ld10bYh99Vb85kJnSGoSU 0eFMbKCRw8KByXyWBw8WO7 6Wobsw9uZ0D0xkfOjxXSq9 7GDgpad2BQVuDUzaxHFakc 3d3ELsqKlQ7WA0a10Isu3l 0aZG8KWrpRnsGL0loUkfSj 3gYWGRS64XrGSrjD3vvtga 1dAKL41zeVDP8PiLJDsRQv 2GquhrcHbl2zOnF5javAFp 0kPhwAgoX0tB2lIO3zmRik 3gmn76fCtpDazGMnN0QMHX 7AMGgAPFczs3wJgMqu6Eqi 5Mysty4YeFTdu2Xm7O2yHM 60VaORSJ5x1D4ZPSc0g2En 4QqROKO0RtV5CvxE7g90uw 6kKC35sKUh2FUx4M0qAL44 6pp6xf9zS55GD4nr318XUH 3entdIWiOuQfcXIkJEABsV 4MagTPnkPiDuIa4P8GtW1b 6T17ZI0glfM2IGLdUwtnLK 6wBpO4Xc4YgShnENGSFA1M 6tuTpe37ljVcrJeZAAKBE1 3Vr3zh0r7ALn8VLqCiRR10 6nICBdDevG4NZysIqDFPEa 4WFfPxJv1KRekG6mxn837K 7Ji60z4V0d0IUbuZMkpjJa 37xebnhvUyM8VyyDDeo65d 6HjYE79OOCGEhkIRfXLqrz 3G7MgLuWLzUJQflWOCDZit 1vvoCAUWVRBjCarEvB6Khd 1ZPeaPDjQOOC8hw1mNjyjF 1bvENXZkfwczh5twv5wVYQ 02HyFYmpzt02VJ8k0CqxKj 6bHo2Z2WrmB03XFMbr5E9m 0NqmROY1BA3g9A7ZqF8D6O 2NtidJuimmXzUsExfMYcvk 21LtZQQMQYwVIxc9O9Ygq8 4Aw8n6r2vuU0KUo1a2nftp 5q288Nbf39kqh2HtI2H2op'.split(' ').map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>'spotify:track:'+v[1]);
-const cd=$('cd'),say=$('say');
+// Where each song's pre-chorus or chorus begins, in seconds, in the same order as the songs below (half a second of lead-in is taken off later)
+const starts=[41,44.5,75.8,33.4,23.6,40.6,41.2,40.6,34.2,35,37.5,74.6,65.1,44,45.6,35.5,51,28.6,50.6,28.1,31,55.6,42.7,23,45.8,28.5,43.1,54.8,48.4,33.3,30.3,50.8,28.9,53.6,44.2,54.3,35.5,40.4,45.8,49.8],cue={};
+const songs='7e2t41hCiR0sV4Lgv555v3 5Ld10bYh99Vb85kJnSGoSU 0eFMbKCRw8KByXyWBw8WO7 6Wobsw9uZ0D0xkfOjxXSq9 7GDgpad2BQVuDUzaxHFakc 3d3ELsqKlQ7WA0a10Isu3l 0aZG8KWrpRnsGL0loUkfSj 3gYWGRS64XrGSrjD3vvtga 1dAKL41zeVDP8PiLJDsRQv 2GquhrcHbl2zOnF5javAFp 0kPhwAgoX0tB2lIO3zmRik 3gmn76fCtpDazGMnN0QMHX 7AMGgAPFczs3wJgMqu6Eqi 5Mysty4YeFTdu2Xm7O2yHM 60VaORSJ5x1D4ZPSc0g2En 4QqROKO0RtV5CvxE7g90uw 6kKC35sKUh2FUx4M0qAL44 6pp6xf9zS55GD4nr318XUH 3entdIWiOuQfcXIkJEABsV 4MagTPnkPiDuIa4P8GtW1b 6T17ZI0glfM2IGLdUwtnLK 6wBpO4Xc4YgShnENGSFA1M 6tuTpe37ljVcrJeZAAKBE1 3Vr3zh0r7ALn8VLqCiRR10 6nICBdDevG4NZysIqDFPEa 4WFfPxJv1KRekG6mxn837K 7Ji60z4V0d0IUbuZMkpjJa 37xebnhvUyM8VyyDDeo65d 6HjYE79OOCGEhkIRfXLqrz 3G7MgLuWLzUJQflWOCDZit 1vvoCAUWVRBjCarEvB6Khd 1ZPeaPDjQOOC8hw1mNjyjF 1bvENXZkfwczh5twv5wVYQ 02HyFYmpzt02VJ8k0CqxKj 6bHo2Z2WrmB03XFMbr5E9m 0NqmROY1BA3g9A7ZqF8D6O 2NtidJuimmXzUsExfMYcvk 21LtZQQMQYwVIxc9O9Ygq8 4Aw8n6r2vuU0KUo1a2nftp 5q288Nbf39kqh2HtI2H2op'.split(' ').map((v,i)=>{const u='spotify:track:'+v;cue[u]=starts[i]-.5;return[Math.random(),u]}).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+const cd=$('cd'),say=$('say'),float=$('float');
 // Soft surf, made in the browser: it builds from far off on the way to the music section, then fades slowly under the song.
 // Spotify’s embed has no volume control, so this crossfade is what eases the song in.
 // It stops by itself after 45 seconds, and stays silent if the visitor paused the music.
-let deck=null,at=0,playing=false,here=false,want=false,ours=false,off=false,left=1e9,hint=0,skipped=0;
+let deck=null,at=0,playing=false,here=false,want=false,ours=false,off=false,left=1e9,hint=0,skipped=0,last='',seeks=0,sought=0,started=false;
 let surf=null,near01=0,since=0,lead=0,spent=false;
 const makeSurf=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;const c=new A(),sr=c.sampleRate,N=sr*9,F=sr,b=c.createBuffer(2,N,sr);
 for(let ch=0;ch<2;ch++){const raw=new Float32Array(N+F),o=b.getChannelData(ch);let v=0;for(let i=0;i<N+F;i++){v=v*.985+(Math.random()*2-1)*.06;raw[i]=v}
@@ -157,20 +161,30 @@ addEventListener('scroll',reach,{passive:true});reach();setInterval(tide,300);
 for(const n of ['pointerdown','keydown'])addEventListener(n,()=>{if(near01>.02&&!off&&!playing&&!spent){surf=surf||makeSurf();if(surf&&surf.c.state==='suspended')surf.c.resume().catch(()=>{})}});
 // The CD spins up over four seconds
 const disc=cd.firstElementChild,spinUp=()=>{const a=disc.getAnimations?.()[0];if(!a)return;const t0=performance.now();const step=t=>{if(!playing)return;const k=Math.max(0,Math.min(1,(t-t0)/4000));a.playbackRate=.05+.95*k*k;if(k<1)requestAnimationFrame(step)};a.playbackRate=.05;requestAnimationFrame(step)};
-const show=on=>{if(on&&!playing)setTimeout(spinUp);playing=on;cd.setAttribute('aria-pressed',on);cd.setAttribute('aria-label',on?'Pause music':'Play music');if(on){clearTimeout(hint);say.textContent='Playing from my playlist'}};
-const play=()=>{want=true;ours=false;if(!deck)return;deck.resume();clearTimeout(hint);if(!playing)say.textContent='Loading a song';hint=setTimeout(()=>{if(!playing)say.textContent='Tap the CD to play'},6000)};
-const pause=()=>{want=false;ours=true;clearTimeout(hint);if(deck)deck.pause()};
-const skip=()=>{skipped=Date.now();at=(at+1)%songs.length;left=1e9;show(false);deck.loadUri(songs[at]);play()};
-const onUpdate=({data:d})=>{if(d.duration&&d.position>=d.duration-60){if(here&&!off&&Date.now()-skipped>3000)skip();return}
+const show=on=>{if(on&&!playing)setTimeout(spinUp);playing=on;cd.setAttribute('aria-pressed',on);cd.setAttribute('aria-label',on?'Pause music':'Play music');if(on){want=true;started=true;clearTimeout(hint);say.textContent='Playing from my playlist'}dock()};
+// Once the music has started it follows the visitor down the page, with a pause button in the corner
+const dock=()=>{float.hidden=!started||here;float.textContent=want?'Pause music':'Play music'};
+const play=()=>{want=true;ours=false;dock();if(!deck)return;deck.resume();clearTimeout(hint);if(!playing)say.textContent='Loading a song';hint=setTimeout(()=>{if(!playing)say.textContent='Tap the CD to play'},6000)};
+const pause=()=>{want=false;ours=true;dock();clearTimeout(hint);if(deck)deck.pause()};
+const skip=()=>{skipped=Date.now();last=songs[at];seeks=0;at=(at+1)%songs.length;left=1e9;show(false);deck.loadUri(songs[at]);play()};
+// Jump to the chorus as a full song loads. Visitors not signed in to Spotify get a short preview instead, which plays as it is.
+const toChorus=d=>{const c=cue[songs[at]]*1000;if(seeks>2||d.playingURI===last||!(d.duration>6e4))return;
+if(d.position>c-1500){seeks=3;return}
+if(!seeks||(!d.isPaused&&!d.isBuffering&&Date.now()-sought>1200)){seeks++;sought=Date.now();deck.seek(c/1000)}};
+const onUpdate=({data:d})=>{toChorus(d);if(d.duration&&d.position>=d.duration-60){if(!off&&Date.now()-skipped>3000)skip();return}
 if(!d.isPaused){if(d.duration)left=d.duration-d.position;if(!d.isBuffering&&!playing)show(true);if(!here&&!want)deck.pause();return}
 if(!playing)return;show(false);
-if(left<2500&&here&&!ours)skip();else{if(!ours)off=true;say.textContent='Paused'}};
-window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:songs[0],width:'100%',height:80},c=>{deck=c;c.addListener('playback_update',onUpdate);const reveal=()=>document.querySelector('.deck').classList.add('ready');setTimeout(reveal,6000);c.addListener('ready',()=>{reveal();if(want&&!playing)play()})});
+if(left<2500&&!ours)skip();else{if(!ours){off=true;want=false;dock()}say.textContent='Paused'}};
+window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:songs[0],width:'100%',height:80},c=>{deck=c;
+// Load even when off screen, so the next song can start while the visitor is elsewhere on the page
+const frame=document.querySelector('.deck iframe');if(frame)frame.loading='eager';
+c.addListener('playback_update',onUpdate);const reveal=()=>document.querySelector('.deck').classList.add('ready');setTimeout(reveal,6000);c.addListener('ready',()=>{reveal();if(want&&!playing)play()})});
 cd.onclick=()=>{if(playing){off=true;pause()}else{off=false;play()}};
+float.onclick=()=>{if(want){off=true;pause()}else{off=false;play()}};
 $('next').onclick=()=>{off=false;if(deck)skip()};
 // Load the player soon after the page itself, so it is ready long before anyone scrolls down to it
 const load=()=>setTimeout(()=>{const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.onerror=()=>say.textContent='The music player could not load';document.body.append(j)},800);
 if(document.readyState==='complete')load();else addEventListener('load',load);
-const inView=new IntersectionObserver(e=>{here=e[e.length-1].isIntersecting;clearTimeout(lead);if(here){if(!off)lead=setTimeout(play,surf&&surf.c.state==='running'?3500:1200)}else pause()},{rootMargin:'-40% 0px -40% 0px'});
+const inView=new IntersectionObserver(e=>{here=e[e.length-1].isIntersecting;clearTimeout(lead);dock();if(here&&!off&&!want)lead=setTimeout(play,surf&&surf.c.state==='running'?3500:1200)},{rootMargin:'-40% 0px -40% 0px'});
 inView.observe($('music'));
 }</script></body></html>
