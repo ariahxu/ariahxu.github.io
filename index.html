@@ -69,10 +69,12 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#a9a6c9"/><stop offset=".24" stop-color="#dcaebd"/><stop offset=".44" stop-color="#f9b196"/><stop offset=".6" stop-color="#ffa45f"/></linearGradient>
+<linearGradient id="gleam" x2="0" y2="1"><stop stop-color="#ff9a62" stop-opacity=".75"/><stop offset="1" stop-color="#f08a78" stop-opacity="0"/></linearGradient>
 </defs>
-<rect y="-90" width="1440" height="1000" fill="url(#sky)"/><g id="sun"><image href="art/sun.webp" x="955" y="112" width="430" height="430"/></g>
+<rect y="-90" width="1440" height="1000" fill="url(#sky)"/><rect id="sunset" y="-90" width="1440" height="1000" fill="url(#dusk)" opacity="0"/><g id="sun"><image href="art/sun.webp" x="955" y="112" width="430" height="430"/></g>
 <g data-k="-.12"><image class="mt" href="art/peaks-far.webp" y="156" width="1440" height="374.400"/></g><g data-k="-.05"><image class="mt" href="art/peaks-near.webp" y="158" width="1440" height="374.400"/></g>
-<rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><g data-k=".05"><g class="boat" transform="translate(1046 584)" fill="#17384b"><path d="M-46-7C-30 4 26 5 50-10C44 6 30 11 2 11S-38 6-46-7Z"/><path d="M-8 0C-9-12-5-20 1-20S10-12 9 0Z"/><path d="M-13-19L1-29L15-19Z"/><path d="M8-9L46-40" stroke="#17384b" stroke-width="1.600"/><path d="M-36 17H34M-20 22H22" stroke="#17384b" stroke-width="2" opacity=".3" stroke-linecap="round"/></g></g>
+<rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="boat" transform="translate(1046 584)" fill="#17384b"><path d="M-46-7C-30 4 26 5 50-10C44 6 30 11 2 11S-38 6-46-7Z"/><path d="M-8 0C-9-12-5-20 1-20S10-12 9 0Z"/><path d="M-13-19L1-29L15-19Z"/><path d="M8-9L46-40" stroke="#17384b" stroke-width="1.600"/><path d="M-36 17H34M-20 22H22" stroke="#17384b" stroke-width="2" opacity=".3" stroke-linecap="round"/></g></g>
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
 <img class="blossom" src="art/blossom.webp" width="1000" height="760" alt=""><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
@@ -129,6 +131,8 @@ const move=()=>{queued=false;const on=!still.matches,y=on?Math.max(0,scrollY):0,
 // The sun starts high and sets into the sea over the first part of the scroll, then rises again on the way back up
 // On narrow screens it starts lower, clear of the intro text
 const set=Math.min(1,y/(vh*.62)),low=innerWidth<880?160:0;$('sun').setAttribute('transform',`translate(0 ${(low+set*(.75+.25*set)*(380-low)).toFixed(1)})`);
+// The sky warms to sunset colors as it goes down, and the water near the horizon picks them up
+const warm=set*set*(3-2*set);$('sunset').setAttribute('opacity',warm.toFixed(3));$('shine').setAttribute('opacity',(warm*.7).toFixed(3));
 if(y<vh*1.3||!on)for(const g of layers)g.setAttribute('transform',`translate(0 ${(-y*g.dataset.k).toFixed(1)})`);
 const p=bot.parentElement.getBoundingClientRect(),reach=innerWidth>760?64:22,t=Math.max(-1,Math.min(1,(p.bottom-bot.offsetHeight/2-vh/2)/(vh*.6)));
 bot.style.transform=on?`translateY(${(t*reach).toFixed(1)}px)`:'';
