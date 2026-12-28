@@ -45,7 +45,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18p
 .lanes div::before{margin-bottom:20px}
 .sk{display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px clamp(36px,5vw,72px);margin:0;padding:0;list-style:none;font:600 clamp(40px,5vw,64px)/1.2 "Cormorant Garamond",Georgia,serif;color:#a9dbe4}
 #music .two,#skills .two{align-items:start}#ring{color:transparent}
-.two #sound{max-width:none}.deck{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:8px;min-height:104px}.deck iframe{display:block;border:0;border-radius:12px}
+.two #sound{max-width:none}.deck{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;margin-top:8px;min-height:104px}.deck iframe{display:block;border:0;border-radius:12px;opacity:0;transition:opacity 2s ease}.deck.ready iframe{opacity:1}
 button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 #cd{width:104px;height:104px;border-radius:50%;box-shadow:0 8px 22px #03192780}
 .disc{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--wm) 0 8%,#f2fafa 8.6% 12%,var(--coral) 12.6% 31%,#f2fafa 31.6% 33.5%,#0000 34.2%),repeating-radial-gradient(circle,#ffffff26 0 1px,#0000 1px 4px),conic-gradient(#e9f5f7,#8fcfdc 40deg,#f7fbfb 75deg,#ffd3c4 110deg,#dceff3 150deg,#7fc0d0 215deg,#f7fbfb 250deg,#c9d8f0 295deg,#e9f5f7);animation:spin 3.2s linear infinite paused}
@@ -111,8 +111,8 @@ if(y<vh*1.3||!on)for(const g of layers)g.setAttribute('transform',`translate(0 $
 const p=bot.parentElement.getBoundingClientRect(),reach=innerWidth>760?64:22,t=Math.max(-1,Math.min(1,(p.bottom-bot.offsetHeight/2-vh/2)/(vh*.6)));
 bot.style.transform=on?`translateY(${(t*reach).toFixed(1)}px)`:'';
 // The player drifts up and the sound wave swells as the music section arrives
-const sb=sound.parentElement.getBoundingClientRect().top,e0=on?Math.max(0,Math.min(1,(vh*.98-sb)/(vh*.55))):1,ease=e0*e0*(3-2*e0);
-for(const n of drifters){n.style.opacity=ease.toFixed(3);n.style.transform=on?`translateY(${((1-ease)*70).toFixed(1)}px)`:''}
+const sb=sound.parentElement.getBoundingClientRect().top,e0=on?Math.max(0,Math.min(1,(vh-sb)/(vh*.62))):1,ease=e0*e0*(3-2*e0);
+for(const n of drifters){n.style.opacity=ease.toFixed(3);n.style.transform=on?`translateY(${((1-ease)*32).toFixed(1)}px)`:''}
 if(sound.getBoundingClientRect().top<vh*1.2||!sound.firstChild)sound.innerHTML=[['#1a7596',74,.9],['#3f9db3',56,.6],['#a9dbe4',38,.3],['#ffa68c',62,0]].map(([c,a,o],i)=>{let d='';
 for(let x=0;x<=480;x+=6)d+=(x?'L':'M')+x+' '+(100+Math.sin(x/(24+i*3)+o*4+y*.006*(1+i*.3))*a*(.05+.95*ease)*Math.sin(Math.PI*x/480)**2).toFixed(1);return `<path d="${d}" stroke="${c}" stroke-width="${i===3?4:3}"/>`}).join('');
 if(on){const wt=whale.parentElement.getBoundingClientRect();whale.style.transform=`translateX(${Math.max(-70,Math.min(70,(wt.bottom-vh*.7)*-.16)).toFixed(1)}px)`;ring.style.transform=`rotate(${(y*.035).toFixed(2)}deg)`;turtle.style.transform=`translateY(${Math.max(-10,Math.min(60,(turtle.parentElement.getBoundingClientRect().top-vh*.4)*.14)).toFixed(1)}px)`}
@@ -124,23 +124,24 @@ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue)
 // Browsers may block sound until the visitor taps something, so the CD is also a play button.
 const songs='7e2t41hCiR0sV4Lgv555v3 5Ld10bYh99Vb85kJnSGoSU 0eFMbKCRw8KByXyWBw8WO7 6Wobsw9uZ0D0xkfOjxXSq9 7GDgpad2BQVuDUzaxHFakc 3d3ELsqKlQ7WA0a10Isu3l 0aZG8KWrpRnsGL0loUkfSj 3gYWGRS64XrGSrjD3vvtga 1dAKL41zeVDP8PiLJDsRQv 2GquhrcHbl2zOnF5javAFp 0kPhwAgoX0tB2lIO3zmRik 3gmn76fCtpDazGMnN0QMHX 7AMGgAPFczs3wJgMqu6Eqi 5Mysty4YeFTdu2Xm7O2yHM 60VaORSJ5x1D4ZPSc0g2En 4QqROKO0RtV5CvxE7g90uw 6kKC35sKUh2FUx4M0qAL44 6pp6xf9zS55GD4nr318XUH 3entdIWiOuQfcXIkJEABsV 4MagTPnkPiDuIa4P8GtW1b 6T17ZI0glfM2IGLdUwtnLK 6wBpO4Xc4YgShnENGSFA1M 6tuTpe37ljVcrJeZAAKBE1 3Vr3zh0r7ALn8VLqCiRR10 6nICBdDevG4NZysIqDFPEa 4WFfPxJv1KRekG6mxn837K 7Ji60z4V0d0IUbuZMkpjJa 37xebnhvUyM8VyyDDeo65d 6HjYE79OOCGEhkIRfXLqrz 3G7MgLuWLzUJQflWOCDZit 1vvoCAUWVRBjCarEvB6Khd 1ZPeaPDjQOOC8hw1mNjyjF 1bvENXZkfwczh5twv5wVYQ 02HyFYmpzt02VJ8k0CqxKj 6bHo2Z2WrmB03XFMbr5E9m 0NqmROY1BA3g9A7ZqF8D6O 2NtidJuimmXzUsExfMYcvk 21LtZQQMQYwVIxc9O9Ygq8 4Aw8n6r2vuU0KUo1a2nftp 5q288Nbf39kqh2HtI2H2op'.split(' ').map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>'spotify:track:'+v[1]);
 const cd=$('cd'),say=$('say');
-// Soft surf, made in the browser: it builds on the way into the music section and fades once a song plays.
-// It stops by itself after 20 seconds, and stays silent if the visitor paused the music.
+// Soft surf, made in the browser: it builds from far off on the way to the music section, then fades slowly under the song.
+// Spotify’s embed has no volume control, so this crossfade is what eases the song in.
+// It stops by itself after 45 seconds, and stays silent if the visitor paused the music.
 let deck=null,at=0,playing=false,here=false,want=false,ours=false,off=false,left=1e9,hint=0,skipped=0;
 let surf=null,near01=0,since=0,lead=0,spent=false;
 const makeSurf=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;const c=new A(),sr=c.sampleRate,N=sr*9,F=sr,b=c.createBuffer(2,N,sr);
 for(let ch=0;ch<2;ch++){const raw=new Float32Array(N+F),o=b.getChannelData(ch);let v=0;for(let i=0;i<N+F;i++){v=v*.985+(Math.random()*2-1)*.06;raw[i]=v}
 for(let i=0;i<N;i++){const k=i<F?i/F:1;o[i]=k<1?raw[i]*Math.sqrt(k)+raw[N+i]*Math.sqrt(1-k):raw[i]}}
-const src=c.createBufferSource(),low=c.createBiquadFilter(),swell=c.createGain(),out=c.createGain();src.buffer=b;src.loop=true;low.type='lowpass';low.frequency.value=650;swell.gain.value=.6;out.gain.setValueAtTime(0,c.currentTime);
+const src=c.createBufferSource(),low=c.createBiquadFilter(),swell=c.createGain(),out=c.createGain();src.buffer=b;src.loop=true;low.type='lowpass';low.frequency.value=650;swell.gain.value=.6;out.gain.value=0;out.gain.setValueAtTime(0,c.currentTime);
 for(const [f,p,a] of [[.12,swell.gain,.32],[.12,low.frequency,330],[.071,swell.gain,.1]]){const l=c.createOscillator(),g=c.createGain();l.frequency.value=f;g.gain.value=a;l.connect(g).connect(p);l.start()}
 src.connect(low).connect(swell).connect(out).connect(c.destination);src.start();return{c,out}};
 const tide=()=>{if(near01<.02){since=0;spent=false}
 let v=off||playing||spent||document.hidden?0:near01;
 if(v>.02&&!surf)surf=makeSurf();if(!surf)return;
-if(v>.02){if(surf.c.state==='suspended')surf.c.resume().catch(()=>{});else{since=since||Date.now();if(Date.now()-since>20000){spent=true;v=0}}}
-surf.out.gain.setTargetAtTime(v*.55,surf.c.currentTime,playing?1.4:.9);
+if(v>.02){if(surf.c.state==='suspended')surf.c.resume().catch(()=>{});else{since=since||Date.now();if(Date.now()-since>45000){spent=true;v=0}}}
+surf.out.gain.setTargetAtTime(v*.55,surf.c.currentTime,playing?3.5:1.2);
 if(v<.02&&surf.c.state==='running'&&surf.out.gain.value<.002)surf.c.suspend()};
-const reach=()=>{const b=$('music').getBoundingClientRect(),h=innerHeight,k=Math.min((h*1.1-b.top)/(h*.65),(b.bottom-h*.1)/(h*.4));near01=Math.max(0,Math.min(1,k));near01*=near01};
+const reach=()=>{const b=$('music').getBoundingClientRect(),h=innerHeight,k=Math.min((h*1.9-b.top)/(h*1.5),(b.bottom-h*.1)/(h*.4));near01=Math.max(0,Math.min(1,k));near01*=near01};
 addEventListener('scroll',reach,{passive:true});reach();setInterval(tide,300);
 for(const n of ['pointerdown','keydown'])addEventListener(n,()=>{if(near01>.02&&!off&&!playing&&!spent){surf=surf||makeSurf();if(surf&&surf.c.state==='suspended')surf.c.resume().catch(()=>{})}});
 // The CD spins up over four seconds
@@ -153,11 +154,12 @@ const onUpdate=({data:d})=>{if(d.duration&&d.position>=d.duration-60){if(here&&!
 if(!d.isPaused){if(d.duration)left=d.duration-d.position;if(!d.isBuffering&&!playing)show(true);if(!here&&!want)deck.pause();return}
 if(!playing)return;show(false);
 if(left<2500&&here&&!ours)skip();else{if(!ours)off=true;say.textContent='Paused'}};
-window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:songs[0],width:'100%',height:80},c=>{deck=c;c.addListener('playback_update',onUpdate);c.addListener('ready',()=>{if(want&&!playing)play()})});
+window.onSpotifyIframeApiReady=api=>api.createController($('player'),{uri:songs[0],width:'100%',height:80},c=>{deck=c;c.addListener('playback_update',onUpdate);const reveal=()=>document.querySelector('.deck').classList.add('ready');setTimeout(reveal,6000);c.addListener('ready',()=>{reveal();if(want&&!playing)play()})});
 cd.onclick=()=>{if(playing){off=true;pause()}else{off=false;play()}};
 $('next').onclick=()=>{off=false;if(deck)skip()};
-const near=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;near.disconnect();const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.onerror=()=>say.textContent='The music player could not load';document.body.append(j)},{rootMargin:'900px'});
-near.observe($('music'));
-const inView=new IntersectionObserver(e=>{here=e[e.length-1].isIntersecting;clearTimeout(lead);if(here){if(!off)lead=setTimeout(play,surf&&surf.c.state==='running'?2000:0)}else pause()},{rootMargin:'-40% 0px -40% 0px'});
+// Load the player soon after the page itself, so it is ready long before anyone scrolls down to it
+const load=()=>setTimeout(()=>{const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.onerror=()=>say.textContent='The music player could not load';document.body.append(j)},800);
+if(document.readyState==='complete')load();else addEventListener('load',load);
+const inView=new IntersectionObserver(e=>{here=e[e.length-1].isIntersecting;clearTimeout(lead);if(here){if(!off)lead=setTimeout(play,surf&&surf.c.state==='running'?3500:1200)}else pause()},{rootMargin:'-40% 0px -40% 0px'});
 inView.observe($('music'));
 }</script></body></html>
