@@ -23,7 +23,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18p
 .pool{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}.pool img{position:absolute;inset:0;width:100%;height:100%}.pool img:first-child{inset:-6%;width:112%;height:112%}
 .turtle{position:absolute;right:max(24px,calc(50% - 540px));top:clamp(112px,13vw,190px);width:clamp(104px,18vw,220px);height:auto;overflow:visible}
 /* Clouds fade in with the page and float across the whole sky, right to left */
-#clouds{animation:arrive 4s ease-out both}@keyframes arrive{from{opacity:0}}.cloud{animation:cloud 130s linear infinite}@keyframes cloud{from{transform:translateX(1460px)}to{transform:translateX(-700px)}}
+#clouds{opacity:.5;animation:arrive 4s ease-out both}@keyframes arrive{from{opacity:0}}.cloud{animation:cloud 130s linear infinite}@keyframes cloud{from{transform:translateX(1460px)}to{transform:translateX(-700px)}}
 /* A few faint petals let go of the blossoms */
 .petal{position:absolute;width:var(--s);height:calc(var(--s)*.78);border-radius:80% 12% 75% 30%;background:linear-gradient(135deg,#f6c3c2,#e79a9f);opacity:0;pointer-events:none;animation:fall var(--t) linear var(--d) infinite,flutter 3.7s ease-in-out var(--d) infinite alternate}
 @keyframes fall{0%{opacity:0;transform:translate(0,0)}8%{opacity:.5}70%{opacity:.42}100%{opacity:0;transform:translate(var(--x),52vh)}}@keyframes flutter{from{translate:-14px 0;rotate:-50deg}to{translate:16px 5px;rotate:115deg}}
@@ -124,7 +124,7 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <footer id="contact"><img class="wave lift" src="art/crest-back.webp" width="2000" height="330" alt=""><img class="wave" src="art/crest-contact.webp" width="2000" height="330" alt="">
 <svg class="turtle" id="turtle" viewBox="0 0 240 200" aria-hidden="true"><g transform="rotate(-24 120 100)" stroke-linecap="round" stroke-linejoin="round"><g fill="#6fb7c4"><path d="M150 62C158 34 184 14 214 16C206 40 190 62 166 78Z"/><path d="M150 138C160 164 182 182 210 184C206 160 190 138 166 122Z"/><path d="M66 70C50 56 34 52 18 56C24 72 42 84 62 88Z"/><path d="M66 130C50 144 34 148 18 144C24 128 42 116 62 112Z"/><path d="M172 84C190 76 214 82 220 100C214 118 190 124 172 116Z"/></g><g fill="#0a3045"><circle cx="207" cy="92" r="3"/><circle cx="207" cy="108" r="3"/></g><path d="M52 100C54 66 88 48 122 50C156 52 180 74 182 100C180 126 156 148 122 150C88 152 54 134 52 100Z" fill="#1b6f8d"/><path d="M66 100C68 74 94 61 122 62C149 64 168 80 170 100C168 120 149 136 122 138C94 139 68 126 66 100Z" fill="#2f8fa9"/><path d="M96 100L108 80H134L146 100L134 120H108ZM108 80L98 64M134 80L144 66M146 100H169M134 120L144 134M108 120L98 136M96 100H67" fill="none" stroke="#a9dbe4" stroke-width="2.500"/></g><g fill="none" stroke="#6fb7c4" stroke-width="2.500"><circle cx="222" cy="22" r="7"/><circle cx="204" cy="6" r="3.500"/></g></svg><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div>
 <svg class="floor" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200C240 150 420 172 640 196S1080 226 1440 166V260H0Z" fill="#07324a"/><g id="kelp"></g><path d="M0 232C260 204 520 236 780 228S1220 206 1440 226V260H0Z" fill="#0a4560"/></svg></footer></div>
-<button id="float">Play ocean sound</button>
+<button id="float">Play sounds</button>
 <script>{
 const $=i=>document.getElementById(i);
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
@@ -174,21 +174,36 @@ for(let ch=0;ch<2;ch++){const raw=new Float32Array(N+F),o=b.getChannelData(ch);l
 for(let i=0;i<N;i++){const k=i<F?i/F:1;o[i]=k<1?raw[i]*Math.sqrt(k)+raw[N+i]*Math.sqrt(1-k):raw[i]}}
 const src=c.createBufferSource(),low=c.createBiquadFilter(),swell=c.createGain(),out=c.createGain();src.buffer=b;src.loop=true;low.type='lowpass';low.frequency.value=650;swell.gain.value=.6;out.gain.value=0;out.gain.setValueAtTime(0,c.currentTime);
 for(const [f,p,a] of [[.12,swell.gain,.32],[.12,low.frequency,330],[.071,swell.gain,.1]]){const l=c.createOscillator(),g=c.createGain();l.frequency.value=f;g.gain.value=a;l.connect(g).connect(p);l.start()}
-src.connect(low).connect(swell).connect(out).connect(c.destination);src.start();return{c,out}};
+src.connect(low).connect(swell).connect(out).connect(c.destination);src.start();
+// The chimes ring through a short, soft echo, like open air
+const bell=c.createGain(),air=c.createConvolver(),wet=c.createGain(),ir=c.createBuffer(2,sr*2.2,sr);bell.gain.value=0;wet.gain.value=.5;
+for(let ch=0;ch<2;ch++){const o=ir.getChannelData(ch);let v=0;for(let i=0;i<o.length;i++){v=v*.6+(Math.random()*2-1)*.4;o[i]=v*Math.exp(-i/sr*3.2)}}
+air.buffer=ir;bell.connect(c.destination);bell.connect(air).connect(wet).connect(c.destination);
+return{c,out,bell}};
+// Wind chimes at the top of the page: metal tubes tuned to a pentatonic scale, struck in loose handfuls as the breeze comes and goes.
+// Each tube rings with the uneven overtones of a real metal pipe, the high ones dying away first.
+const tubes=[784,880,1046.5,1174.7,1318.5,1568,1760];let top01=1,tube=3;
+const strike=(f,force,when,side)=>{const{c,bell}=surf,t=c.currentTime+when,pan=c.createStereoPanner?c.createStereoPanner():c.createGain();if(pan.pan)pan.pan.value=side;pan.connect(bell);
+for(const [m,a,d] of [[1,1,3.4],[2.76,.42,1.7],[5.4,.16,.7],[8.93,.05,.25]]){if(f*m>14000)continue;const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m*(1+(Math.random()-.5)*.003);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*force,t+.004);g.gain.exponentialRampToValueAtTime(a*force*.001,t+d);o.connect(g).connect(pan);o.start(t);o.stop(t+d);if(m===1)o.onended=()=>pan.disconnect()}};
+const breeze=()=>{const quiet=!surf||surf.c.state!=='running'||top01<.02||off||playing||hush||document.hidden;
+if(!quiet){const n=1+Math.floor(Math.random()*Math.random()*6);let w=.05;for(let i=0;i<n;i++){tube=Math.max(0,Math.min(tubes.length-1,tube+Math.floor(Math.random()*5)-2));strike(tubes[tube],.035+Math.random()*.05,w,(tube/(tubes.length-1)-.5)*1.1);w+=.09+Math.random()*.42}}
+setTimeout(breeze,quiet?600:1500+Math.random()*3800)};setTimeout(breeze,900);
 const wake=()=>{surf=surf||makeSurf();asked=true;if(surf&&surf.c.state==='suspended')surf.c.resume().catch(()=>{})};
 const tide=()=>{const v=off||playing||hush||document.hidden?0:.3+.7*near01;
 if(v&&!asked)wake();if(!surf)return;
 surf.out.gain.setTargetAtTime(v*.55,surf.c.currentTime,playing?3.5:1.6);
+surf.bell.gain.setTargetAtTime(v?top01*top01:0,surf.c.currentTime,.5);
 if(!v&&surf.c.state==='running'&&surf.out.gain.value<.002){surf.c.suspend();asked=false}
 dock()};
-const reach=()=>{const b=$('music').getBoundingClientRect(),h=innerHeight,k=Math.min((h*1.9-b.top)/(h*1.5),(b.bottom-h*.1)/(h*.4));near01=Math.max(0,Math.min(1,k));near01*=near01};
+const reach=()=>{const b=$('music').getBoundingClientRect(),h=innerHeight,k=Math.min((h*1.9-b.top)/(h*1.5),(b.bottom-h*.1)/(h*.4));near01=Math.max(0,Math.min(1,k));near01*=near01;top01=Math.max(0,1-scrollY/(h*.95))};
 addEventListener('scroll',reach,{passive:true});reach();setInterval(tide,300);setTimeout(tide);
 for(const n of ['pointerdown','keydown'])addEventListener(n,e=>{if(e.target!==float&&!off&&!playing&&!hush)wake()});
 // The CD spins up over four seconds
 const disc=cd.firstElementChild,spinUp=()=>{const a=disc.getAnimations?.()[0];if(!a)return;const t0=performance.now();const step=t=>{if(!playing)return;const k=Math.max(0,Math.min(1,(t-t0)/4000));a.playbackRate=.05+.95*k*k;if(k<1)requestAnimationFrame(step)};a.playbackRate=.05;requestAnimationFrame(step)};
 const show=on=>{if(on&&!playing)setTimeout(spinUp);playing=on;cd.setAttribute('aria-pressed',on);cd.setAttribute('aria-label',on?'Pause music':'Play music');if(on){want=true;started=true;clearTimeout(hint);say.textContent=mood?`Playing something ${{H:'hype',C:'chill',L:'for late nights'}[mood]}`:'Playing from my playlist'}dock()};
 // The corner button controls the ocean first, then the music once a song has started
-const dock=()=>{const t=started?(want?'Pause music':'Play music'):surf&&surf.c.state==='running'&&!hush?'Mute ocean sound':'Play ocean sound';
+const dock=()=>{const t=started?(want?'Pause music':'Play music'):surf&&surf.c.state==='running'&&!hush?'Mute sounds':'Play sounds';
 float.hidden=started&&here;if(float.textContent!==t)float.textContent=t};
 const play=()=>{want=true;ours=false;dock();if(!deck)return;deck.resume();clearTimeout(hint);if(!playing)say.textContent='Loading a song';hint=setTimeout(()=>{if(!playing)say.textContent='Tap the CD to play'},6000)};
 const pause=()=>{want=false;ours=true;dock();clearTimeout(hint);if(deck)deck.pause()};
