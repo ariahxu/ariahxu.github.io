@@ -18,12 +18,12 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:6px}a:hover{
 .hero .in{position:relative}
 nav{display:flex;flex-wrap:wrap;gap:0 clamp(28px,4vw,56px);padding-top:clamp(18px,3.4vh,36px)}nav a{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:18px;text-decoration:none}nav a:hover{text-decoration:underline}
 .hi{margin-top:clamp(40px,11vh,130px)}.hi p{margin-top:clamp(22px,3.4vh,36px);font-size:clamp(20px,1.9vw,24px);line-height:1.45;max-width:36ch}
-.hero .blossom{position:absolute;top:0;right:0;width:clamp(210px,40vw,600px);height:auto;pointer-events:none}.mark img{display:block;width:44px;height:44px}
+.hero .blossom{position:absolute;top:-1.4vw;right:-1.6vw;width:clamp(300px,55vw,860px);height:auto;pointer-events:none}.mark img{display:block;width:44px;height:44px}
 .whale{position:absolute;right:5%;bottom:calc(var(--crest)*.8);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
 .pool{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}.pool img{position:absolute;inset:0;width:100%;height:100%}.pool img:first-child{inset:-6%;width:112%;height:112%}
 .turtle{position:absolute;right:max(24px,calc(50% - 540px));top:clamp(112px,13vw,190px);width:clamp(104px,18vw,220px);height:auto;overflow:visible}
 /* Clouds form one by one while someone stays at the top, drift across, thin out and form again */
-.cloud{opacity:0;animation:cloud 110s linear infinite}@keyframes cloud{0%{opacity:0;transform:translateX(-130px)}10%,82%{opacity:var(--o)}100%{opacity:0;transform:translateX(330px)}}
+.cloud{opacity:0;animation:cloud 110s linear infinite}@keyframes cloud{0%{opacity:0;transform:translateX(-130px)}3.5%,85%{opacity:var(--o)}100%{opacity:0;transform:translateX(330px)}}
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
 :root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:calc(var(--crest) + clamp(56px,7vw,110px))}#swim{padding-bottom:calc(var(--crest) + clamp(96px,14vw,200px))}
@@ -68,19 +68,19 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 @media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes ul{align-self:start;font-size:16px;line-height:1.45;text-align:left}}
 @media(max-width:600px){.times li{grid-template-columns:1fr auto}.times .meet{grid-column:1/-1;text-align:left;font-size:16px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
-@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-40px;width:190px;right:-14px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,.wave,.cloud,#motes i{animation:none}.cloud{opacity:.6}#motes i{opacity:.35}.plate,.cad,.times{transition:none}}
+@media(max-width:480px){nav{gap:0 10px;justify-content:space-between}.mark{flex-basis:100%}.hero .blossom{top:-36px;width:310px;right:-16px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,.wave,.cloud,#motes i{animation:none}.cloud{opacity:.8}#motes i{opacity:.35}.plate,.cad,.times{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
 <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#a9a6c9"/><stop offset=".24" stop-color="#dcaebd"/><stop offset=".44" stop-color="#f9b196"/><stop offset=".6" stop-color="#ffa45f"/></linearGradient>
 <linearGradient id="gleam" x2="0" y2="1"><stop stop-color="#ff9a62" stop-opacity=".75"/><stop offset="1" stop-color="#f08a78" stop-opacity="0"/></linearGradient>
 </defs>
-<rect y="-90" width="1440" height="1000" fill="url(#sky)"/><rect id="sunset" y="-90" width="1440" height="1000" fill="url(#dusk)" opacity="0"/><g id="sun"><image href="art/sun.webp" x="955" y="112" width="430" height="430"/></g><g id="clouds"><image class="cloud" href="art/cloud-1.webp" x="860" y="20" width="620" height="198" style="--o:0.95;animation-delay:2s;animation-duration:95s"/><image class="cloud" href="art/cloud-2.webp" x="330" y="130" width="560" height="179" style="--o:0.8;animation-delay:8s;animation-duration:120s"/><image class="cloud" href="art/cloud-3.webp" x="1010" y="170" width="430" height="138" style="--o:0.85;animation-delay:16s;animation-duration:105s"/><image class="cloud" href="art/cloud-1.webp" x="20" y="-60" width="520" height="166" style="--o:0.75;animation-delay:26s;animation-duration:130s"/><image class="cloud" href="art/cloud-2.webp" x="700" y="-80" width="680" height="218" style="--o:0.9;animation-delay:38s;animation-duration:115s"/><image class="cloud" href="art/cloud-3.webp" x="470" y="250" width="460" height="147" style="--o:0.7;animation-delay:52s;animation-duration:125s"/><image class="cloud" href="art/cloud-1.webp" x="1120" y="-40" width="420" height="134" style="--o:0.85;animation-delay:66s;animation-duration:100s"/></g>
+<rect y="-90" width="1440" height="1000" fill="url(#sky)"/><rect id="sunset" y="-90" width="1440" height="1000" fill="url(#dusk)" opacity="0"/><g id="sun"><image href="art/sun.webp" x="955" y="112" width="430" height="430"/></g><g id="clouds"><image class="cloud" href="art/cloud-1.webp" x="860" y="20" width="620" height="198" style="--o:1;animation-delay:0s;animation-duration:95s"/><image class="cloud" href="art/cloud-2.webp" x="330" y="130" width="560" height="179" style="--o:1;animation-delay:1s;animation-duration:120s"/><image class="cloud" href="art/cloud-3.webp" x="1010" y="170" width="430" height="138" style="--o:1;animation-delay:2.5s;animation-duration:105s"/><image class="cloud" href="art/cloud-1.webp" x="20" y="-60" width="520" height="166" style="--o:1;animation-delay:4s;animation-duration:130s"/><image class="cloud" href="art/cloud-2.webp" x="700" y="-80" width="680" height="218" style="--o:1;animation-delay:6s;animation-duration:115s"/><image class="cloud" href="art/cloud-3.webp" x="470" y="250" width="460" height="147" style="--o:1;animation-delay:8s;animation-duration:125s"/><image class="cloud" href="art/cloud-1.webp" x="1120" y="-40" width="420" height="134" style="--o:1;animation-delay:11s;animation-duration:100s"/></g>
 <g data-k="-.12"><image class="mt" href="art/peaks-far.webp" y="156" width="1440" height="374.400"/></g><g data-k="-.05"><image class="mt" href="art/peaks-near.webp" y="158" width="1440" height="374.400"/></g>
 <rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="boat" transform="translate(1046 584)" fill="#17384b"><path d="M-46-7C-30 4 26 5 50-10C44 6 30 11 2 11S-38 6-46-7Z"/><path d="M-8 0C-9-12-5-20 1-20S10-12 9 0Z"/><path d="M-13-19L1-29L15-19Z"/><path d="M8-9L46-40" stroke="#17384b" stroke-width="1.600"/><path d="M-36 17H34M-20 22H22" stroke="#17384b" stroke-width="2" opacity=".3" stroke-linecap="round"/></g></g>
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
-<img class="blossom" src="art/blossom.webp" width="1000" height="760" alt=""><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<img class="blossom" id="blossom" src="art/blossom.webp" width="1000" height="760" alt=""><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
 <div class="sea" id="sea"><div class="water" aria-hidden="true"><canvas id="water"></canvas></div><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt=""><div id="motes" aria-hidden="true"></div>
 <main>
@@ -279,4 +279,24 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wakeSea()}).obser
 still.addEventListener('change',wakeSea);for(const n of ['scroll','resize'])addEventListener(n,()=>{if(still.matches&&seen)draw()},{passive:true});
 cv.addEventListener('webglcontextlost',()=>{seen=false;document.documentElement.classList.remove('live')});
 }}}
+// The blossoms hang from their branch: the picture is bent a little more the further down it goes, so the tips swing and the branch holds still
+{const im=$('blossom'),cv=document.createElement('canvas'),gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,depth:false});
+const start=()=>{const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o},g=gl.createProgram();
+gl.attachShader(g,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+gl.attachShader(g,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D I;uniform float T;
+void main(){float d=pow(clamp(u.y/.64,0.,1.),1.35);float gust=.62+.38*sin(T*.23)*sin(T*.37+1.);
+float sway=sin(T*.95+u.x*2.6)+.42*sin(T*1.7+u.x*7.+u.y*3.)+.16*sin(T*3.1+u.x*17.+u.y*9.);
+vec2 q=u-vec2(sway*.03*gust*d,(.010*sin(T*1.15+u.x*5.)-.006*sway*sway)*gust*d);
+gl_FragColor=texture2D(I,q);}`));
+gl.bindAttribLocation(g,0,'a');gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS))return;gl.useProgram(g);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+const T=gl.getUniformLocation(g,'T');let seen=false,run=0,prev=0,clock=0;cv.className='blossom';cv.setAttribute('aria-hidden','true');cv.style.aspectRatio='1000/760';im.after(cv);
+const draw=()=>{const W=Math.min(1300,Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1))),V=Math.round(W*.76);if(!W)return;if(cv.width!==W){cv.width=W;cv.height=V;gl.viewport(0,0,W,V)}gl.uniform1f(T,clock);gl.drawArrays(gl.TRIANGLES,0,3);im.style.visibility='hidden'};
+const loop=t=>{run=0;if(!seen||still.matches)return;run=requestAnimationFrame(loop);if(t-prev<30)return;clock+=Math.min(t-prev,100)/1000;prev=t;draw()};
+const go=()=>{cv.style.display=still.matches?'none':'';if(still.matches)im.style.visibility='';else if(seen&&!run)run=requestAnimationFrame(loop)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(im);still.addEventListener('change',go);
+cv.addEventListener('webglcontextlost',()=>{seen=false;cv.remove();im.style.visibility=''})};
+if(gl)im.decode().then(start).catch(()=>{})}
 }</script></body></html>
