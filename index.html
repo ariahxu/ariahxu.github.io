@@ -91,7 +91,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 .plain .hero{height:auto;min-height:0;background:var(--mint)}.plain nav{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.plain .hi{margin-block:clamp(64px,10vw,150px) 0;padding-bottom:clamp(84px,12vw,180px)}.plain #now .in{border-top:0;padding-top:0}
 .plain .mark img{position:absolute;opacity:0}.plain .mark::before{content:"";width:48px;height:48px;background:url(fern.svg) center/contain no-repeat}
 .plain .in{width:min(1400px,100% - 2*clamp(24px,2.8vw,56px));margin-left:max(clamp(24px,2.8vw,56px),calc((100% - 1400px)*.3))}.plain .hero{border-radius:0 0 50% 50%/0 0 clamp(28px,4vw,64px) clamp(28px,4vw,64px)}
-.fern{position:absolute;right:clamp(-20px,3vw,90px);bottom:-14px;width:clamp(300px,41vw,600px);height:auto;pointer-events:none;transform-origin:56% 100%;animation:fern 7s ease-in-out infinite alternate}@keyframes fern{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+.fern{position:absolute;right:clamp(-20px,3vw,90px);bottom:-14px;width:clamp(300px,41vw,600px);height:auto;padding:0;border:0;border-radius:24px;background:none;cursor:pointer;transform-origin:56% 100%;animation:fern 7s ease-in-out infinite alternate}@keyframes fern{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
 .hello{display:block;margin-bottom:.12em;font-size:.44em;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:var(--coral)}.start{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.start a{display:flex;align-items:center;min-height:50px;padding:0 26px;border-radius:25px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}.start a+a{background:#fff;color:var(--ink)}.start a:hover{background:#246445}.start a+a:hover{background:var(--leaf)}
 .plain .sea{background:none;overflow:visible}.plain :is(section,footer,#swim,#now){padding-block:clamp(44px,5.4vw,88px)}.plain :is(section,footer) .in{border-top:1px solid var(--line);padding-top:clamp(52px,6.4vw,104px)}.plain :is(.two,.facts,.box) p{line-height:1.7}
 .plain .zone{display:block;margin:0 0 28px;white-space:normal}.plain #swim .zone{margin-bottom:24px}.plain :is(.zone,.lanes){text-shadow:none}
@@ -104,6 +104,10 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 .plain #cd{box-shadow:none}.plain .disc{background:radial-gradient(circle,#fff 0 8%,#1d3b2d 8.6% 10%,#ffd3c0 10.6% 31%,#0000 31.6%),conic-gradient(from 20deg,#bfe8cc,#eefaf1 50deg,#fdf3c9 95deg,#bfe8cc 150deg,#dfeefa 215deg,#eefaf1 265deg,#ffe2d4 310deg,#bfe8cc)}
 .plain #bot [fill="#f2fafa"]{fill:#e4f6e9}.plain #bot [fill="#a9cfd8"]{fill:#bfe8cc}.plain #bot [fill="#07324a"]{fill:#2c5a44}.plain #bot [fill="#0d5975"]{fill:#2f7d57}.plain #bot [fill="#a9dbe4"]{fill:#bfe8cc}.plain #bot [fill="#ffa68c"]{fill:#ffd3c0}.plain #bot [fill="#0a3045"]{fill:#1d3b2d}.plain #bot .roll path{stroke:#9fd3b1}
 @media(min-width:900px){.plain :is(section,footer) .in{display:grid;grid-template-columns:clamp(176px,17vw,260px) minmax(0,1fr);column-gap:clamp(44px,5vw,88px)}.plain nav{width:auto;justify-content:space-between}.plain .zone{grid-column:1;grid-row:1/span 9}.plain .in>:not(.zone){grid-column:2}.plain .times{width:100%;max-width:none;padding:clamp(32px,3.4vw,52px)}.plain .times li{padding-block:15px}.plain .lanes div{padding-bottom:40px}.plain .lanes div+div::before{margin-bottom:34px}.plain footer .links{margin-top:-6px}.plain section .two{gap:clamp(56px,7vw,120px)}.plain .links{gap:8px 40px;margin-top:36px}.plain .moods{gap:16px;margin-top:22px}.plain .suggest{gap:18px;margin-top:20px}.plain #music .two h3{margin-top:60px}}
+/* Clicking the fern sends a small animal down the page to the plant beside Contact */
+.fern img{display:block;width:100%;height:auto;transform-origin:78% 100%}.fern:focus-visible{outline:2px solid var(--coral);outline-offset:-6px}.plain .hero .in{pointer-events:none}.plain :is(nav,.hi h1,.hi p,.start a){pointer-events:auto}.plain .hi h1{width:fit-content}
+.plant{position:absolute;z-index:4;right:clamp(24px,4vw,72px);bottom:96px;width:clamp(104px,10vw,140px);height:auto;pointer-events:none}.plant g{transform-box:fill-box;transform-origin:50% 100%}.plain #contact{padding-bottom:clamp(210px,19vw,250px)}
+#trail{position:absolute;z-index:3;top:0;left:0;width:100%;height:0;pointer-events:none}#trail svg{position:absolute;top:0;left:0;overflow:visible;will-change:transform}
 @media(max-width:760px){.plain .hi{padding-bottom:236px}.fern{width:250px;right:-6px}}@media(max-width:620px){.plain nav{margin:0}}@media(max-width:480px){html:not(.plain) .corner :is(#look,#float):not([hidden]){--z:78px;font-size:15px}}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lanes div{gap:4px 18px}.plate{width:112px;height:84px;grid-column:1;border-radius:14px}.plate img{width:96px}.plate .seal{width:72px}.lanes div{display:grid;grid-template-columns:112px 1fr}.lanes div::before{grid-column:1/-1}.plate{grid-row:2/4}.lanes h3{align-self:end}.lanes ul{align-self:start;font-size:16px;line-height:1.45;text-align:left}}
@@ -122,7 +126,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <g data-k="-.12"><image class="mt" href="art/peaks-far.webp" y="156" width="1440" height="374.400"/></g><g data-k="-.05"><image class="mt" href="art/peaks-near.webp" y="158" width="1440" height="374.400"/></g>
 <rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="sail" id="sail"><g id="boat" transform="translate(0 584)"><image class="bob" href="art/sampan.webp" x="-112" y="-50" width="212" height="84"/></g></g></g>
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
-<img class="fresh fern" src="art/fern.svg" width="560" height="520" alt=""><div class="bough"><img class="blossom" src="art/blossom.webp" width="1600" height="1216" alt=""></div><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a class="now" href="#now">Current projects</a><a href="#robot">Robotics</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<button class="fresh fern" id="fern" type="button" aria-label="Shake the fern"><img src="art/fern.svg" width="560" height="520" alt=""></button><div class="bough"><img class="blossom" src="art/blossom.webp" width="1600" height="1216" alt=""></div><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a class="now" href="#now">Current projects</a><a href="#robot">Robotics</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1><span class="fresh hello">Hi, I’m </span>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p><div class="fresh start"><a href="#robot">See my robot</a><a href="#contact">Get in touch</a></div></div></div></header>
 <div class="sea" id="sea"><div class="water" aria-hidden="true"><canvas id="water"></canvas></div><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt="">
 <main>
@@ -161,7 +165,8 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <div class="say"><span id="say" role="status">Tap the CD for a song from my playlist</span><button id="next">Next song</button></div></div></div></div></section>
 <section id="skills"><div class="in"><div class="zone"><h2>Skills</h2><span>4,000 to 6,000 m</span></div><ul class="sk"><li>CAD</li><li>Robotics</li><li>Python</li><li>ROS</li><li>Google Earth Engine</li></ul></div></section>
 </main>
-<footer id="contact"><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div></footer></div>
+<footer id="contact"><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div><svg class="fresh plant" id="plant" viewBox="0 0 140 112" width="140" height="112" aria-hidden="true"><ellipse cx="70" cy="105" rx="50" ry="6" fill="#e4f6e9"/><g><path transform="translate(70 104) rotate(-62)" fill="#bfe8cc" d="M0 0C-17 -19 -14 -46 0 -62C14 -46 17 -19 0 0Z"/><path transform="translate(70 104) rotate(60)" fill="#bfe8cc" d="M0 0C-17 -19 -14 -48 0 -64C14 -48 17 -19 0 0Z"/><path transform="translate(70 104) rotate(-36)" fill="#9ad6b0" d="M0 0C-19 -25 -15 -62 0 -82C15 -62 19 -25 0 0Z"/><path transform="translate(70 104) rotate(37)" fill="#9ad6b0" d="M0 0C-19 -24 -15 -60 0 -80C15 -60 19 -24 0 0Z"/><path transform="translate(70 104) rotate(-13)" fill="#74c093" d="M0 0C-19 -29 -15 -74 0 -98C15 -74 19 -29 0 0Z"/><path transform="translate(70 104) rotate(15)" fill="#74c093" d="M0 0C-19 -27 -15 -68 0 -90C15 -68 19 -27 0 0Z"/><path transform="translate(66 106) rotate(-50)" fill="#5aad7e" d="M0 0C-14 -14 -11 -34 0 -46C11 -34 14 -14 0 0Z"/><path transform="translate(74 106) rotate(48)" fill="#5aad7e" d="M0 0C-14 -14 -11 -36 0 -48C11 -36 14 -14 0 0Z"/><path transform="translate(70 107) rotate(2)" fill="#4a9c70" d="M0 0C-15 -17 -12 -42 0 -56C12 -42 15 -17 0 0Z"/></g></svg></footer></div>
+<div class="fresh" id="trail" aria-hidden="true"></div>
 <div class="corner"><button id="float">Play sounds</button><button id="look" aria-pressed="false">Change aesthetic</button></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>root.classList.contains('plain');
@@ -183,7 +188,7 @@ const f=(760-330*size)*(.93+Math.random()*.14);note(t,f,2.1,.17+.07*size,1);note
 // Drops of Chinese ink fall and bleed into wet paper: feathery tendrils that start black and thin to grey. Once they cover the screen the look changes, and the ink opens up again from where it fell
 const COVER=4.4,DONE=6.8;let ink=null;
 const mix=()=>{const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});if(!gl)return null;
-const FS=`precision highp float;uniform vec2 R;uniform float T,Z;uniform vec4 D[6];uniform vec3 I,W;
+const FS=`precision highp float;uniform vec2 R;uniform float T,Z;uniform vec4 D[3];uniform vec3 I,W;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return v;}
@@ -192,7 +197,7 @@ void main(){float U=.5*length(R);vec2 p=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)
 vec2 q=p*2.6+Z,w=vec2(fbm(q+vec2(0.,T*.10)),fbm(q+vec2(5.2,1.3-T*.08)))-.5;
 float smoke=fbm(p*4.2+w*3.4+Z),vein=1.-abs(2.*fbm(p*6.5+w*5.+Z*2.)-1.);vein=pow(vein,3.);
 float dens=0.,clear=1.,open=0.;
-for(int k=0;k<6;k++){vec4 d=D[k];vec2 v=p-d.xy;float age=T-d.z;
+for(int k=0;k<3;k++){vec4 d=D[k];vec2 v=p-d.xy;float age=T-d.z;
 if(age<0.){float f=1.+age/.42;if(f>0.){float y=mix(-1.1,0.,f*f);vec2 e=v-vec2(0.,y);float z=.011+.010*d.w;if(e.y<0.){float t=clamp(-e.y/(z*(2.4+3.*f)),0.,1.);e=vec2(e.x/max(.12,1.-t),e.y/(2.4+3.*f));}float s=1.-smoothstep(z*.72,z,length(e));dens=max(dens,s*.95);clear*=1.-s*.95;}continue;}
 float g=pow(age/3.9,.8),rad=d.w*1.5*g+.012,r=length(v);vec2 u=v/(r+1e-4);
 float ray=mix(.5,n(u*3.4+d.xy*9.+Z)*.6+n(u*7.+d.xy*5.+r*3.)*.4,smoothstep(.02,.30,r));
@@ -214,8 +219,8 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 const U={};for(const k of 'RTZDIW')U[k]=gl.getUniformLocation(g,k);cv.className='ink';cv.setAttribute('aria-hidden','true');cv.addEventListener('webglcontextlost',()=>{ink=null});return{cv,gl,U}};
 const pour=()=>{ink=ink||mix();if(!ink){turn();return}turning=true;if(!hush)audio();const{cv,gl,U}=ink,sea=plain(),rnd=(p,q)=>p+Math.random()*(q-p),half=Math.hypot(innerWidth,innerHeight)/2,ax=innerWidth/2/half,ay=innerHeight/2/half;
 let k=Math.min(1,Math.sqrt(26e4/(innerWidth*innerHeight)));const size=()=>{cv.width=Math.ceil(innerWidth*k);cv.height=Math.ceil(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height)};size();
-// The first drop lands in the middle, smaller ones around it
-const side=Math.random()<.5?-1:1,drops=[[0,0,.42,1]];[[-.62,-.38,1.15,.52],[.58,.42,1.6,.58],[.66,-.5,2.05,.42],[-.5,.6,2.4,.46],[.12,-.74,2.75,.3]].forEach(([x,y,t,z])=>drops.push([(x*side+rnd(-.1,.1))*ax,(y+rnd(-.1,.1))*ay,t+rnd(-.06,.06),z*rnd(.9,1.12)]));
+// The first drop lands in the middle, two smaller ones to either side
+const side=Math.random()<.5?-1:1,drops=[[0,0,.42,1]];[[-.6,-.4,1.35,.6],[.58,.44,2.2,.66]].forEach(([x,y,t,z])=>drops.push([(x*side+rnd(-.1,.1))*ax,(y+rnd(-.1,.1))*ay,t+rnd(-.06,.06),z*rnd(.9,1.12)]));
 gl.uniform4fv(U.D,new Float32Array(drops.flat()));gl.uniform1f(U.Z,rnd(2,40));gl.uniform3f(U.I,...(sea?[.055,.10,.135]:[.07,.12,.095]));gl.uniform3f(U.W,...(sea?[.84,.905,.915]:[.915,.965,.925]));
 cv.style.pointerEvents='';document.body.append(cv);let t0=0,last=0,slow=0,count=0,changed=false,landed=0;const falls=drops.slice().sort((a,b)=>a[2]-b[2]);
 const frame=now=>{t0=t0||now;const t=(now-t0)/1000;gl.uniform1f(U.T,t);gl.drawArrays(gl.TRIANGLES,0,3);
@@ -290,6 +295,71 @@ if(rest||calmer.matches){off.fill(0);push=0;last=0;clear();return}
 for(const p of parts)if(p.near){p.n.style.translate=`0 ${(off[p.lag]*p.k).toFixed(2)}px`;p.set=true}else if(p.set){p.n.style.translate='';p.set=false}
 run=requestAnimationFrame(step)};
 addEventListener('scroll',()=>{if(calmer.matches){was=scrollY;return}if(!run)run=requestAnimationFrame(step)},{passive:true})}
+// Click the fern on the green page: it shakes, and a small animal comes out and walks down to the plant beside Contact, where it slips away. Its footprints fade within a couple of seconds
+{const trail=$('trail'),fern=$('fern'),plant=$('plant'),NS='http://www.w3.org/2000/svg',dark='#33302e';
+const e=(x,y,a,b,c,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${r?` transform="rotate(${r} ${x} ${y})"`:''}/>`,two=(x,y,a,b,c,r=0)=>e(-x,y,a,b,c,-r)+e(x,y,a,b,c,r),p=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+// Seen from above, facing up. Legs come first so the body covers them; diagonal legs move together
+const legs=(fx,fy,bx,by,a,b,c,r=0,bb=b)=>[[-fx,fy,-r,0,b],[fx,fy,r,1,b],[-bx,by,r,1,bb],[bx,by,-r,0,bb]].map(([x,y,q,k,h])=>`<g class="leg${k}">${e(x,y,a,h,c,q)}</g>`).join('');
+const tail=(y,d)=>`<g class="tail" data-y="${y}">${d}</g>`,spikes=(a,b,n,c)=>p('M'+Array.from({length:n*2},(_,i)=>{const t=i/n*Math.PI,k=i%2?.84:1.08;return(Math.sin(t)*a*k).toFixed(1)+' '+(7-Math.cos(t)*b*k).toFixed(1)}).join('L')+'Z',c);
+const zoo={
+hedgehog:{size:.95,step:17,wide:8,mark:'toes',art:legs(12,-12,14,22,4,5.5,'#d9a98c')+e(0,-19,10.5,13,'#f3d9c2')+two(9,-17,3.8,3.8,'#d9a98c')+spikes(20,23,15,'#8a6f5e')+spikes(14,17,12,'#a98d79')+spikes(7.5,10,9,'#c4aa96')+two(4.6,-24,1.6,1.8,dark)+e(0,-32,2.8,2.4,dark)},
+rabbit:{size:1.05,step:46,wide:7,hop:true,mark:'long',art:legs(8,-10,13,25,4,6,'#c4ab97',0,9)+e(0,33,6.8,6.3,'#cdb7a4')+e(0,33.5,5,4.6,'#fff6ee')+e(0,11,15.5,20,'#d8c3b1')+e(0,-17,11.5,13,'#e0cdbd')+two(6.5,-2,4.4,14,'#c4ab97',-13)+two(6.6,-1,2.2,10,'#f4c9c0',-13)+two(8.6,-21,1.7,2.3,dark)+e(0,-29.5,2,1.6,'#e79a92')},
+turtle:{size:1,step:15,wide:14,slow:.8,mark:'claw',art:legs(17,-13,16,21,5.5,8.5,'#a5cf8d',38)+tail(24,p('M-3 24L0 35L3 24Z','#a5cf8d'))+e(0,-26,7.6,9.5,'#a5cf8d')+e(0,4,20.5,23.5,'#4f8f68')+e(0,4,17,20,'#79b98a')+p('M0-10L8-5V9L0 15L-8 9V-5Z','#5fa277')+'<path d="M0-10V-16M8-5L15-9M8 9L14 15M0 15V24M-8 9L-14 15M-8-5L-15-9" stroke="#5fa277" stroke-width="2"/>'+two(4.4,-29,1.5,1.7,dark)},
+mouse:{size:.8,step:14,wide:6,mark:'toes',art:legs(9,-7,10,19,3,4.5,'#efb8b3')+tail(24,'<path d="M0 22C9 33-9 40 2 54" fill="none" stroke="#efb8b3" stroke-width="2.6" stroke-linecap="round"/>')+e(0,9,12.5,17,'#aeb4c0')+e(0,-14,9,12.5,'#bcc2cd')+two(9.5,-11,7,7,'#aeb4c0')+two(9.5,-11,4.4,4.4,'#f3c9c5')+two(4.6,-20,1.5,1.7,dark)+e(0,-27,2,1.7,'#e58f8b')},
+fox:{size:1.15,step:21,wide:6,mark:'paw',art:legs(8,-7,9,23,3.8,7,'#7a4a35')+tail(26,e(0,41,7.5,16,'#e58a4d')+e(0,52,4.6,6.5,'#fff3e6'))+e(0,10,12,20,'#ec9a5c')+p('M-14-28L-12-12Q0-6 12-12L14-28L6-24Q0-26-6-24Z','#ec9a5c')+p('M-11.500-24L-10-17L-6-21ZM11.500-24L10-17L6-21Z','#7a4a35')+p('M-10-16Q-6-30 0-37Q6-30 10-16Q0-9-10-16Z','#f2a96f')+p('M-7.500-19Q-5-30 0-36Q-1-26-3-20ZM7.500-19Q5-30 0-36Q1-26 3-20Z','#fff3e6')+two(4,-22,1.5,1.8,dark)+e(0,-36,2.4,2.1,dark)},
+duckling:{size:.9,step:16,wide:7,waddle:7,mark:'web',art:legs(8,-4,8,-4,4,8,'#f2a154').split('</g>').slice(0,2).join('</g>')+'</g>'+p('M-6 22L0 34L6 22Z','#f3cf66')+e(0,7,15,19,'#fbe08a')+two(12,8,5,14,'#f3cf66',7)+e(0,-24,5,8,'#f2a154')+e(0,-15,10.5,10.5,'#fde9a4')+two(6,-19,1.6,1.8,dark)},
+frog:{size:.85,step:52,wide:11,hop:true,slow:.95,mark:'splay',art:legs(14,-9,17,19,4,8,'#74b868',35,13)+e(0,5,14.5,20,'#8fce80')+p('M-3-10Q0-14 3-10L2 20Q0 24-2 20Z','#b5e0a4')+two(8,-15,5.4,5.4,'#8fce80')+two(8.4,-16.500,3,3.2,'#fdfbe6')+two(8.6,-17.200,1.6,1.9,dark)},
+squirrel:{size:1,step:19,wide:7,mark:'paw',art:legs(9,-9,11,17,3.6,6,'#8d5a3f')+e(0,5,11.5,17,'#b97c56')+p('M-9-22L-10-30L-3-25ZM9-22L10-30L3-25Z','#8d5a3f')+e(0,-18,9.5,11,'#c88c65')+two(5.6,-22,1.6,1.9,dark)+e(0,-28.500,2,1.6,dark)+tail(16,e(0,34,12,22,'#a56a47')+e(0,35,6.5,17,'#d3a07c'))}};
+const marks={toes:e(0,2,2.6,2.4,'#1d3b2d')+two(3.2,-2,1.1,1.6,'#1d3b2d',20)+two(1.1,-3.500,1,1.6,'#1d3b2d'),paw:e(0,2.5,3.6,3,'#1d3b2d')+two(4.4,-1.5,1.4,2,'#1d3b2d',20)+two(1.7,-4,1.4,2,'#1d3b2d'),long:e(0,0,2.8,6.5,'#1d3b2d'),claw:e(0,1,4,3.4,'#1d3b2d')+two(2.8,-4,.8,1.6,'#1d3b2d',14)+e(0,-4.6,.8,1.6,'#1d3b2d'),
+web:p('M0 6L-6-4L-2.500-2.500L0-7L2.500-2.500L6-4Z','#1d3b2d'),splay:'<path d="M0 5L-6-3M0 5L-2-6M0 5L3-6M0 5L7-2" stroke="#1d3b2d" stroke-width="2" stroke-linecap="round"/>'};
+const add=html=>{const n=document.createElementNS(NS,'svg');n.setAttribute('width',1);n.setAttribute('height',1);n.innerHTML=html;trail.append(n);return n};
+const top=n=>n.getBoundingClientRect().top+scrollY,PER=20;
+// The way down. Wide screens have an empty column under the section names, so the animal keeps to it and stays off the words
+const route=()=>{const W=root.clientWidth,hero=document.querySelector('.hero'),hb=top(hero)+hero.offsetHeight,fx=fern.offsetLeft+fern.offsetWidth*.8,q=plant.getBoundingClientRect(),gx=q.left+q.width*.5,gy=q.bottom+scrollY-14,w=[[fx,hb-44],[fx-22,hb+4]],foot=$('contact');
+const zones=[...document.querySelectorAll('.zone')],z=zones[0].getBoundingClientRect(),wide=W>=900;
+if(wide){const inn=zones[0].parentElement,gap=parseFloat(getComputedStyle(inn).columnGap)||60,side=z.right+gap/2,mid=z.left+z.width*.5;
+const names=zones.map(n=>n.offsetTop+top(n.offsetParent)),end=names[names.length-1];
+w.push([fx-130,hb+34],[(fx+side)/2,hb+38],[side+120,hb+36],[side,hb+100]);
+let k=0;for(let y=hb+330;y<end-160;y+=300){const near=names.some(v=>y>v-130&&y<v+190);w.push([near?side:k++%2?side-12:mid,y])}
+w.push([side,end-20],[side,Math.min(end+90,gy-60)],[side+130,gy+4],[(side+gx)/2+60,gy-6])}
+else{w.push([fx-70,hb+40]);let k=0;for(let y=hb+260;y<top(foot)-60;y+=300)w.push([W*(k++%2?.88:.66),y]);w.push([W*.8,top(foot)+20],[W*.3,gy-70],[W*.45,gy])}
+w.push([gx-34,gy],[gx,gy-6]);
+const s=[];for(let i=0;i<w.length-1;i++){const a=w[i-1]||w[i],b=w[i],c=w[i+1],d=w[i+2]||c;for(let j=0;j<PER;j++){const t=j/PER,f=n=>.5*(2*b[n]+(c[n]-a[n])*t+(2*a[n]-5*b[n]+4*c[n]-d[n])*t*t+(3*b[n]-a[n]-3*c[n]+d[n])*t*t*t);s.push([f(0),f(1),0])}}
+s.push([...w[w.length-1],0]);for(let i=1;i<s.length;i++)s[i][2]=s[i-1][2]+Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);return s};
+let way=null,herd=[],prints=[],run=0,last=0,bag=[],prev='';
+// Every animal gets a turn before any comes back, in a new order each time
+const pick=()=>{if(!bag.length){bag=Object.keys(zoo).sort(()=>Math.random()-.5);if(bag[bag.length-1]===prev)bag.unshift(bag.pop())}return prev=bag.pop()};
+const shake=(n,k)=>{if(!still.matches)n.animate([0,-4,3.5,-3,2.4,-1.5,.8,0].map(a=>({transform:`rotate(${a*k}deg)`})),{duration:850,easing:'ease-out'})};
+const clear=()=>{for(const a of herd)a.n.remove();for(const m of prints)m.n.remove();herd=[];prints=[];way=null};
+const print=(a,x,y,h,side)=>{const z=a.kind,m=add(marks[z.mark]),c=Math.cos(h),q=Math.sin(h);m.style.transform=`translate(${(x+c*z.wide*side*a.k).toFixed(1)}px,${(y+q*z.wide*side*a.k).toFixed(1)}px) rotate(${h.toFixed(3)}rad) scale(${(a.k*(z.size<.9?.85:1.05)).toFixed(2)})`;m.style.opacity=.34;trail.prepend(m);prints.push({n:m,age:0})};
+const frame=t=>{run=0;const dt=Math.min(.05,last?(t-last)/1000:.016),vh=innerHeight,Y=scrollY;last=t;
+prints=prints.filter(m=>{m.age+=dt;if(m.age>2.2){m.n.remove();return false}m.n.style.opacity=(.34*Math.min(1,(2.2-m.age)/1.5)).toFixed(3);return true});
+if(herd.length&&!way)way=route();
+herd=herd.filter(a=>{a.age+=dt;const z=a.kind,s=way,end=s[s.length-1][2];if(a.age<0)return true;
+if(a.u!=null){a.d=s[Math.min(s.length-1,Math.round(a.u))][2];a.u=null}
+// It keeps its own pace, hurries to catch up when the page has been scrolled past it, and dawdles a little when it is out of sight below
+const at=a.y-Y;let v=165*(z.slow||1);if(at<vh*.42)v+=(vh*.42-at)*4/Math.max(.3,Math.abs(Math.cos(a.h)));else if(at>vh)v*=.65;v=Math.min(v,3200);a.v+=(v-a.v)*(1-Math.exp(-dt*6));
+let go=a.v*dt;a.beat+=go/z.step*Math.PI;const lift=z.hop?Math.sin(a.beat)**2:0;if(z.hop)go*=.35+1.3*lift;a.d=Math.min(end,a.d+go);
+while(a.i<s.length-2&&s[a.i+1][2]<=a.d)a.i++;while(a.i>0&&s[a.i][2]>a.d)a.i--;const b=s[a.i],c=s[a.i+1],f=(a.d-b[2])/((c[2]-b[2])||1);a.x=b[0]+(c[0]-b[0])*f;a.y=b[1]+(c[1]-b[1])*f;
+const h=Math.atan2(c[0]-b[0],b[1]-c[1]);let turn=h-a.h;turn=Math.atan2(Math.sin(turn),Math.cos(turn));a.h+=turn*(1-Math.exp(-dt*(5+a.v/90)));
+const left=end-a.d;if(left<70&&!a.home){a.home=true;shake(plant.firstElementChild.nextElementSibling,1.6)}
+const show=Math.min(1,a.age/.45,left/46),size=a.k*z.size*(.35+.65*show)*(1+.16*lift);
+a.n.style.transform=`translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${(a.h+(z.waddle||2.5)*Math.sin(a.beat)*.0175).toFixed(3)}rad) scale(${size.toFixed(3)})`;a.n.style.opacity=Math.max(0,Math.min(1,show*1.6)).toFixed(2);
+const sw=z.hop?lift*7:Math.sin(a.beat)*4.5;for(const [g,k] of a.legs)g.setAttribute('transform',`translate(0 ${(z.hop?(k?sw:-sw):k?sw:-sw).toFixed(1)})`);if(a.tail)a.tail.setAttribute('transform',`rotate(${(Math.sin(a.beat*.5)*9).toFixed(1)} 0 ${a.tail.dataset.y})`);
+const n=Math.floor(a.beat/Math.PI);if(n!==a.n0){a.n0=n;if(left>50&&a.age>.3&&a.y>Y-80&&a.y<Y+vh+80){if(z.hop){print(a,a.x,a.y,a.h,-1);print(a,a.x,a.y,a.h,1)}else print(a,a.x,a.y,a.h,n%2?1:-1)}}
+if(left<1){a.n.remove();return false}return true});
+if(herd.length||prints.length)run=requestAnimationFrame(frame);else last=0};
+const go=()=>{if(!run){last=0;run=requestAnimationFrame(frame)}};
+// If the page changes shape on the way, find the same spot on the new route
+const again=()=>{if(!way)return;for(const a of herd)a.u=a.i;way=null;go()};
+let tall=0;new ResizeObserver(()=>{const t=root.clientWidth+'x'+document.body.offsetHeight;if(t!==tall){tall=t;again()}}).observe(document.body);
+fern.onclick=()=>{const kind=zoo[pick()];shake(fern.firstElementChild,1);
+const k=root.clientWidth<760?.72:.92,s=route(),n=add(kind.art);n.style.opacity=0;
+// With animations turned off it simply appears by the fern for a moment
+if(still.matches){const [x,y]=s[Math.round(PER*1.6)];clear();trail.append(n);n.style.transform=`translate(${x}px,${y}px) rotate(200deg) scale(${k*kind.size})`;n.style.opacity=1;herd=[{n}];setTimeout(()=>{n.remove();herd=herd.filter(a=>a.n!==n)},3500);return}
+if(herd.length>5)herd.shift().n.remove();
+herd.push({n,kind,k,age:-.3,d:0,i:0,u:null,v:90,x:s[0][0],y:s[0][1],h:Math.PI,beat:0,n0:0,home:false,legs:[...n.querySelectorAll('.leg0,.leg1')].map(g=>[g,+g.getAttribute('class').slice(-1)]),tail:n.querySelector('.tail')});go()};
+addEventListener('look',clear)}
 const cd=$('cd'),say=$('say'),float=$('float');
 // Soft surf, made in the browser: it starts with the page, swells on the way to the music section, then fades slowly under the song.
 // Spotify’s embed has no volume control, so this crossfade is what eases the song in.
