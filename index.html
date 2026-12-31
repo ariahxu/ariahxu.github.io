@@ -78,6 +78,8 @@ html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):not([hidd
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):is(:nth-child(2n),#next){animation-duration:6.4s;animation-delay:-3s}
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):hover{scale:1.07;border-color:#fff}html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):active{scale:.93}
 html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);background:radial-gradient(ellipse 17% 10% at 30% 19%,#fff,#fff0),radial-gradient(circle at 50% 50%,#ffa68c 50%,#ffc4b1 86%,#fff0ea)}
+/* The paint that covers the screen while the look changes */
+.paint{position:fixed;z-index:20;inset:0;width:100%;height:100%}
 /* What is left of a bubble when it pops */
 .pop{position:fixed;z-index:6;width:0;height:0;pointer-events:none}.pop i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfeef5 60%,#6fc3d3)}.pop .ring{border:2px solid #e9fbfd;background:none}.pop.warm i{background:radial-gradient(circle at 32% 28%,#fff,#ffc4b1 60%,#ffa68c)}.pop.warm .ring{border-color:#ffd9cc;background:none}
 @keyframes float{from{translate:0 -2.5px}to{translate:0 3px}}
@@ -120,7 +122,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <g data-k="-.12"><image class="mt" href="art/peaks-far.webp" y="156" width="1440" height="374.400"/></g><g data-k="-.05"><image class="mt" href="art/peaks-near.webp" y="158" width="1440" height="374.400"/></g>
 <rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="sail" id="sail"><g id="boat" transform="translate(0 584)"><image class="bob" href="art/sampan.webp" x="-112" y="-50" width="212" height="84"/></g></g></g>
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
-<img class="fresh fern" src="art/fern.svg" width="560" height="520" alt=""><div class="bough"><img class="blossom" src="art/blossom.webp" width="1600" height="1216" alt=""></div><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a class="now" href="#now">Current projects</a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<img class="fresh fern" src="art/fern.svg" width="560" height="520" alt=""><div class="bough"><img class="blossom" src="art/blossom.webp" width="1600" height="1216" alt=""></div><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a class="now" href="#now">Current projects</a><a href="#robot">Robotics</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1><span class="fresh hello">Hi, I’m </span>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p><div class="fresh start"><a href="#robot">See my robot</a><a href="#contact">Get in touch</a></div></div></div></header>
 <div class="sea" id="sea"><div class="water" aria-hidden="true"><canvas id="water"></canvas></div><img class="ray" src="art/rays-1.webp" width="1100" height="1500" alt=""><img class="ray b" src="art/rays-2.webp" width="1100" height="1500" alt="">
 <main>
@@ -129,7 +131,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <div class="find"><div><h4>Floods and tree loss</h4><p>I took data samples from two places in the Southern Appalachian Mountains, in the summers before and after Hurricane Helene.</p><p>The massive floods Helene caused dramatically increased tree loss. <strong>In the flood zone, tree loss was about 10 times as high as in a normal year.</strong></p><p>On higher ground, tree loss rose only slightly, and that small increase could be due to chance.</p></div>
 <figure class="chart"><h4>Forest with heavy loss after Helene</h4><p class="unit">Percent of forest</p><ul class="key" aria-hidden="true"><li class="after">After Helene</li><li class="usual">Normal year</li></ul>
 <div class="plot" role="img" aria-label="Bar chart of the percent of forest with heavy loss. Flood zone: about 4.1% after Helene, 0.4% in a normal year. Higher ground: about 0.7% after Helene, 0.5% in a normal year."><i style="bottom:0.00%"><span>0%</span></i><i style="bottom:22.22%"><span>1%</span></i><i style="bottom:44.44%"><span>2%</span></i><i style="bottom:66.67%"><span>3%</span></i><i style="bottom:88.89%"><span>4%</span></i><div class="pair"><b class="after" style="height:90.22%"><span>4.1%</span></b><b class="usual" style="height:8.67%"><span>0.4%</span></b><em>Flood zone</em></div><div class="pair"><b class="after" style="height:14.67%"><span>0.7%</span></b><b class="usual" style="height:10.22%"><span>0.5%</span></b><em>Higher ground</em></div></div></figure></div></article></div></section>
-<section id="robot"><div class="in"><div class="zone"><h2>Robot</h2><span>0 to 200 m</span></div><article class="box"><h3>Troy Rex</h3>
+<section id="robot"><div class="in"><div class="zone"><h2>Robotics</h2><span>0 to 200 m</span></div><article class="box"><h3>Troy Rex</h3>
 <div class="two"><div><h4 class="big">A compact <span style="white-space:nowrap">four-motor</span> robot</h4>
 <p>I led the CAD on this Mecanum-wheeled robot for the Troy Rex high school robotics team, and made everything in the CAD files myself in Onshape. Its wheels let it drive sideways as well as forward and back.</p>
 <p>It builds on work by the team’s mentor, Jinming Xu, to adapt Infineon’s IMR reference platform to the tight packaging of competition robotics, with an NVIDIA Jetson for computing and an Intel RealSense camera for color and depth.</p>
@@ -169,13 +171,34 @@ const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>ro
 // Visitors first meet the plain page. "Change aesthetic" swaps it for the ocean and watercolor, and back. The choice is remembered, and the visitor keeps their place on the page
 {const icon=document.querySelector('link[rel=icon]');
 const label=()=>{$('look').setAttribute('aria-pressed',plain());icon.type='image/svg+xml';icon.href=plain()?'fern.svg':'logo.svg'};label();
-let turning=0;
-const turn=()=>{turning=0;const spot=scrollY>40&&[...document.querySelectorAll('header,section,footer')].find(n=>n.getBoundingClientRect().bottom>innerHeight*.4),b=spot&&spot.getBoundingClientRect(),k=spot?(innerHeight*.4-b.top)/b.height:0;
+let turning=false;
+const turn=()=>{const spot=scrollY>40&&[...document.querySelectorAll('header,section,footer')].find(n=>n.getBoundingClientRect().bottom>innerHeight*.4),b=spot&&spot.getBoundingClientRect(),k=spot?(innerHeight*.4-b.top)/b.height:0;
 root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plain()?'plain':'ocean')}catch{}
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
 dispatchEvent(new Event('look'))};
-// Leaving the ocean waits a moment, so the bubble is seen to pop
-$('look').onclick=()=>{if(turning)return;if(plain()||matchMedia('(prefers-reduced-motion:reduce)').matches)turn();else turning=setTimeout(turn,340)}}
+// A drop of paint falls into the middle of the screen and bleeds outward like wet watercolor. The look changes once the paint covers everything, then the paint dries away
+const FALL=430,SPREAD=950,HOLD=130,DRY=600;
+const pour=()=>{turning=true;const sea=plain(),[deep,body,pale]=sea?['#0a4a66','#12708c','#7cc3d0']:['#7cc795','#c4ebd0','#e6f7ea'],cv=document.createElement('canvas'),x=cv.getContext('2d'),k=.6,W=cv.width=Math.ceil(innerWidth*k),H=cv.height=Math.ceil(innerHeight*k),X=W/2,Y=H/2,far=Math.hypot(X,Y)*1.32,TAU=Math.PI*2,u=Math.min(1,.6+innerWidth/2400)*k,rnd=(p,q)=>p+Math.random()*(q-p);
+cv.className='paint';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+// Cloudy patches of thicker and thinner paint
+const wash=document.createElement('canvas');wash.width=320;wash.height=200;{const w=wash.getContext('2d');for(let i=0;i<46;i++){const r=rnd(18,75),a=rnd(-20,340),b=rnd(-20,220),c=i%2?deep:pale,g=w.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c+'3d');g.addColorStop(.6,c+'1f');g.addColorStop(1,c+'00');w.fillStyle=g;w.fillRect(a-r,b-r,2*r,2*r)}}
+const waves=[0,1,2].map(()=>[[3,.06],[5,.05],[8,.032],[13,.02],[22,.012],[37,.006]].map(([n,z])=>[n,z*rnd(.7,1.2),rnd(0,TAU),rnd(-.5,.5)]));
+const edge=(R,w,p)=>{x.beginPath();for(let i=0;i<=220;i++){const q=i/220*TAU;let m=1;for(const [n,z,f,v] of waves[w])m+=z*Math.sin(n*q+f+v*p);x[i?'lineTo':'moveTo'](X+Math.cos(q)*R*m,Y+Math.sin(q)*R*m)}x.closePath()};
+const spray=Array.from({length:16},()=>({q:rnd(0,TAU),v:rnd(70,250)*u,z:rnd(3,12)*u}));
+let t0=0,changed=0;const frame=now=>{t0=t0||now;const t=now-t0;x.clearRect(0,0,W,H);
+if(t<FALL){const p=t/FALL,y=-50*u+(Y+50*u)*p*p,z=17*u,tail=z*(1.5+3.2*p);x.fillStyle=body;x.strokeStyle=deep;x.lineWidth=1.6*u;x.beginPath();x.arc(X,y,z,-.35,Math.PI+.35);x.quadraticCurveTo(X-z*.32,y-tail*.45,X,y-tail);x.quadraticCurveTo(X+z*.32,y-tail*.45,X+z*Math.cos(-.35),y+z*Math.sin(-.35));x.fill();x.stroke();
+x.fillStyle='#ffffffa6';x.beginPath();x.ellipse(X-z*.38,y+z*.05,z*.17,z*.32,.4,0,TAU);x.fill()}
+else if(!changed){const p=Math.min(1,(t-FALL)/SPREAD),e=.55*(1-(1-p)**2)+.45*p*p*(3-2*p),R=20*u+(far-20*u)*e;
+x.fillStyle=pale;x.globalAlpha=.5;edge(R*1.07+9*u,0,p*4);x.fill();x.globalAlpha=1;
+for(const d of spray){const q=Math.min(1,p*3.2),l=d.v*(1-(1-q)**2)+24*u;x.fillStyle=body;x.beginPath();x.arc(X+Math.cos(d.q)*l,Y+Math.sin(d.q)*l,d.z,0,TAU);x.fill()}
+edge(R,1,p*4);x.fillStyle=body;x.fill();x.save();x.clip();x.globalAlpha=.75;x.imageSmoothingQuality='high';x.drawImage(wash,0,0,W,H);
+x.globalAlpha=.2;x.fillStyle=pale;edge(R*.72,2,p*4);x.fill();x.strokeStyle=deep;x.lineWidth=3*u;x.globalAlpha=.16;x.stroke();
+edge(R,1,p*4);for(const [w,o] of [[34,.1],[17,.16],[6,.4]]){x.lineWidth=w*u;x.globalAlpha=o;x.stroke()}x.restore();x.globalAlpha=1;
+if(p===1){changed=now;turn()}}
+else{const p=(now-changed-HOLD)/DRY;x.fillStyle=body;x.fillRect(0,0,W,H);x.globalAlpha=.75;x.drawImage(wash,0,0,W,H);x.globalAlpha=1;
+if(p>=1){cv.remove();turning=false;return}cv.style.opacity=p>0?1-p*p*(3-2*p):1}
+requestAnimationFrame(frame)};requestAnimationFrame(frame)};
+$('look').onclick=()=>{if(turning)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)turn();else pour()}}
 // Every bubble button pops when clicked: it bursts into a ring and droplets, does its job, then a new bubble grows in its place
 {const calm=matchMedia('(prefers-reduced-motion:reduce)'),grow=new Map();
 // The pop itself: a quick rising blip with a tiny breath of air, a little different each time. It keeps quiet when sounds are muted
