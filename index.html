@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aria Xu</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="description" content="Aria Xu, student at Troy High School: robotics, CAD and swimming.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("look")==="plain")document.documentElement.classList.add("plain")}catch{}</script>
+<script>try{if(localStorage.getItem("aesthetic")==="ocean")document.documentElement.classList.remove("plain")}catch{}</script>
 <style>
 :root{color-scheme:light;--ink:#0a3045;--w1:#0f6680;--w2:#0b4c6b;--wm:#0a405e;--w3:#083552;--w4:#042031;--soft:#d8ecf0;--foam:#f2fafa;--coral:#ffa68c}
 *{box-sizing:border-box;min-width:0}
@@ -75,22 +75,23 @@ button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;backgrou
 .suggest{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:10px;max-width:480px}.suggest label{flex:1 1 180px;font-size:17px;color:var(--soft)}.suggest input{display:block;width:100%;margin-top:4px;min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:12px;background:#062c43b3;color:var(--foam);font:inherit;font-size:17px}.suggest input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}#music .two .note{margin-top:10px;font-size:16px}
 .say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:17px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}
-/* The plain look, switched on by the "Change aesthetic" button: no ocean, no watercolor */
-.plain{--ink:#17191c;--foam:#17191c;--soft:#4b5058;--coral:#c23b22;--line:#d9dce0;background:#fff}.plain body{background:#fff}
+/* The plain look, which visitors meet first: white, light green and a few pastels. The "Change aesthetic" button switches to the ocean */
+.plain{--ink:#1d3b2d;--foam:#1d3b2d;--soft:#4a6156;--coral:#2f7d57;--line:#d5e8db;--mint:#e4f6e9;--leaf:#bfe8cc;--butter:#fdf3c9;--peach:#ffe2d4;--sky:#dfeefa;background:#fff}.plain body{background:#fff}
 .plain :is(.hero>svg,.bough,.blossom,.petal,.chime,.water,.ray,#motes,.bubble,.wave,.whale,.turtle,.floor,.pool,#sound,.zone span,.zone::after,#now .photo){display:none!important}
 .plain :is(h1,h2,h3,h4,.times strong,.sk){font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 .plain h1{font-size:clamp(56px,8vw,96px);letter-spacing:-.025em}.plain h2{font-size:28px;line-height:1.15}.plain :is(.box>h3,.box .two h3,#music .two h3){font-size:clamp(27px,2.6vw,33px);line-height:1.15}.plain :is(h4,.box .big,.lanes h3,.times strong){font-size:23px;line-height:1.2}
-.plain .hero{height:auto;min-height:0;background:none;overflow:visible}.plain nav{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.plain .hi{margin-block:clamp(56px,9vw,120px) clamp(48px,7vw,88px)}
-.plain .mark img{position:absolute;opacity:0}.plain .mark::before{content:"AX";display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--ink);color:#fff;font-weight:700}
+.plain .hero{height:auto;min-height:0;background:var(--mint);overflow:visible}.plain nav{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.plain .hi{margin-block:clamp(56px,9vw,120px) 0;padding-bottom:clamp(64px,9vw,120px)}.plain #now .in{border-top:0;padding-top:0}
+.plain .mark img{position:absolute;opacity:0}.plain .mark::before{content:"AX";display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--leaf);color:var(--ink);font-weight:700}
 .plain .sea{background:none;overflow:visible}.plain :is(section,footer,#swim,#now){padding-block:clamp(40px,5vw,72px)}.plain :is(section,footer) .in{border-top:1px solid var(--line);padding-top:clamp(28px,3vw,40px)}
 .plain .zone{display:block;margin:0 0 28px;white-space:normal}.plain #swim .zone{margin-bottom:24px}.plain :is(.zone,.lanes){text-shadow:none}
 .plain .box{padding:0;border:0;border-radius:0;background:none}.plain .box+.box{margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}.plain :is(#now,#skills) .two{grid-template-columns:minmax(0,1fr)}.plain #now .two p:first-of-type{margin-top:14px}
-.plain .lanes{margin-top:0}.plain .lanes div::before,.plain .lanes::after{height:1px;background:var(--line)}.plain .lanes div:first-child::before{height:0;margin:0}.plain .plate{border:1px solid var(--line);border-radius:8px}
-.plain .times{border-color:var(--line);border-radius:8px;background:none}.plain .times:hover{transform:none;border-color:var(--coral)}.plain .times li{border-color:var(--line)}
-.plain .photo img{border-radius:8px}.plain .sk{font-size:clamp(24px,2.4vw,30px);color:var(--ink)}.plain #music .two>div>:first-child{margin-top:0}
-.plain .moods button,.plain .suggest button,.plain #float,.plain #look{border-color:#8a9099;border-radius:8px;background:#fff}.plain .suggest input{border-color:#8a9099;border-radius:8px;background:#fff}.plain .moods [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.plain #cd{box-shadow:none}.plain .disc{background:radial-gradient(circle,#fff 0 8%,#17191c 8.6% 12%,var(--coral) 12.6% 31%,#0000 31.6%),conic-gradient(from 20deg,#17191c,#5b616a 60deg,#17191c 120deg 180deg,#5b616a 240deg,#17191c 300deg)}
-.plain #bot [fill="#f2fafa"]{fill:#eceef0}.plain #bot [fill="#a9cfd8"]{fill:#c9cdd2}.plain #bot [fill="#07324a"]{fill:#17191c}.plain #bot [fill="#0d5975"]{fill:#3b4048}.plain #bot [fill="#a9dbe4"]{fill:#c9cdd2}.plain #bot [fill="#ffa68c"]{fill:#f0b3a5}.plain #bot [fill="#0a3045"]{fill:#17191c}.plain #bot .roll path{stroke:#8a9099}
+.plain .lanes{margin-top:0}.plain .lanes div::before,.plain .lanes::after{height:1px;background:var(--line)}.plain .lanes div:first-child::before{height:0;margin:0}.plain .plate{border:1px solid var(--line);border-radius:14px}
+.plain .times{border-color:#0000;border-radius:16px;background:var(--mint)}.plain .times:hover{transform:none;border-color:var(--coral)}.plain .times li{border-color:#c5e2ce}
+.plain .facts{gap:16px}.plain .facts div{padding:22px 22px 24px;border-radius:16px;background:var(--mint)}.plain .facts div:nth-child(2){background:var(--butter)}.plain .facts div:nth-child(3){background:var(--peach)}
+.plain .photo img{border-radius:16px}.plain .sk{display:flex;flex-wrap:wrap;gap:12px;font-size:21px;color:var(--ink)}.plain .sk li{padding:9px 20px;border-radius:14px;background:var(--mint)}.plain .sk li:nth-child(2){background:var(--butter)}.plain .sk li:nth-child(3){background:var(--sky)}.plain .sk li:nth-child(4){background:var(--peach)}.plain #music .two>div>:first-child{margin-top:0}
+.plain .moods button,.plain .suggest button,.plain #float,.plain #look{border-color:#0000;border-radius:14px;background:var(--mint)}.plain :is(.moods,.suggest) button:hover,.plain .corner button:hover{border-color:var(--coral)}.plain .corner #look{background:var(--leaf)}.plain .suggest input{border-color:#7f9b8b;border-radius:14px;background:#fff}.plain .suggest button{background:var(--leaf)}.plain .moods [aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.plain #cd{box-shadow:none}.plain .disc{background:radial-gradient(circle,#fff 0 8%,#1d3b2d 8.6% 10%,#ffd3c0 10.6% 31%,#0000 31.6%),conic-gradient(from 20deg,#bfe8cc,#eefaf1 50deg,#fdf3c9 95deg,#bfe8cc 150deg,#dfeefa 215deg,#eefaf1 265deg,#ffe2d4 310deg,#bfe8cc)}
+.plain #bot [fill="#f2fafa"]{fill:#e4f6e9}.plain #bot [fill="#a9cfd8"]{fill:#bfe8cc}.plain #bot [fill="#07324a"]{fill:#2c5a44}.plain #bot [fill="#0d5975"]{fill:#2f7d57}.plain #bot [fill="#a9dbe4"]{fill:#bfe8cc}.plain #bot [fill="#ffa68c"]{fill:#ffd3c0}.plain #bot [fill="#0a3045"]{fill:#1d3b2d}.plain #bot .roll path{stroke:#9fd3b1}
 @media(min-width:900px){.plain :is(section,footer) .in{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px}.plain .zone{grid-column:1;grid-row:1/span 9}.plain .in>:not(.zone){grid-column:2}.plain .times{width:100%}.plain footer .links{margin-top:-6px}.plain section .two{gap:48px}}
 @media(max-width:620px){.plain nav{margin:0}}
 @media(max-width:760px){.two,.facts{grid-template-columns:minmax(0,1fr)}}
@@ -155,11 +156,11 @@ footer .links a{font-size:21px}.floor{display:block;width:100%;height:clamp(150p
 <div class="corner"><button id="float">Play sounds</button><button id="look" aria-pressed="false">Change aesthetic</button></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>root.classList.contains('plain');
-// "Change aesthetic" swaps the ocean and watercolor for a plain page, and back. The choice is remembered, and the visitor keeps their place on the page
-{const icon=document.querySelector('link[rel=icon]'),mono='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17191c"/><text x="32" y="43" font-family="sans-serif" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">AX</text></svg>');
+// Visitors first meet the plain page. "Change aesthetic" swaps it for the ocean and watercolor, and back. The choice is remembered, and the visitor keeps their place on the page
+{const icon=document.querySelector('link[rel=icon]'),mono='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#bfe8cc"/><text x="32" y="43" font-family="sans-serif" font-size="30" font-weight="700" fill="#1d3b2d" text-anchor="middle">AX</text></svg>');
 const label=()=>{$('look').setAttribute('aria-pressed',plain());icon.type='image/svg+xml';icon.href=plain()?mono:'logo.svg'};label();
 $('look').onclick=()=>{const spot=scrollY>40&&[...document.querySelectorAll('header,section,footer')].find(n=>n.getBoundingClientRect().bottom>innerHeight*.4),b=spot&&spot.getBoundingClientRect(),k=spot?(innerHeight*.4-b.top)/b.height:0;
-root.classList.toggle('plain');label();try{localStorage.setItem('look',plain()?'plain':'ocean')}catch{}
+root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plain()?'plain':'ocean')}catch{}
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
 dispatchEvent(new Event('look'))}}
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
