@@ -78,6 +78,8 @@ html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):not([hidd
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):is(:nth-child(2n),#next){animation-duration:6.4s;animation-delay:-3s}
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):hover{scale:1.07;border-color:#fff}html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):active{scale:.93}
 html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);background:radial-gradient(ellipse 17% 10% at 30% 19%,#fff,#fff0),radial-gradient(circle at 50% 50%,#ffa68c 50%,#ffc4b1 86%,#fff0ea)}
+/* What is left of a bubble when it pops */
+.pop{position:fixed;z-index:6;width:0;height:0;pointer-events:none}.pop i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfeef5 60%,#6fc3d3)}.pop .ring{border:2px solid #e9fbfd;background:none}.pop.warm i{background:radial-gradient(circle at 32% 28%,#fff,#ffc4b1 60%,#ffa68c)}.pop.warm .ring{border-color:#ffd9cc;background:none}
 @keyframes float{from{translate:0 -2.5px}to{translate:0 3px}}
 /* The plain look, which visitors meet first: white, light green and a few pastels. The "Change aesthetic" button switches to the ocean */
 .plain{--ink:#1d3b2d;--foam:#1d3b2d;--soft:#4a6156;--coral:#2f7d57;--line:#d5e8db;--mint:#e4f6e9;--leaf:#bfe8cc;--butter:#fdf3c9;--peach:#ffe2d4;--sky:#dfeefa;background:#fff}.plain body{background:#fff}
@@ -167,10 +169,25 @@ const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>ro
 // Visitors first meet the plain page. "Change aesthetic" swaps it for the ocean and watercolor, and back. The choice is remembered, and the visitor keeps their place on the page
 {const icon=document.querySelector('link[rel=icon]');
 const label=()=>{$('look').setAttribute('aria-pressed',plain());icon.type='image/svg+xml';icon.href=plain()?'fern.svg':'logo.svg'};label();
-$('look').onclick=()=>{const spot=scrollY>40&&[...document.querySelectorAll('header,section,footer')].find(n=>n.getBoundingClientRect().bottom>innerHeight*.4),b=spot&&spot.getBoundingClientRect(),k=spot?(innerHeight*.4-b.top)/b.height:0;
+let turning=0;
+const turn=()=>{turning=0;const spot=scrollY>40&&[...document.querySelectorAll('header,section,footer')].find(n=>n.getBoundingClientRect().bottom>innerHeight*.4),b=spot&&spot.getBoundingClientRect(),k=spot?(innerHeight*.4-b.top)/b.height:0;
 root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plain()?'plain':'ocean')}catch{}
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
-dispatchEvent(new Event('look'))}}
+dispatchEvent(new Event('look'))};
+// Leaving the ocean waits a moment, so the bubble is seen to pop
+$('look').onclick=()=>{if(turning)return;if(plain()||matchMedia('(prefers-reduced-motion:reduce)').matches)turn();else turning=setTimeout(turn,340)}}
+// Every bubble button pops when clicked: it bursts into a ring and droplets, does its job, then a new bubble grows in its place
+{const calm=matchMedia('(prefers-reduced-motion:reduce)'),grow=new Map();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.moods button,.suggest button,#float,#look,#next');if(!b||plain())return;
+const q=b.getBoundingClientRect(),d=b.offsetWidth;grow.get(b)?.cancel();
+if(calm.matches){grow.set(b,b.animate([{opacity:.35},{opacity:1}],{duration:500}));return}
+const x=q.left+q.width/2,y=q.top+q.height/2,warm=b.getAttribute('aria-pressed')==='true'&&b.dataset.mood!=null,box=document.createElement('div');box.className='pop'+(warm?' warm':'');box.setAttribute('aria-hidden','true');box.style.cssText=`left:${x}px;top:${y}px`;document.body.append(box);
+const bit=(w,frames,ms)=>{const i=document.createElement('i');i.style.cssText=`width:${w}px;height:${w}px;margin:${-w/2}px`;box.append(i);i.animate(frames,{duration:ms,easing:'cubic-bezier(.12,.7,.3,1)',fill:'forwards'});return i};
+bit(d,[{transform:'scale(1)',opacity:.95},{transform:'scale(1.55)',opacity:0}],380).className='ring';
+for(let k=0;k<14;k++){const a=(k+Math.random()*.7)/14*Math.PI*2,r0=d*.46,r1=d*(.72+Math.random()*.42),w=5+Math.random()*8,at=(r,f)=>`translate(${(Math.cos(a)*r).toFixed(1)}px,${(Math.sin(a)*r+f).toFixed(1)}px)`;bit(w,[{transform:at(r0,0),opacity:1},{transform:at(r1,0),opacity:.95,offset:.55},{transform:at(r1*1.04,12)+' scale(.3)',opacity:0}],440+Math.random()*180)}
+setTimeout(()=>box.remove(),700);
+grow.set(b,b.animate([{scale:1,opacity:1},{scale:1.16,opacity:1,offset:.05},{scale:1.24,opacity:0,offset:.08},{scale:.15,opacity:0,offset:.42},{scale:1.07,opacity:1,offset:.82},{scale:1,opacity:1}],{duration:1500,easing:'ease-out'}))},true);
+addEventListener('look',()=>{for(const a of grow.values())a.cancel();grow.clear();document.querySelectorAll('.pop').forEach(n=>n.remove())})}
 $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y})" clip-path="url(#w)"><rect width="62" height="132" fill="#07324a"/><g class="roll">${[-40,-12,16,44,72,100,128,156].map(v=>`<path d="M-5 ${v+(d>0?34:0)}L67 ${v+(d>0?0:34)}" stroke="#7fb9c6" stroke-width="13"/>`).join('')}</g></g>`).join('');
 // Scrolling lifts the scene in layers and drives the robot upward
 const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),drifters=[...document.querySelectorAll('.deck,.say')],whale=$('whale'),still=matchMedia('(prefers-reduced-motion:reduce)');
