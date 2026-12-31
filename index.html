@@ -34,10 +34,10 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(24px,3.4vw,48px);width:fit-content;m
 .petal{position:absolute;width:var(--s);height:calc(var(--s)*.78);border-radius:80% 12% 75% 30%;background:radial-gradient(circle at 30% 25%,#fff1f1,#f3b9c1 55%,#d98795);opacity:0;pointer-events:none;animation:fall var(--t) linear var(--d) infinite,flutter 3.7s ease-in-out var(--d) infinite alternate}
 @keyframes fall{0%{opacity:0;transform:translate(0,0)}8%{opacity:.5}70%{opacity:.42}100%{opacity:0;transform:translate(var(--x),52vh)}}@keyframes flutter{from{translate:-14px 0;rotate:-50deg}to{translate:16px 5px;rotate:115deg}}
 .bubble{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;border:1px solid #d9f6fa80;background:radial-gradient(circle at 32% 28%,#ffffffb3 0 9%,#ffffff1f 22%,#bfeef50d 60%,#d9f6fa3d)}
-.drift{animation:drift 24s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
-@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
 :root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:calc(var(--crest) + clamp(56px,7vw,110px))}#swim{padding-bottom:calc(var(--crest) + clamp(96px,14vw,200px))}
-@keyframes swell{from{translate:-.5% -1px}to{translate:.5% 2px}}.wave{animation:swell 16s ease-in-out infinite alternate}.wave.lift{animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes swell{from{translate:-1.4% -3px}to{translate:1.4% 5px}}.wave{animation:swell 11s ease-in-out infinite alternate}.wave.lift{animation-duration:15s;animation-direction:alternate-reverse}
 .wave{position:absolute;left:-2%;top:calc(var(--crest)*-1);width:104%;max-width:none;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}#music .lift{opacity:.8}#skills .lift{opacity:.6}#contact .lift{opacity:.4}
 .in{position:relative}
 #now{padding-block:clamp(56px,7vw,104px) 0}#now h3{line-height:1.1}#music .two p{font-size:clamp(20px,1.9vw,24px)}footer{padding-bottom:0}
@@ -287,11 +287,11 @@ c+=inn*(shaft*vec3(.21,.47,.47)+glow*vec3(.03,.12,.13));
 float far=1./(1.15-min(p.y,600.)/700.);
 vec2 s=vec2((p.x-w*.5)*far/760.+(warp.x-.5)*.25,far*1.1);
 float top=ripple(s,T*.5+11.)+.6*ripple(s*1.7+.3,T*.42+50.);
-c+=smoothstep(0.,90.,p.y)*smoothstep(520.,60.,p.y)*top*vec3(.30,.52,.50)*.75;
+c+=smoothstep(0.,90.,p.y)*smoothstep(520.,60.,p.y)*top*vec3(.30,.52,.50)*.42;
 // Rippling light thrown through the water, bent by the current
 vec2 g=vec2(p.x+(warp.x-.5)*170.,p.y*1.45+(warp.y-.5)*170.)/540.;
 float net=min(ripple(g,T*.48+20.),ripple(g*.83+.4,T*.4+33.)+.25);
-c+=inn*net*vec3(.20,.46,.46)*(.8*exp(-p.y/900.)*(.4+shaft)+.09*exp(-p.y/4200.));
+c+=inn*net*vec3(.20,.46,.46)*(.5*exp(-p.y/900.)*(.4+shaft)+.09*exp(-p.y/4200.));
 float band=fbm(vec2(p.x/520.+T*.045,p.y/120.+warp.y*3.-T*.07));c*=1.+inn*(band-.47)*.42;
 float bits=specks(p,46.,T)+specks(p+300.,83.,T*1.3)*.9+specks(p+710.,27.,T*.8)*.6;
 c+=inn*bits*vec3(.35,.5,.5)*(.22+1.1*shaft)*exp(-p.y/6000.);
@@ -307,7 +307,7 @@ if(cv.width!==W||cv.height!==V){cv.width=W;cv.height=V;gl.viewport(0,0,W,V)}
 // The rays fan out from wherever the sun is, and widen as it sinks
 const sun=$('sun').getBoundingClientRect();gl.uniform2f(U.P,sun.left+sun.width/2-b.left,Math.min(-300,sun.top+sun.height/2-b.top));
 gl.uniform2f(U.R,W,V);gl.uniform1f(U.S,scale);gl.uniform1f(U.O,cv.getBoundingClientRect().top-b.top);gl.uniform1f(U.H,b.height);gl.uniform1f(U.T,clock);gl.drawArrays(gl.TRIANGLES,0,3)};
-const loop=t=>{run=0;if(!seen||still.matches)return;run=requestAnimationFrame(loop);const gap=t-prev;if(gap<30)return;prev=t;clock+=Math.min(gap,100)/1000*.5; // half speed, for calm water
+const loop=t=>{run=0;if(!seen||still.matches)return;run=requestAnimationFrame(loop);const gap=t-prev;if(gap<30)return;prev=t;clock+=Math.min(gap,100)/1000*.28; // slowed down, for calm water
 // Slower devices get a smaller drawing
 if(gap<400){slow+=gap;if(++count===40){if(slow/40>55&&scale>.2)scale*=.65;slow=count=0}}
 draw()};
