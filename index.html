@@ -177,8 +177,8 @@ root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plai
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
 dispatchEvent(new Event('look'))};
 // A drop of paint falls into the middle of the screen and bleeds outward like wet watercolor. The look changes once the paint covers everything, then the paint dries away
-const FALL=430,SPREAD=950,HOLD=130,DRY=600;
-const pour=()=>{turning=true;const sea=plain(),[deep,body,pale]=sea?['#0a4a66','#12708c','#7cc3d0']:['#7cc795','#c4ebd0','#e6f7ea'],cv=document.createElement('canvas'),x=cv.getContext('2d'),k=.6,W=cv.width=Math.ceil(innerWidth*k),H=cv.height=Math.ceil(innerHeight*k),X=W/2,Y=H/2,far=Math.hypot(X,Y)*1.32,TAU=Math.PI*2,u=Math.min(1,.6+innerWidth/2400)*k,rnd=(p,q)=>p+Math.random()*(q-p);
+const FALL=480,SPREAD=1500,HOLD=130,DRY=850;
+const pour=()=>{turning=true;const sea=plain(),[deep,body,pale]=sea?['#4a9ab2','#93cad6','#d3eaee']:['#93d1a8','#d3f0db','#f0faf2'],cv=document.createElement('canvas'),x=cv.getContext('2d'),k=.6,W=cv.width=Math.ceil(innerWidth*k),H=cv.height=Math.ceil(innerHeight*k),X=W/2,Y=H/2,far=Math.hypot(X,Y)*1.32,TAU=Math.PI*2,u=Math.min(1,.6+innerWidth/2400)*k,rnd=(p,q)=>p+Math.random()*(q-p);
 cv.className='paint';cv.setAttribute('aria-hidden','true');document.body.append(cv);
 // Cloudy patches of thicker and thinner paint
 const wash=document.createElement('canvas');wash.width=320;wash.height=200;{const w=wash.getContext('2d');for(let i=0;i<46;i++){const r=rnd(18,75),a=rnd(-20,340),b=rnd(-20,220),c=i%2?deep:pale,g=w.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c+'3d');g.addColorStop(.6,c+'1f');g.addColorStop(1,c+'00');w.fillStyle=g;w.fillRect(a-r,b-r,2*r,2*r)}}
@@ -186,14 +186,15 @@ const waves=[0,1,2].map(()=>[[3,.06],[5,.05],[8,.032],[13,.02],[22,.012],[37,.00
 const edge=(R,w,p)=>{x.beginPath();for(let i=0;i<=220;i++){const q=i/220*TAU;let m=1;for(const [n,z,f,v] of waves[w])m+=z*Math.sin(n*q+f+v*p);x[i?'lineTo':'moveTo'](X+Math.cos(q)*R*m,Y+Math.sin(q)*R*m)}x.closePath()};
 const spray=Array.from({length:16},()=>({q:rnd(0,TAU),v:rnd(70,250)*u,z:rnd(3,12)*u}));
 let t0=0,changed=0;const frame=now=>{t0=t0||now;const t=now-t0;x.clearRect(0,0,W,H);
-if(t<FALL){const p=t/FALL,y=-50*u+(Y+50*u)*p*p,z=17*u,tail=z*(1.5+3.2*p);x.fillStyle=body;x.strokeStyle=deep;x.lineWidth=1.6*u;x.beginPath();x.arc(X,y,z,-.35,Math.PI+.35);x.quadraticCurveTo(X-z*.32,y-tail*.45,X,y-tail);x.quadraticCurveTo(X+z*.32,y-tail*.45,X+z*Math.cos(-.35),y+z*Math.sin(-.35));x.fill();x.stroke();
+if(t<FALL){const p=t/FALL,y=-50*u+(Y+50*u)*p*p,z=17*u,tail=z*(1.5+3.2*p);x.fillStyle=body;x.strokeStyle=deep;x.lineWidth=2.2*u;x.beginPath();x.arc(X,y,z,-.35,Math.PI+.35);x.quadraticCurveTo(X-z*.32,y-tail*.45,X,y-tail);x.quadraticCurveTo(X+z*.32,y-tail*.45,X+z*Math.cos(-.35),y+z*Math.sin(-.35));x.fill();x.stroke();
 x.fillStyle='#ffffffa6';x.beginPath();x.ellipse(X-z*.38,y+z*.05,z*.17,z*.32,.4,0,TAU);x.fill()}
-else if(!changed){const p=Math.min(1,(t-FALL)/SPREAD),e=.55*(1-(1-p)**2)+.45*p*p*(3-2*p),R=20*u+(far-20*u)*e;
-x.fillStyle=pale;x.globalAlpha=.5;edge(R*1.07+9*u,0,p*4);x.fill();x.globalAlpha=1;
+else if(!changed){const p=Math.min(1,(t-FALL)/SPREAD),e=.5*(1-(1-p)**2)+.5*p*p*(3-2*p),R=20*u+(far-20*u)*e,c=Math.max(0,(p-.62)/.38),full=c*c*(3-2*c);
+// Thin, see-through paint that only turns solid at the very end, to hide the change
+x.fillStyle=pale;x.globalAlpha=.42;edge(R*1.1+12*u,0,p*4);x.fill();x.globalAlpha=.6*(1-full);
 for(const d of spray){const q=Math.min(1,p*3.2),l=d.v*(1-(1-q)**2)+24*u;x.fillStyle=body;x.beginPath();x.arc(X+Math.cos(d.q)*l,Y+Math.sin(d.q)*l,d.z,0,TAU);x.fill()}
-edge(R,1,p*4);x.fillStyle=body;x.fill();x.save();x.clip();x.globalAlpha=.75;x.imageSmoothingQuality='high';x.drawImage(wash,0,0,W,H);
-x.globalAlpha=.2;x.fillStyle=pale;edge(R*.72,2,p*4);x.fill();x.strokeStyle=deep;x.lineWidth=3*u;x.globalAlpha=.16;x.stroke();
-edge(R,1,p*4);for(const [w,o] of [[34,.1],[17,.16],[6,.4]]){x.lineWidth=w*u;x.globalAlpha=o;x.stroke()}x.restore();x.globalAlpha=1;
+edge(R,1,p*4);x.fillStyle=body;x.globalAlpha=.56+.44*full;x.fill();x.save();x.clip();x.globalAlpha=.75;x.imageSmoothingQuality='high';x.drawImage(wash,0,0,W,H);
+x.globalAlpha=.24*(1-full);x.fillStyle=pale;edge(R*.72,2,p*4);x.fill();x.strokeStyle=deep;x.lineWidth=3*u;x.globalAlpha=.14*(1-full);x.stroke();
+edge(R,1,p*4);for(const [w,o] of [[40,.08],[18,.12],[5,.34]]){x.lineWidth=w*u;x.globalAlpha=o;x.stroke()}x.restore();x.globalAlpha=1;
 if(p===1){changed=now;turn()}}
 else{const p=(now-changed-HOLD)/DRY;x.fillStyle=body;x.fillRect(0,0,W,H);x.globalAlpha=.75;x.drawImage(wash,0,0,W,H);x.globalAlpha=1;
 if(p>=1){cv.remove();turning=false;return}cv.style.opacity=p>0?1-p*p*(3-2*p):1}
