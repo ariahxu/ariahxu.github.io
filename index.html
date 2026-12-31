@@ -178,7 +178,14 @@ dispatchEvent(new Event('look'))};
 $('look').onclick=()=>{if(turning)return;if(plain()||matchMedia('(prefers-reduced-motion:reduce)').matches)turn();else turning=setTimeout(turn,340)}}
 // Every bubble button pops when clicked: it bursts into a ring and droplets, does its job, then a new bubble grows in its place
 {const calm=matchMedia('(prefers-reduced-motion:reduce)'),grow=new Map();
+// The pop itself: a quick rising blip with a tiny breath of air, a little different each time. It keeps quiet when sounds are muted
+let ac=null;const plip=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state==='suspended')ac.resume().catch(()=>{});
+const t=ac.currentTime+.01,f=430*(.85+Math.random()*.4),o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.055);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.006);g.gain.exponentialRampToValueAtTime(.0006,t+.13);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14);
+const n=ac.createBufferSource(),b=ac.createBuffer(1,Math.round(ac.sampleRate*.03),ac.sampleRate),d=b.getChannelData(0),lp=ac.createBiquadFilter(),h=ac.createGain();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
+n.buffer=b;lp.type='lowpass';lp.frequency.value=2400;h.gain.value=.05;n.connect(lp).connect(h).connect(ac.destination);n.start(t)};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.moods button,.suggest button,#float,#look,#next');if(!b||plain())return;
+if(!hush||b===$('float'))plip();
 const q=b.getBoundingClientRect(),d=b.offsetWidth;grow.get(b)?.cancel();
 if(calm.matches){grow.set(b,b.animate([{opacity:.35},{opacity:1}],{duration:500}));return}
 const x=q.left+q.width/2,y=q.top+q.height/2,warm=b.getAttribute('aria-pressed')==='true'&&b.dataset.mood!=null,box=document.createElement('div');box.className='pop'+(warm?' warm':'');box.setAttribute('aria-hidden','true');box.style.cssText=`left:${x}px;top:${y}px`;document.body.append(box);
