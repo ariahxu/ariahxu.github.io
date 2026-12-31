@@ -168,6 +168,8 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <div class="corner"><button id="float">Play sounds</button><button id="look" aria-pressed="false">Change aesthetic</button></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>root.classList.contains('plain');
+// One small sound player shared by the bubbles and the ink
+let ac=null;const audio=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=ac||new A();if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
 // Visitors first meet the plain page. "Change aesthetic" swaps it for the ocean and watercolor, and back. The choice is remembered, and the visitor keeps their place on the page
 {const icon=document.querySelector('link[rel=icon]');
 const label=()=>{$('look').setAttribute('aria-pressed',plain());icon.type='image/svg+xml';icon.href=plain()?'fern.svg':'logo.svg'};label();
@@ -176,8 +178,13 @@ const turn=()=>{const spot=scrollY>40&&[...document.querySelectorAll('header,sec
 root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plain()?'plain':'ocean')}catch{}
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
 dispatchEvent(new Event('look'))};
+// An ink drop landing: a round, wet note that rises as the surface closes over it, a tiny bubble just after, and a faint echo. Big drops sound deeper
+const drip=(size,side)=>{if(hush||document.hidden||!audio())return;const t=ac.currentTime+.005,out=ac.createGain(),lag=ac.createDelay(.5),back=ac.createGain(),pan=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();
+out.gain.value=.10+.10*size;if(pan.pan)pan.pan.value=Math.max(-.7,Math.min(.7,side));lag.delayTime.value=.13;back.gain.value=.26;out.connect(pan);out.connect(lag);lag.connect(back);back.connect(lag);back.connect(pan);pan.connect(ac.destination);
+const note=(at,f,rise,len,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*rise,at+len*.45);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.004);g.gain.exponentialRampToValueAtTime(.0008,at+len);o.connect(g).connect(out);o.start(at);o.stop(at+len+.02)};
+const f=(760-330*size)*(.93+Math.random()*.14);note(t,f,2.1,.17+.07*size,1);note(t+.075+Math.random()*.03,f*1.75,1.5,.09,.32);setTimeout(()=>pan.disconnect(),1800)};
 // Drops of Chinese ink fall and bleed into wet paper: feathery tendrils that start black and thin to grey. Once they cover the screen the look changes, and the ink opens up again from where it fell
-const COVER=2.8,DONE=4.4;let ink=null;
+const COVER=4.4,DONE=6.8;let ink=null;
 const mix=()=>{const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});if(!gl)return null;
 const FS=`precision highp float;uniform vec2 R;uniform float T,Z;uniform vec4 D[6];uniform vec3 I,W;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -190,17 +197,17 @@ float smoke=fbm(p*4.2+w*3.4+Z),vein=1.-abs(2.*fbm(p*6.5+w*5.+Z*2.)-1.);vein=pow(
 float dens=0.,clear=1.,open=0.;
 for(int k=0;k<6;k++){vec4 d=D[k];vec2 v=p-d.xy;float age=T-d.z;
 if(age<0.){float f=1.+age/.42;if(f>0.){float y=mix(-1.1,0.,f*f);vec2 e=v-vec2(0.,y);float z=.011+.010*d.w;if(e.y<0.){float t=clamp(-e.y/(z*(2.4+3.*f)),0.,1.);e=vec2(e.x/max(.12,1.-t),e.y/(2.4+3.*f));}float s=1.-smoothstep(z*.72,z,length(e));dens=max(dens,s*.95);clear*=1.-s*.95;}continue;}
-float g=pow(age/2.4,.8),rad=d.w*1.5*g+.012,r=length(v);vec2 u=v/(r+1e-4);
+float g=pow(age/3.9,.8),rad=d.w*1.5*g+.012,r=length(v);vec2 u=v/(r+1e-4);
 float ray=mix(.5,n(u*3.4+d.xy*9.+Z)*.6+n(u*7.+d.xy*5.+r*3.)*.4,smoothstep(.02,.30,r));
 float x=r+rad*(.95*(smoke-.5)+.62*(ray-.5)-.20*(vein-.3))+length(w)*rad*.25;
 float s=clamp((rad-x)/(rad*.78),0.,1.),feather=s*s*(3.-2.*s);
-float thin=1./(1.+age*age*2.6+age*.5),core=exp(-r*r/(rad*rad*.09));
+float b=age*.62,thin=1./(1.+b*b*2.6+b*.5),core=exp(-r*r/(rad*rad*.09));
 float k1=feather*(.25+1.05*smoke*smoke*2.2+.55*vein)*(.07+1.05*thin)+core*thin;
 k1+=smoothstep(0.,.10,s)*(1.-smoothstep(.10,.42,s))*(.05+.32*thin)*(.4+vein);
 k1=clamp(k1,0.,.97);dens=1.-(1.-dens)*(1.-k1);
-clear*=1.-clamp(feather*(.22+.75*smoothstep(.45,1.7,age))+k1*.55,0.,1.);
+clear*=1.-clamp(feather*(.22+.75*smoothstep(.7,2.7,age))+k1*.55,0.,1.);
 float o=max(0.,T-COVER)/(DONE-COVER);float ro=o*(.3+.7*o)*1.75*(.45+d.w*.75);open=max(open,smoothstep(-.10,.34,ro-r-.75*(smoke-.42)*(.25+ro*.5)-.2*(ray-.5)));}
-float a=1.-clear;a=max(a,smoothstep(COVER-1.,COVER-.32,T+(smoke-.5)*.5));
+float a=1.-clear;a=max(a,smoothstep(COVER-1.6,COVER-.36,T+(smoke-.5)*.5));
 float rim=open*(1.-open)*4.;dens=clamp(dens+rim*(.05+.34*vein*smoke*1.6),0.,.95);
 a*=1.-open;a*=1.-smoothstep(DONE-.3,DONE,T);
 vec3 c=mix(W,I,dens);a=max(a,dens*(1.-open)*step(T,COVER));gl_FragColor=vec4(c*a,a);}`.replace(/COVER/g,COVER.toFixed(2)).replace(/DONE/g,DONE.toFixed(2));
@@ -208,13 +215,14 @@ const g=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,'attribute vec2
 gl.bindAttribLocation(g,0,'a');gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS))return null;gl.useProgram(g);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const U={};for(const k of 'RTZDIW')U[k]=gl.getUniformLocation(g,k);cv.className='ink';cv.setAttribute('aria-hidden','true');cv.addEventListener('webglcontextlost',()=>{ink=null});return{cv,gl,U}};
-const pour=()=>{ink=ink||mix();if(!ink){turn();return}turning=true;const{cv,gl,U}=ink,sea=plain(),rnd=(p,q)=>p+Math.random()*(q-p),half=Math.hypot(innerWidth,innerHeight)/2,ax=innerWidth/2/half,ay=innerHeight/2/half;
+const pour=()=>{ink=ink||mix();if(!ink){turn();return}turning=true;if(!hush)audio();const{cv,gl,U}=ink,sea=plain(),rnd=(p,q)=>p+Math.random()*(q-p),half=Math.hypot(innerWidth,innerHeight)/2,ax=innerWidth/2/half,ay=innerHeight/2/half;
 let k=Math.min(1,Math.sqrt(26e4/(innerWidth*innerHeight)));const size=()=>{cv.width=Math.ceil(innerWidth*k);cv.height=Math.ceil(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height)};size();
 // The first drop lands in the middle, smaller ones around it
-const side=Math.random()<.5?-1:1,drops=[[0,0,.42,1]];[[-.62,-.38,.8,.52],[.58,.42,1,.58],[.66,-.5,1.25,.42],[-.5,.6,1.4,.46],[.12,-.74,1.6,.3]].forEach(([x,y,t,z])=>drops.push([(x*side+rnd(-.1,.1))*ax,(y+rnd(-.1,.1))*ay,t+rnd(-.06,.06),z*rnd(.9,1.12)]));
+const side=Math.random()<.5?-1:1,drops=[[0,0,.42,1]];[[-.62,-.38,1.15,.52],[.58,.42,1.6,.58],[.66,-.5,2.05,.42],[-.5,.6,2.4,.46],[.12,-.74,2.75,.3]].forEach(([x,y,t,z])=>drops.push([(x*side+rnd(-.1,.1))*ax,(y+rnd(-.1,.1))*ay,t+rnd(-.06,.06),z*rnd(.9,1.12)]));
 gl.uniform4fv(U.D,new Float32Array(drops.flat()));gl.uniform1f(U.Z,rnd(2,40));gl.uniform3f(U.I,...(sea?[.055,.10,.135]:[.07,.12,.095]));gl.uniform3f(U.W,...(sea?[.84,.905,.915]:[.915,.965,.925]));
-cv.style.pointerEvents='';document.body.append(cv);let t0=0,last=0,slow=0,count=0,changed=false;
+cv.style.pointerEvents='';document.body.append(cv);let t0=0,last=0,slow=0,count=0,changed=false,landed=0;const falls=drops.slice().sort((a,b)=>a[2]-b[2]);
 const frame=now=>{t0=t0||now;const t=(now-t0)/1000;gl.uniform1f(U.T,t);gl.drawArrays(gl.TRIANGLES,0,3);
+while(landed<falls.length&&t>=falls[landed][2]){const d=falls[landed++];drip(Math.min(1,d[3]),d[0]/ax)}
 if(!changed&&t>=COVER){changed=true;turn();cv.style.pointerEvents='none'}
 if(t>=DONE){cv.remove();turning=false;return}
 // Slower devices get a smaller drawing; ink is soft enough that it hardly shows
@@ -223,7 +231,7 @@ $('look').onclick=()=>{if(turning)return;if(matchMedia('(prefers-reduced-motion:
 // Every bubble button pops when clicked: it bursts into a ring and droplets, does its job, then a new bubble grows in its place
 {const calm=matchMedia('(prefers-reduced-motion:reduce)'),grow=new Map();
 // The pop itself: a quick rising blip with a tiny breath of air, a little different each time. It keeps quiet when sounds are muted
-let ac=null;const plip=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state==='suspended')ac.resume().catch(()=>{});
+const plip=()=>{if(!audio())return;
 const t=ac.currentTime+.01,f=430*(.85+Math.random()*.4),o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.055);
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.006);g.gain.exponentialRampToValueAtTime(.0006,t+.13);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14);
 const n=ac.createBufferSource(),b=ac.createBuffer(1,Math.round(ac.sampleRate*.03),ac.sampleRate),d=b.getChannelData(0),lp=ac.createBiquadFilter(),h=ac.createGain();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
