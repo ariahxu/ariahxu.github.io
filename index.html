@@ -78,8 +78,8 @@ html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):not([hidd
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):is(:nth-child(2n),#next){animation-duration:6.4s;animation-delay:-3s}
 html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):hover{scale:1.07;border-color:#fff}html:not(.plain) :is(.moods button,.suggest button,#float,#look,#next):active{scale:.93}
 html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);background:radial-gradient(ellipse 17% 10% at 30% 19%,#fff,#fff0),radial-gradient(circle at 50% 50%,#ffa68c 50%,#ffc4b1 86%,#fff0ea)}
-/* The paint that covers the screen while the look changes */
-.paint{position:fixed;z-index:20;inset:0;width:100%;height:100%}
+/* The ink that covers the screen while the look changes */
+.ink{position:fixed;z-index:20;inset:0;width:100%;height:100%}
 /* What is left of a bubble when it pops */
 .pop{position:fixed;z-index:6;width:0;height:0;pointer-events:none}.pop i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#bfeef5 60%,#6fc3d3)}.pop .ring{border:2px solid #e9fbfd;background:none}.pop.warm i{background:radial-gradient(circle at 32% 28%,#fff,#ffc4b1 60%,#ffa68c)}.pop.warm .ring{border-color:#ffd9cc;background:none}
 @keyframes float{from{translate:0 -2.5px}to{translate:0 3px}}
@@ -176,29 +176,49 @@ const turn=()=>{const spot=scrollY>40&&[...document.querySelectorAll('header,sec
 root.classList.toggle('plain');label();try{localStorage.setItem('aesthetic',plain()?'plain':'ocean')}catch{}
 if(spot){const a=spot.getBoundingClientRect();scrollTo({top:scrollY+a.top+k*a.height-innerHeight*.4,behavior:'instant'})}
 dispatchEvent(new Event('look'))};
-// A drop of paint falls into the middle of the screen and bleeds outward like wet watercolor. The look changes once the paint covers everything, then the paint dries away
-const FALL=480,SPREAD=1500,HOLD=130,DRY=850;
-const pour=()=>{turning=true;const sea=plain(),[deep,body,pale]=sea?['#4a9ab2','#93cad6','#d3eaee']:['#93d1a8','#d3f0db','#f0faf2'],cv=document.createElement('canvas'),x=cv.getContext('2d'),k=.6,W=cv.width=Math.ceil(innerWidth*k),H=cv.height=Math.ceil(innerHeight*k),X=W/2,Y=H/2,far=Math.hypot(X,Y)*1.32,TAU=Math.PI*2,u=Math.min(1,.6+innerWidth/2400)*k,rnd=(p,q)=>p+Math.random()*(q-p);
-cv.className='paint';cv.setAttribute('aria-hidden','true');document.body.append(cv);
-// Cloudy patches of thicker and thinner paint
-const wash=document.createElement('canvas');wash.width=320;wash.height=200;{const w=wash.getContext('2d');for(let i=0;i<46;i++){const r=rnd(18,75),a=rnd(-20,340),b=rnd(-20,220),c=i%2?deep:pale,g=w.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,c+'3d');g.addColorStop(.6,c+'1f');g.addColorStop(1,c+'00');w.fillStyle=g;w.fillRect(a-r,b-r,2*r,2*r)}}
-const waves=[0,1,2].map(()=>[[3,.06],[5,.05],[8,.032],[13,.02],[22,.012],[37,.006]].map(([n,z])=>[n,z*rnd(.7,1.2),rnd(0,TAU),rnd(-.5,.5)]));
-const edge=(R,w,p)=>{x.beginPath();for(let i=0;i<=220;i++){const q=i/220*TAU;let m=1;for(const [n,z,f,v] of waves[w])m+=z*Math.sin(n*q+f+v*p);x[i?'lineTo':'moveTo'](X+Math.cos(q)*R*m,Y+Math.sin(q)*R*m)}x.closePath()};
-const spray=Array.from({length:16},()=>({q:rnd(0,TAU),v:rnd(70,250)*u,z:rnd(3,12)*u}));
-let t0=0,changed=0;const frame=now=>{t0=t0||now;const t=now-t0;x.clearRect(0,0,W,H);
-if(t<FALL){const p=t/FALL,y=-50*u+(Y+50*u)*p*p,z=17*u,tail=z*(1.5+3.2*p);x.fillStyle=body;x.strokeStyle=deep;x.lineWidth=2.2*u;x.beginPath();x.arc(X,y,z,-.35,Math.PI+.35);x.quadraticCurveTo(X-z*.32,y-tail*.45,X,y-tail);x.quadraticCurveTo(X+z*.32,y-tail*.45,X+z*Math.cos(-.35),y+z*Math.sin(-.35));x.fill();x.stroke();
-x.fillStyle='#ffffffa6';x.beginPath();x.ellipse(X-z*.38,y+z*.05,z*.17,z*.32,.4,0,TAU);x.fill()}
-else if(!changed){const p=Math.min(1,(t-FALL)/SPREAD),e=.5*(1-(1-p)**2)+.5*p*p*(3-2*p),R=20*u+(far-20*u)*e,c=Math.max(0,(p-.62)/.38),full=c*c*(3-2*c);
-// Thin, see-through paint that only turns solid at the very end, to hide the change
-x.fillStyle=pale;x.globalAlpha=.42;edge(R*1.1+12*u,0,p*4);x.fill();x.globalAlpha=.6*(1-full);
-for(const d of spray){const q=Math.min(1,p*3.2),l=d.v*(1-(1-q)**2)+24*u;x.fillStyle=body;x.beginPath();x.arc(X+Math.cos(d.q)*l,Y+Math.sin(d.q)*l,d.z,0,TAU);x.fill()}
-edge(R,1,p*4);x.fillStyle=body;x.globalAlpha=.56+.44*full;x.fill();x.save();x.clip();x.globalAlpha=.75;x.imageSmoothingQuality='high';x.drawImage(wash,0,0,W,H);
-x.globalAlpha=.24*(1-full);x.fillStyle=pale;edge(R*.72,2,p*4);x.fill();x.strokeStyle=deep;x.lineWidth=3*u;x.globalAlpha=.14*(1-full);x.stroke();
-edge(R,1,p*4);for(const [w,o] of [[40,.08],[18,.12],[5,.34]]){x.lineWidth=w*u;x.globalAlpha=o;x.stroke()}x.restore();x.globalAlpha=1;
-if(p===1){changed=now;turn()}}
-else{const p=(now-changed-HOLD)/DRY;x.fillStyle=body;x.fillRect(0,0,W,H);x.globalAlpha=.75;x.drawImage(wash,0,0,W,H);x.globalAlpha=1;
-if(p>=1){cv.remove();turning=false;return}cv.style.opacity=p>0?1-p*p*(3-2*p):1}
-requestAnimationFrame(frame)};requestAnimationFrame(frame)};
+// Drops of Chinese ink fall and bleed into wet paper: feathery tendrils that start black and thin to grey. Once they cover the screen the look changes, and the ink opens up again from where it fell
+const COVER=2.8,DONE=4.4;let ink=null;
+const mix=()=>{const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});if(!gl)return null;
+const FS=`precision highp float;uniform vec2 R;uniform float T,Z;uniform vec4 D[6];uniform vec3 I,W;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return v;}
+void main(){float U=.5*length(R);vec2 p=(vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)-.5*R)/U;
+// The paper pulls the ink along curling paths
+vec2 q=p*2.6+Z,w=vec2(fbm(q+vec2(0.,T*.10)),fbm(q+vec2(5.2,1.3-T*.08)))-.5;
+float smoke=fbm(p*4.2+w*3.4+Z),vein=1.-abs(2.*fbm(p*6.5+w*5.+Z*2.)-1.);vein=pow(vein,3.);
+float dens=0.,clear=1.,open=0.;
+for(int k=0;k<6;k++){vec4 d=D[k];vec2 v=p-d.xy;float age=T-d.z;
+if(age<0.){float f=1.+age/.42;if(f>0.){float y=mix(-1.1,0.,f*f);vec2 e=v-vec2(0.,y);float z=.011+.010*d.w;if(e.y<0.){float t=clamp(-e.y/(z*(2.4+3.*f)),0.,1.);e=vec2(e.x/max(.12,1.-t),e.y/(2.4+3.*f));}float s=1.-smoothstep(z*.72,z,length(e));dens=max(dens,s*.95);clear*=1.-s*.95;}continue;}
+float g=pow(age/2.4,.8),rad=d.w*1.5*g+.012,r=length(v);vec2 u=v/(r+1e-4);
+float ray=mix(.5,n(u*3.4+d.xy*9.+Z)*.6+n(u*7.+d.xy*5.+r*3.)*.4,smoothstep(.02,.30,r));
+float x=r+rad*(.95*(smoke-.5)+.62*(ray-.5)-.20*(vein-.3))+length(w)*rad*.25;
+float s=clamp((rad-x)/(rad*.78),0.,1.),feather=s*s*(3.-2.*s);
+float thin=1./(1.+age*age*2.6+age*.5),core=exp(-r*r/(rad*rad*.09));
+float k1=feather*(.25+1.05*smoke*smoke*2.2+.55*vein)*(.07+1.05*thin)+core*thin;
+k1+=smoothstep(0.,.10,s)*(1.-smoothstep(.10,.42,s))*(.05+.32*thin)*(.4+vein);
+k1=clamp(k1,0.,.97);dens=1.-(1.-dens)*(1.-k1);
+clear*=1.-clamp(feather*(.22+.75*smoothstep(.45,1.7,age))+k1*.55,0.,1.);
+float o=max(0.,T-COVER)/(DONE-COVER);float ro=o*(.3+.7*o)*1.75*(.45+d.w*.75);open=max(open,smoothstep(-.10,.34,ro-r-.75*(smoke-.42)*(.25+ro*.5)-.2*(ray-.5)));}
+float a=1.-clear;a=max(a,smoothstep(COVER-1.,COVER-.32,T+(smoke-.5)*.5));
+float rim=open*(1.-open)*4.;dens=clamp(dens+rim*(.05+.34*vein*smoke*1.6),0.,.95);
+a*=1.-open;a*=1.-smoothstep(DONE-.3,DONE,T);
+vec3 c=mix(W,I,dens);a=max(a,dens*(1.-open)*step(T,COVER));gl_FragColor=vec4(c*a,a);}`.replace(/COVER/g,COVER.toFixed(2)).replace(/DONE/g,DONE.toFixed(2));
+const g=gl.createProgram();for(const [t,c] of [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);gl.attachShader(g,o)}
+gl.bindAttribLocation(g,0,'a');gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS))return null;gl.useProgram(g);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U={};for(const k of 'RTZDIW')U[k]=gl.getUniformLocation(g,k);cv.className='ink';cv.setAttribute('aria-hidden','true');cv.addEventListener('webglcontextlost',()=>{ink=null});return{cv,gl,U}};
+const pour=()=>{ink=ink||mix();if(!ink){turn();return}turning=true;const{cv,gl,U}=ink,sea=plain(),rnd=(p,q)=>p+Math.random()*(q-p),half=Math.hypot(innerWidth,innerHeight)/2,ax=innerWidth/2/half,ay=innerHeight/2/half;
+let k=Math.min(1,Math.sqrt(26e4/(innerWidth*innerHeight)));const size=()=>{cv.width=Math.ceil(innerWidth*k);cv.height=Math.ceil(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height)};size();
+// The first drop lands in the middle, smaller ones around it
+const side=Math.random()<.5?-1:1,drops=[[0,0,.42,1]];[[-.62,-.38,.8,.52],[.58,.42,1,.58],[.66,-.5,1.25,.42],[-.5,.6,1.4,.46],[.12,-.74,1.6,.3]].forEach(([x,y,t,z])=>drops.push([(x*side+rnd(-.1,.1))*ax,(y+rnd(-.1,.1))*ay,t+rnd(-.06,.06),z*rnd(.9,1.12)]));
+gl.uniform4fv(U.D,new Float32Array(drops.flat()));gl.uniform1f(U.Z,rnd(2,40));gl.uniform3f(U.I,...(sea?[.055,.10,.135]:[.07,.12,.095]));gl.uniform3f(U.W,...(sea?[.84,.905,.915]:[.915,.965,.925]));
+cv.style.pointerEvents='';document.body.append(cv);let t0=0,last=0,slow=0,count=0,changed=false;
+const frame=now=>{t0=t0||now;const t=(now-t0)/1000;gl.uniform1f(U.T,t);gl.drawArrays(gl.TRIANGLES,0,3);
+if(!changed&&t>=COVER){changed=true;turn();cv.style.pointerEvents='none'}
+if(t>=DONE){cv.remove();turning=false;return}
+// Slower devices get a smaller drawing; ink is soft enough that it hardly shows
+if(last){slow+=now-last;if(++count===8){if(slow/8>45&&k>.16){k*=.7;size()}slow=count=0}}last=now;requestAnimationFrame(frame)};requestAnimationFrame(frame)};
 $('look').onclick=()=>{if(turning)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)turn();else pour()}}
 // Every bubble button pops when clicked: it bursts into a ring and droplets, does its job, then a new bubble grows in its place
 {const calm=matchMedia('(prefers-reduced-motion:reduce)'),grow=new Map();
