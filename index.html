@@ -367,8 +367,8 @@ addEventListener('look',clear)}
 // fall: how far it noses over on the way down (a dolphin dives in cleanly, a humpback or manta drops flat); arc: 2 is a thrown arc, 4 a long low glide
 const pod={humpback:{len:430,high:140,wide:330,secs:1.95,wash:150,fall:.3,arc:2},orca:{len:290,high:165,wide:390,secs:1.6,wash:95,fall:.8,arc:2},manta:{len:185,high:105,wide:250,secs:1.3,wash:62,fall:.35,arc:2},
 sailfish:{len:175,high:88,wide:310,secs:1.2,wash:36,fall:.95,arc:2},dolphin:{len:150,high:125,wide:315,secs:1.35,wash:42,fall:1,arc:2},'flying-fish':{len:62,high:36,wide:440,secs:2,wash:11,fall:.8,arc:4}},pick=dealer(Object.keys(pod)),art=n=>`art/leap-${n}.webp`;
-let up=[],bits=[],run=0,serial=0,ready=false,last=0;
-const fetchArt=()=>{if(ready||plain())return;ready=true;for(const n in pod)new Image().src=art(n)};
+let up=[],bits=[],run=0,serial=0,ready=false,last=0,clock=0;const pics={},deeps={},RISE=.85,GLIDE=1.9;
+const fetchArt=()=>{if(ready||plain())return;ready=true;for(const n in pod){pics[n]=new Image();pics[n].src=art(n)}};
 if(document.readyState==='complete')setTimeout(fetchArt,600);else addEventListener('load',()=>setTimeout(fetchArt,600));addEventListener('look',()=>setTimeout(fetchArt,1200));
 const make=(tag,o,into)=>{const n=document.createElementNS(NS,tag);for(const k in o)n.setAttribute(k,o[k]);into.append(n);return n};
 // Where a pointer is in the painting, or nothing when it is on the sky, the words or a button
@@ -387,6 +387,20 @@ const rnd=(p,q)=>p+Math.random()*(q-p),bell=()=>(Math.random()+Math.random()+Mat
 let daubs=null,puff=null;const paint=()=>{daubs=Array.from({length:7},()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),w=[rnd(0,6),rnd(0,6),rnd(0,6)];x.beginPath();for(let i=0;i<=40;i++){const t=i/40*Math.PI*2,r=23+3.4*Math.sin(2*t+w[0])+2.4*Math.sin(3*t+w[1])+1.5*Math.sin(5*t+w[2]);x.lineTo(32+Math.cos(t)*r,32+Math.sin(t)*r)}
 x.closePath();const f=x.createRadialGradient(30,29,1,32,32,27);f.addColorStop(0,'#ffffff');f.addColorStop(.4,'#fbfefeee');f.addColorStop(.72,'#e2f3f5a8');f.addColorStop(.9,'#b9dfe44a');f.addColorStop(1,'#b5dde200');x.fillStyle=f;x.fill();return c});
 puff=document.createElement('canvas');puff.width=puff.height=64;const x=puff.getContext('2d'),f=x.createRadialGradient(32,32,0,32,32,32);f.addColorStop(0,'#ffffffd8');f.addColorStop(.45,'#f6fcfc70');f.addColorStop(1,'#f6fcfc00');x.fillStyle=f;x.fillRect(0,0,64,64)};
+// How an animal looks through water: soft edged and stained with the color of the sea
+const deep=n=>{if(deeps[n])return deeps[n];const i=pics[n];if(!i||!i.complete||!i.naturalWidth)return null;const s=document.createElement('canvas'),c=document.createElement('canvas');s.width=150;s.height=82;c.width=450;c.height=246;const x=s.getContext('2d'),y=c.getContext('2d');x.imageSmoothingQuality=y.imageSmoothingQuality='high';x.drawImage(i,3,2,144,78);x.globalCompositeOperation='source-atop';x.fillStyle='#2f8ba566';x.fillRect(0,0,150,82);
+for(const [p,q] of [[0,0],[2,1],[-2,1],[0,-2]]){y.globalAlpha=.5;y.drawImage(s,p,q,450,246)}return deeps[n]=c};
+const pool=document.createElement('canvas'),pg=pool.getContext('2d');
+// The part below the surface, painted in thin bands that sway like light through ripples and sink into the color of the water
+const below=(a,z,ox,oy)=>{const pic=deep(a.name);if(!pic||a.veil<.01)return;const w=a.len*1.25,reach=Math.min(a.len*1.05,(a.y0+a.len*.5)-a.y);if(reach<2)return;const f=z,W=Math.ceil(w*f),H=Math.ceil(reach*f);if(pool.width<W||pool.height<H){pool.width=Math.max(pool.width,W);pool.height=Math.max(pool.height,H)}
+pg.setTransform(1,0,0,1,0,0);pg.clearRect(0,0,pool.width,pool.height);const c=Math.cos(a.q)*f,q=Math.sin(a.q)*f;pg.setTransform(c*a.dir,q,-q*a.dir,c,W/2,(a.y0-a.y)*f);pg.drawImage(pic,-a.len/2,-a.len*.27,a.len,a.len*.542);
+// Bands sit on whole pixels so no seams show between them
+const row=Math.max(2,Math.round((1.6*a.k+.8)*z)),fade=(64+a.len*.42)*(.6+.4*a.k),X=ox+(a.x0-w/2)*z,Y=Math.round(oy+a.y*z);g.setTransform(1,0,0,1,0,0);for(let r=0;r<H;r+=row){const d=r/z,o=.74*a.veil*Math.exp(-((d/fade)**1.35));if(o<.012)break;const h=Math.min(row,H-r),amp=Math.min(1,d/26)*(1.6+d*.022)*a.k,sway=(Math.sin(d*.13/a.k+clock*3.1)+.55*Math.sin(d*.29/a.k-clock*4.3))*amp;g.globalAlpha=o;g.drawImage(pool,0,r,W,h,X+sway*z,Y+r,W,h)}g.globalAlpha=1};
+// The swim up from the deep, and the glide away again: it carries on from the leap, slowing in the water and leveling out
+const swim=(a,u,back)=>{const e=.002,vx=a.span/a.secs,vy=-(rise(a,u+e)-rise(a,u-e))/(2*e)/a.secs;let x=a.x+a.dir*a.span*u,y=a.y-rise(a,u),q=pose(a,u),t=Math.atan2(vy,vx),v=Math.hypot(vx,vy);const q0=q,t0=t,o=[],n=Math.round((back?RISE:GLIDE)*60);
+for(let i=0;i<=n;i++){o.push([x,y,q]);const f=i/n;v*=back?.955:.95;t=t0*(1-(back?.6:.9)*f);q=back?t+(q0-t0)*(1-f):q0*(1-.7*f);const m=v/60*(back?-1:1);x+=a.dir*Math.cos(t)*m;y+=Math.sin(t)*m}return o};
+// Air carried under, wobbling back up
+const fizz=(a,x,wide,depth,n)=>{for(let i=0;i<n;i++)add('fizz',x+bell()*wide,a.y+rnd(.05,1)*depth,bell()*14*a.k,rnd(10,70)*a.k,rnd(.8,2.9)*a.k*(.7+a.wash/170),rnd(.9,2.2),a)};
 const add=(kind,x,y,vx,vy,r,life,a)=>{if(bits.length<1300)bits.push({kind,x,y,vx,vy,r,life,age:0,w:a.y,k:a.k,g:540*a.k,d:Math.random()*7|0,o:rnd(.7,1)})};
 const foam=(a,x,wide,n)=>{for(let i=0;i<n;i++)add('foam',x+bell()*wide,a.y+bell()*wide*.12+a.k*2,bell()*wide*.5,0,rnd(5,15)*a.k*(.6+a.wash/160),rnd(1.3,2.9),a)};
 // Water thrown up as fingers: each is a string of drops at the same angle and different speeds, so it stretches, thins and breaks up as it falls
@@ -397,48 +411,52 @@ const mist=(a,x,wide,tall,n)=>{for(let i=0;i<n;i++)add('mist',x+bell()*wide*.6,a
 const rings=(a,x,wide)=>{for(let j=0;j<3;j++){const o=make('ellipse',{cx:x,cy:a.y+2,rx:wide,ry:wide*.17,fill:'none',stroke:'#f2fbfa','stroke-width':2.2-j*.5},a.back);o.style.cssText='transform-box:fill-box;transform-origin:center';o.animate([{transform:'scale(.2)',opacity:0},{opacity:.5,offset:.2},{transform:`scale(${1.3+j*.4})`,opacity:0}],{duration:1700+j*300,delay:j*230,easing:'ease-out',fill:'both'})}};
 const sound=(a,x,k)=>splosh(Math.min(1,a.wash/130),(new DOMPoint(x,a.y).matrixTransform(svg.getScreenCTM()).x/innerWidth*2-1)*.6,k*(.45+.55*Math.min(1,a.wash/90)));
 // Breaking out: the water domes and is dragged up with the body
-const leave=(a,x)=>{const W=a.wash,n=Math.sqrt(W/40);fingers(a,x,a.len*.16,W*.5,Math.round(5*n+1),a.dir*.22,.5);spray(a,x,a.len*.2,W*.65,Math.round(26*n),a.dir*.2);mist(a,x,a.len*.2,W*.4,Math.round(5*n));foam(a,x,a.len*.22,Math.round(12*n));rings(a,x,a.len*.3);sound(a,x,.75)};
+const leave=(a,x)=>{const W=a.wash,n=Math.sqrt(W/40);fingers(a,x,a.len*.16,W*.5,Math.round(5*n+1),a.dir*.22,.5);spray(a,x,a.len*.2,W*.65,Math.round(26*n),a.dir*.2);mist(a,x,a.len*.2,W*.4,Math.round(5*n));foam(a,x,a.len*.22,Math.round(12*n));fizz(a,x,a.len*.16,a.len*.2,Math.round(9*n));rings(a,x,a.len*.3);sound(a,x,.75)};
 // Falling back: a clean dive closes over and spits up one thin jet a moment later; a flat landing throws wide sheets along the whole body
-const land=(a,x)=>{const W=a.wash,n=Math.sqrt(W/40),flat=a.fall<.5,c=flat?a.cx:x,w=flat?a.len*.72:a.len*.2;fingers(a,c,w,W*(flat?.9:.75),Math.round((flat?10:7)*n+1),a.dir*.1,flat?.95:.75);spray(a,c,w,W*1.05,Math.round((flat?60:38)*n),a.dir*.1);mist(a,c,w,W*.6,Math.round((flat?12:7)*n));foam(a,c,w*(flat?.8:1.25),Math.round((flat?30:18)*n));rings(a,c,a.len*(flat?.55:.34));sound(a,c,1);
+const land=(a,x)=>{const W=a.wash,n=Math.sqrt(W/40),flat=a.fall<.5,c=flat?a.cx:x,w=flat?a.len*.72:a.len*.2;fingers(a,c,w,W*(flat?.9:.75),Math.round((flat?10:7)*n+1),a.dir*.1,flat?.95:.75);spray(a,c,w,W*1.05,Math.round((flat?60:38)*n),a.dir*.1);mist(a,c,w,W*.6,Math.round((flat?12:7)*n));foam(a,c,w*(flat?.8:1.25),Math.round((flat?30:18)*n));fizz(a,c+a.dir*a.len*.06,w*.7,a.len*(flat?.22:.34),Math.round((flat?46:26)*n));rings(a,c,a.len*(flat?.55:.34));sound(a,c,1);
 a.later.push([flat?.34:.3,()=>{fingers(a,c+a.dir*w*.1,w*.18,W*(flat?.7:.95),flat?4:2,a.dir*.05,.12);spray(a,c,w*.3,W*.7,Math.round(12*n),0);foam(a,c,w*.9,Math.round(10*n))}])};
 const rise=(a,u)=>a.high*(1-Math.abs(2*u-1)**a.arc),pose=(a,u)=>{const v=2*u-1,t=Math.atan2(a.high*2*a.arc*Math.abs(v)**(a.arc-1)*Math.sign(v),a.span);return v>0?t*a.fall:t};
 // How far along it must be for the whole body to be under water
 const under=(a,step)=>{let u=step<0?0:1;for(let i=0;i<60;i++){const t=pose(a,u);if(-rise(a,u)>a.len*(.5*Math.abs(Math.sin(t))+.25*Math.cos(t)))break;u+=step}return u};
-const draw=dt=>{const r=Math.min(1.5,devicePixelRatio||1),b=hero.getBoundingClientRect(),W=Math.round(b.width*r),H=Math.round(b.height*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);if(!bits.length)return;
+const draw=dt=>{const r=Math.min(1.5,devicePixelRatio||1),b=hero.getBoundingClientRect(),W=Math.round(b.width*r),H=Math.round(b.height*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);clock+=dt;
 const m=svg.getScreenCTM(),z=m.a*r,ox=(m.e-b.left)*r,oy=(m.f-b.top)*r;
-bits=bits.filter(p=>{p.age+=dt;if(p.age>p.life)return false;if(p.kind==='foam'){p.x+=p.vx*dt;p.vx*=Math.exp(-dt*1.6);return true}
+for(const a of up)if(a.x0!=null)below(a,z,ox,oy);
+bits=bits.filter(p=>{p.age+=dt;if(p.age>p.life)return false;if(p.kind==='fizz'){p.vy+=(-46*Math.sqrt(p.r/p.k)*p.k-p.vy)*(1-Math.exp(-dt*4));p.x+=(p.vx+Math.sin(p.age*9+p.d)*7*p.k)*dt;p.y+=p.vy*dt;return p.y>p.w+1}
+if(p.kind==='foam'){p.x+=p.vx*dt;p.vx*=Math.exp(-dt*1.6);return true}
 if(p.kind==='mist'){const q=Math.exp(-dt*2.6);p.vx*=q;p.vy=p.vy*q+p.g*.1*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.y<p.w+4}
 p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>p.w+1&&p.vy>0){if(p.r>1.6*p.k&&Math.random()<.35)bits2.push({...p,kind:'foam',y:p.w+rnd(-1,4)*p.k,vx:p.vx*.15,r:p.r*rnd(1,1.8),age:0,life:rnd(.5,1.2)});return false}return true});
 if(bits2.length){bits.push(...bits2);bits2.length=0}
-for(const kind of ['foam','sheet','mist','drop'])for(const p of bits){if(p.kind!==kind)continue;const f=p.age/p.life;let w,h,t=0,o,pic=daubs[p.d];
+for(const kind of ['fizz','foam','sheet','mist','drop'])for(const p of bits){if(p.kind!==kind)continue;const f=p.age/p.life;let w,h,t=0,o,pic=daubs[p.d];
 if(kind==='foam'){w=p.r*(1+f*1.5)*2;h=w*.24;o=.62*p.o*Math.min(1,p.age*9)*(1-f)**1.3;if(p.d>3)pic=puff}
+else if(kind==='fizz'){w=h=p.r*2;o=.5*p.o*Math.min(1,p.age*6)*(1-f)*Math.exp(-(p.y-p.w)/(75*p.k))}
 else if(kind==='mist'){w=h=p.r*2*(1+f*1.7);o=.34*p.o*Math.min(1,p.age*12)*(1-f)**1.4;pic=puff}
 else{const v=Math.hypot(p.vx,p.vy),k=1+Math.min(kind==='sheet'?1.7:.9,v/(230*Math.sqrt(p.k)));t=Math.atan2(p.vy,p.vx);const s=kind==='sheet'?Math.max(.25,1-p.age*.75):1;w=p.r*2*k*s;h=p.r*2*s/Math.sqrt(k);o=(kind==='sheet'?.5:.92)*p.o*Math.min(1,p.age*25+.3)}
 if(kind==='drop'||kind==='sheet'){w*=1.15;h*=1.15}const c=Math.cos(t),q=Math.sin(t);g.globalAlpha=o;g.setTransform(c*z,q*z,-q*z,c*z,ox+p.x*z,oy+p.y*z);g.drawImage(pic,-w/2*1.35,-h/2*1.35,w*1.35,h*1.35)}g.globalAlpha=1},bits2=[];
 const gone=a=>{a.g.remove();a.clips.forEach(c=>c.remove())};
-const tick=t=>{run=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;up=up.filter(a=>{a.t+=dt;const u=a.from+a.t/a.secs;a.later=a.later.filter(l=>(l[0]-=dt)>0||(l[1](),false));
-if(u<a.to){const x=a.x+a.dir*a.span*u,y=a.y-rise(a,u),q=pose(a,u),c=Math.cos(q)*a.len*.45,s=Math.sin(q)*a.len*.45,nose=y+s,tail=y-s;a.cx=x;const pos=`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${a.dir} 1) rotate(${(q*180/Math.PI).toFixed(1)})`;a.n.setAttribute('transform',pos);a.dim.setAttribute('transform',pos);
+const tick=t=>{run=0;const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;up=up.filter(a=>{a.t+=dt;const air=(a.to-a.from)*a.secs,u=a.from+Math.max(0,a.t-RISE)/a.secs,after=a.t-RISE-air;a.later=a.later.filter(l=>(l[0]-=dt)>0||(l[1](),false));
+if(a.t<RISE||after>=0){const w=after<0?a.climb:a.glide,p=w[Math.max(0,Math.min(w.length-1,Math.round((after<0?RISE-a.t:after)*60)))];[a.x0,a.y0,a.q]=p;a.veil=after<0?Math.min(1,a.t/RISE/.8)**1.2:Math.max(0,1-after/GLIDE)**1.2;a.n.style.display='none';
+if(after>0&&after<GLIDE*.6&&Math.random()<dt*9*Math.sqrt(a.wash/40))fizz(a,a.x0,a.len*.3,Math.max(4,a.y0-a.y),1);if(after>GLIDE+1){gone(a);return false}return true}
+{const x=a.x+a.dir*a.span*u,y=a.y-rise(a,u),q=pose(a,u),c=Math.cos(q)*a.len*.45,s=Math.sin(q)*a.len*.45,nose=y+s,tail=y-s;a.cx=a.x0=x;a.y0=y;a.q=q;a.veil=1;a.n.style.display='';a.n.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${a.dir} 1) rotate(${(q*180/Math.PI).toFixed(1)})`);
 const cross=x+a.dir*c*Math.max(-1,Math.min(1,(a.y-y)/(s||1e-6))),rate=Math.sqrt(a.wash/40)*dt;
 if(!a.left&&nose<a.y&&u<.5){a.left=true;leave(a,x+a.dir*c)}
 if(!a.landed&&u>.5&&nose>a.y){a.landed=true;land(a,x+a.dir*c)}
 // While the body passes through the surface it keeps the water churning, and in the air it sheds what it carried up
 if((nose-a.y)*(tail-a.y)<0){a.due+=rate*70;while(a.due>1){a.due--;spray(a,cross,a.len*.14,a.wash*.4,1,a.dir*.25);if(Math.random()<.3)foam(a,cross,a.len*.13,1)}}
-else if(a.left&&!a.landed){a.drip+=rate*60*Math.max(0,1-u*1.1);while(a.drip>1){a.drip--;const f=rnd(-1,.7);add('drop',x+a.dir*c*f,y+s*f+a.len*.05,a.dir*a.span/a.secs*rnd(.55,.9),rnd(-20,30)*a.k,rnd(.7,1.9)*a.k*(.6+a.wash/170),3,a)}}}
-else{a.n.style.display=a.dim.style.display='none';a.end+=dt;if(a.end>2.4){gone(a);return false}}return true});
+else if(a.left&&!a.landed){a.drip+=rate*60*Math.max(0,1-u*1.1);while(a.drip>1){a.drip--;const f=rnd(-1,.7);add('drop',x+a.dir*c*f,y+s*f+a.len*.05,a.dir*a.span/a.secs*rnd(.55,.9),rnd(-20,30)*a.k,rnd(.7,1.9)*a.k*(.6+a.wash/170),3,a)}}}return true});
 draw(dt);if(up.length||bits.length)run=requestAnimationFrame(tick);else last=0};
 const clear=()=>{up.forEach(gone);up=[];bits=[];if(cv.width)g.setTransform(1,0,0,1,0,0),g.clearRect(0,0,cv.width,cv.height)};
-hero.addEventListener('click',e=>{const q=wet(e);if(!q)return;if(!daubs)paint();const name=pick(),o=pod[name];
+hero.addEventListener('click',e=>{const q=wet(e);if(!q)return;fetchArt();if(!daubs)paint();const name=pick(),o=pod[name];
 // Smaller toward the horizon, and it leaps toward the side with more room
 const m=svg.getScreenCTM().inverse(),L=new DOMPoint(0,0).matrixTransform(m).x,R=new DOMPoint(root.clientWidth,0).matrixTransform(m).x,k=(.34+.66*Math.min(1,(q.y-SKY)/170))*Math.min(1,.5+(R-L)/1700),dir=q.x<(L+R)/2?1:-1,room=(dir>0?R-q.x:q.x-L)-o.len*k*.2,n=++serial;
-const a={...o,x:q.x,y:q.y,cx:q.x,k,len:o.len*k,high:o.high*k,span:Math.max(o.wide*k*.62,Math.min(o.wide*k,room)),wash:o.wash*k,secs:o.secs*(.72+.28*k),dir,t:0,due:0,drip:0,end:0,later:[]};a.wash=Math.max(a.wash,4);a.from=under(a,-.02);a.to=under(a,.02);
+const a={...o,name,x:q.x,y:q.y,cx:q.x,k,len:o.len*k,high:o.high*k,span:Math.max(o.wide*k*.62,Math.min(o.wide*k,room)),wash:o.wash*k,secs:o.secs*(.72+.28*k),dir,t:0,due:0,drip:0,later:[]};a.wash=Math.max(a.wash,4);a.from=under(a,-.02);a.to=under(a,.02);a.climb=swim(a,a.from,true);a.glide=swim(a,a.to,false);
 if(up.length>5)gone(up.shift());
 const into=q.y<596?far:near,defs=svg.querySelector('defs'),pic={href:art(name),x:-a.len/2,y:-a.len*.27,width:a.len,height:a.len*.542};
-a.clips=[['air',-600,q.y+600],['sea',q.y,900]].map(([w,y,h])=>{const c=make('clipPath',{id:w+'line'+n},defs);make('rect',{x:-600,y,width:2700,height:h},c);return c});
-// The part still under water shows faintly through it
-a.g=make('g',{},into);a.dim=make('g',{transform:'translate(0 -3000)'},make('g',{'clip-path':`url(#sealine${n})`,opacity:.17},a.g));make('image',pic,a.dim);a.back=make('g',{},a.g);a.n=make('g',{transform:'translate(0 -3000)'},make('g',{'clip-path':`url(#airline${n})`},a.g));make('image',pic,a.n);
+a.clips=[make('clipPath',{id:'airline'+n},defs)];make('rect',{x:-600,y:-600,width:2700,height:q.y+600},a.clips[0]);
+a.g=make('g',{},into);a.back=make('g',{},a.g);a.n=make('g',{transform:'translate(0 -3000)'},make('g',{'clip-path':`url(#airline${n})`},a.g));make('image',pic,a.n);
 // With animations turned off it rises gently into view instead of leaping
 if(still.matches){a.n.setAttribute('transform',`translate(${q.x} ${q.y-a.high*.35}) scale(${dir} 1) rotate(-14)`);a.g.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.75},{opacity:0}],{duration:2600,fill:'both'}).onfinish=()=>{gone(a);up=up.filter(b=>b!==a)};up.push(a);return}
-up.push(a);if(!run){last=0;run=requestAnimationFrame(tick)}});
+// A few bubbles where it was clicked, then a shape rising beneath them
+fizz(a,q.x,a.len*.07+3,a.len*.1+6,4+Math.round(a.wash/14));up.push(a);if(!run){last=0;run=requestAnimationFrame(tick)}});
 addEventListener('look',clear)}
 const cd=$('cd'),say=$('say'),float=$('float');
 // Soft surf, made in the browser: it starts with the page, swells on the way to the music section, then fades slowly under the song.
