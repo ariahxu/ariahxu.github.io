@@ -21,7 +21,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(24px,3.4vw,48px);width:fit-content;m
 .hi{margin-top:clamp(44px,12.5vh,150px)}.hi p{margin-top:clamp(22px,3.4vh,36px);font-size:clamp(20px,1.9vw,24px);line-height:1.45;max-width:36ch}
 .bough{position:absolute;top:-1.4vw;right:-1.6vw;width:clamp(300px,46vw,740px);aspect-ratio:1600/1216;pointer-events:none}.hero .blossom{position:absolute;top:0;right:0;width:100%;height:auto;pointer-events:none}
 .mark img{display:block;width:44px;height:44px}
-.whale{position:absolute;right:5%;bottom:calc(var(--crest)*.8);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
+.whale{position:absolute;right:5%;bottom:clamp(36px,3.4vw,60px);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
 /* Clouds fade in with the page and float across the whole sky, right to left */
 #clouds{opacity:.6;animation:arrive 4s ease-out both}@keyframes arrive{from{opacity:0}}.cloud{animation:cloud 130s linear infinite}@keyframes cloud{from{transform:translateX(1460px)}to{transform:translateX(-700px)}}
 /* The ink boat crosses the visible water from right to left, then comes round again */
@@ -29,9 +29,9 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(24px,3.4vw,48px);width:fit-content;m
 .bob{transform-box:fill-box;transform-origin:50% 70%;animation:bob 5.5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-1px) rotate(-.7deg)}to{transform:translateY(1.5px) rotate(.8deg)}}
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-:root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:calc(var(--crest) + clamp(56px,7vw,110px))}#swim{padding-bottom:calc(var(--crest) + clamp(96px,14vw,200px))}
-@keyframes swell{from{translate:-1.4% -3px}to{translate:1.4% 5px}}.wave{animation:swell 11s ease-in-out infinite alternate}
-.wave{position:absolute;left:-2%;top:calc(var(--crest)*-1);width:104%;max-width:none;height:calc(var(--crest)*1.72);object-fit:cover;pointer-events:none}
+section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:clamp(64px,8vw,128px)}#swim{padding-bottom:clamp(170px,23vw,350px)}
+
+
 .in{position:relative}
 #now{padding-block:clamp(56px,7vw,104px) 0}#now h3{line-height:1.1}#music .two p{font-size:clamp(20px,1.9vw,24px)}footer{padding-bottom:clamp(110px,12vw,170px)}
 .sea{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:linear-gradient(#0f6680,#0a5c82 12%,#084a72 32%,#06365c 52%,#042444 72%,#03162a)}
@@ -85,7 +85,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 @keyframes float{from{translate:0 -2.5px}to{translate:0 3px}}
 /* The plain look, which visitors meet first: white, light green and a few pastels. The "Change aesthetic" button switches to the ocean */
 .plain{--ink:#1d3b2d;--foam:#1d3b2d;--soft:#4a6156;--coral:#2f7d57;--line:#d5e8db;--mint:#e4f6e9;--leaf:#bfe8cc;--butter:#fdf3c9;--peach:#ffe2d4;--sky:#dfeefa;background:#fff}.plain body{background:#fff}
-.plain :is(.hero>svg,.bough,.blossom,.water,.ray,.wave,.whale,.zone span,.zone::after){display:none!important}
+.plain :is(.hero>svg,.bough,.blossom,.water,.ray,.whale,.zone span,.zone::after){display:none!important}
 .plain :is(h1,h2,h3,h4,.times strong,.sk){font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
 .plain h1{font-size:clamp(56px,8vw,96px);letter-spacing:-.025em}.plain h2{font-size:28px;line-height:1.15}.plain :is(.box>h3,.box .two h3,#music .two h3){font-size:clamp(27px,2.6vw,33px);line-height:1.15}.plain :is(h4,.box .big,.lanes h3,.times strong){font-size:23px;line-height:1.2}
 .plain .hero{height:auto;min-height:0;background:var(--mint)}.plain nav{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.plain .hi{margin-block:clamp(64px,10vw,150px) 0;padding-bottom:clamp(84px,12vw,180px)}.plain #now .in{border-top:0;padding-top:0}
@@ -110,8 +110,8 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 @media(max-width:600px){.times li{grid-template-columns:1fr auto}.times .meet{grid-column:1/-1;text-align:left;font-size:16px}}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
 @media(max-width:620px){nav{gap:0 10px;justify-content:space-between;width:auto;margin:0 -10px;padding:6px 10px}.now{flex:1 0 calc(100% - 60px);justify-content:flex-end}#now .zone{flex-wrap:wrap;gap:4px 18px}#now h2{flex-basis:100%}}
-@media(max-width:480px){.bough{top:-36px;width:270px;right:-16px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fern,html:not(.plain) button:not(#cd):not([hidden]),.sail,.bob,.drift,.disc,.ray,.wave,#clouds{animation:none}.cloud{animation-play-state:paused}.plate,.cad,.times{transition:none}}
+@media(max-width:480px){.bough{top:-36px;width:270px;right:-16px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:36px}nav a{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fern,html:not(.plain) button:not(#cd):not([hidden]),.sail,.bob,.drift,.disc,.ray,#clouds{animation:none}.cloud{animation-play-state:paused}.plate,.cad,.times{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
@@ -146,8 +146,7 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <article class="box"><div class="two"><div><h3>Driving with ROS 2</h3><p>Jinming Xu and I wrote most of this package, starting from the ros2_control example. It drives a robot on Mecanum wheels by sending commands over CAN bus, and I wrote the CAN code.</p><div class="links"><a href="https://github.com/ariahxu/meccanum_drv_ros2" target="_blank" rel="noopener">See the ROS 2 code</a></div></div>
 <figure class="photo"><img src="art/ros2.webp" width="1100" height="1174" alt="Sitting on the floor, assembling a robot with Mecanum wheels, a red motor board and colored wiring" loading="lazy"><figcaption>Working on a project for ROS 2</figcaption></figure></div></article>
 <article class="box"><h3>Messages over CAN bus</h3><p>I wrote the code that sends messages to my robot over CAN bus, the same kind of network cars use to connect their electronics.</p><div class="links"><a href="https://github.com/ariahxu/sending_our_own_CAN_messages" target="_blank" rel="noopener">See the CAN code</a></div></article></div></section>
-<section id="swim"><img class="wave" src="art/crest-swim.webp" width="2000" height="330" alt="">
-<img class="whale" id="whale" src="art/whale.webp" width="860" height="460" alt="" loading="lazy"><div class="in"><div class="zone"><h2>Swimming</h2><span>200 to 1,000 m</span></div><div class="lanes"><div><a class="plate" href="https://www.instagram.com/troycoltswimdive/" target="_blank" rel="noopener" aria-label="Troy High swim and dive on Instagram"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></a><h3>Troy High School</h3><ul><li>Regular scoring swimmer at swim meets</li><li>Yearly Oakland Counties Qualifier</li><li>Yearly OAA League Meet Finalist</li></ul></div><div><a class="plate" href="https://www.instagram.com/lifetimemichiganswimteam/" target="_blank" rel="noopener" aria-label="Life Time Michigan swim team on Instagram"><img src="life-time-swim.png" width="700" height="335" alt=""></a><h3>Life Time Troy</h3><ul><li>Club swimmer in the Gold group</li><li>Yearly Regional Qualifier</li></ul></div></div>
+<section id="swim"><img class="whale" id="whale" src="art/whale.webp" width="860" height="460" alt="" loading="lazy"><div class="in"><div class="zone"><h2>Swimming</h2><span>200 to 1,000 m</span></div><div class="lanes"><div><a class="plate" href="https://www.instagram.com/troycoltswimdive/" target="_blank" rel="noopener" aria-label="Troy High swim and dive on Instagram"><img class="seal" src="troy-high.png" width="447" height="447" alt=""></a><h3>Troy High School</h3><ul><li>Regular scoring swimmer at swim meets</li><li>Yearly Oakland Counties Qualifier</li><li>Yearly OAA League Meet Finalist</li></ul></div><div><a class="plate" href="https://www.instagram.com/lifetimemichiganswimteam/" target="_blank" rel="noopener" aria-label="Life Time Michigan swim team on Instagram"><img src="life-time-swim.png" width="700" height="335" alt=""></a><h3>Life Time Troy</h3><ul><li>Club swimmer in the Gold group</li><li>Yearly Regional Qualifier</li></ul></div></div>
 <a class="times" href="https://www.swimcloud.com/swimmer/1835180/times/" target="_blank" rel="noopener"><span class="head"><strong>My best times</strong><span>Short course yards</span></span>
 <ul><li><span>100 Free</span><b>1:01.19</b><span class="meet">Troy vs Berkley, Oct 2026</span></li>
 <li><span>100 Back</span><b>1:04.28</b><span class="meet">OAA Red League Meet, Nov 2026</span></li>
@@ -155,16 +154,14 @@ html:not(.plain) #moods [aria-pressed=true]:not([hidden]){color:var(--ink);backg
 <li><span>100 Fly</span><b>1:14.18</b><span class="meet">Troy vs Berkley, Sep 2025</span></li>
 <li><span>200 IM</span><b>2:28.05</b><span class="meet">OAA Red League Meet, Nov 2026</span></li>
 </ul><span class="more">See all my times on SwimCloud</span></a></div></section>
-<section id="music"><img class="wave" src="art/crest-music.webp" width="2000" height="330" alt=""><div class="in"><div class="zone"><h2>Music</h2><span>1,000 to 4,000 m</span></div><div class="two"><div><p>R&amp;B is the music I love most, with plenty of K-pop in the mix. Now and then I drift into other genres, and I’m always open to hearing something new.</p>
+<section id="music"><div class="in"><div class="zone"><h2>Music</h2><span>1,000 to 4,000 m</span></div><div class="two"><div><p>R&amp;B is the music I love most, with plenty of K-pop in the mix. Now and then I drift into other genres, and I’m always open to hearing something new.</p>
 <h3 id="mood-title">Pick a mood</h3><div class="moods" id="moods" role="group" aria-labelledby="mood-title"><button data-mood="" aria-pressed="true">Anything</button><button data-mood="H" aria-pressed="false">Hype</button><button data-mood="C" aria-pressed="false">Chill</button><button data-mood="L" aria-pressed="false">Late night</button></div>
 <h3>Suggest a song</h3><form class="suggest" action="https://docs.google.com/forms/d/e/1FAIpQLSf__15YBZggDt9t7nnqCIDATeiHwwAgrd8ObMBaf7G_gZfjjA/viewform" target="_blank" rel="noopener"><input type="hidden" name="usp" value="pp_url"><label>Song<input name="entry.1315637215" required maxlength="120" autocomplete="off"></label><label>Artist<input name="entry.723577720" required maxlength="120" autocomplete="off"></label><button>Suggest it</button></form><p class="note">Opens a short Google Form with your answers filled in. Press Submit there to send it.</p></div>
 <div><div class="deck"><button id="cd" aria-label="Play music" aria-pressed="false"><span class="disc"></span></button><div><div id="player"></div></div></div>
 <div class="say"><span id="say" role="status">Tap the CD for a song from my playlist</span><button id="next">Next song</button></div></div></div></div></section>
-<section id="skills"><img class="wave" src="art/crest-skills.webp" width="2000" height="330" alt="">
-<div class="in"><div class="zone"><h2>Skills</h2><span>4,000 to 6,000 m</span></div><ul class="sk"><li>CAD</li><li>Robotics</li><li>Python</li><li>ROS</li><li>Google Earth Engine</li></ul></div></section>
+<section id="skills"><div class="in"><div class="zone"><h2>Skills</h2><span>4,000 to 6,000 m</span></div><ul class="sk"><li>CAD</li><li>Robotics</li><li>Python</li><li>ROS</li><li>Google Earth Engine</li></ul></div></section>
 </main>
-<footer id="contact"><img class="wave" src="art/crest-contact.webp" width="2000" height="330" alt="">
-<div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div></footer></div>
+<footer id="contact"><div class="in"><div class="zone"><h2>Contact</h2><span>6,000 to 11,000 m</span></div><div class="links"><a href="https://www.linkedin.com/in/aria-xu-753972425/" target="_blank" rel="noopener">Aria Xu on LinkedIn</a><a href="https://github.com/ariahxu" target="_blank" rel="noopener">ariahxu on GitHub</a></div></div></footer></div>
 <div class="corner"><button id="float">Play sounds</button><button id="look" aria-pressed="false">Change aesthetic</button></div>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,plain=()=>root.classList.contains('plain');
@@ -278,6 +275,21 @@ const starts=[41,44.5,75.8,33.4,23.6,40.6,41.2,40.6,34.2,35,37.5,74.6,65.1,44,45
 // Each song's mood, in the same order: H hype, C chill, L late night
 const moods='CLLLCCHLCLLCCCLLHCCCHCHHHLCLLCHLLHCHCHLH',moodOf={};let mood='';
 const songs='7e2t41hCiR0sV4Lgv555v3 5Ld10bYh99Vb85kJnSGoSU 0eFMbKCRw8KByXyWBw8WO7 6Wobsw9uZ0D0xkfOjxXSq9 7GDgpad2BQVuDUzaxHFakc 3d3ELsqKlQ7WA0a10Isu3l 0aZG8KWrpRnsGL0loUkfSj 3gYWGRS64XrGSrjD3vvtga 1dAKL41zeVDP8PiLJDsRQv 2GquhrcHbl2zOnF5javAFp 0kPhwAgoX0tB2lIO3zmRik 3gmn76fCtpDazGMnN0QMHX 7AMGgAPFczs3wJgMqu6Eqi 5Mysty4YeFTdu2Xm7O2yHM 60VaORSJ5x1D4ZPSc0g2En 4QqROKO0RtV5CvxE7g90uw 6kKC35sKUh2FUx4M0qAL44 6pp6xf9zS55GD4nr318XUH 3entdIWiOuQfcXIkJEABsV 4MagTPnkPiDuIa4P8GtW1b 6T17ZI0glfM2IGLdUwtnLK 6wBpO4Xc4YgShnENGSFA1M 6tuTpe37ljVcrJeZAAKBE1 3Vr3zh0r7ALn8VLqCiRR10 6nICBdDevG4NZysIqDFPEa 4WFfPxJv1KRekG6mxn837K 7Ji60z4V0d0IUbuZMkpjJa 37xebnhvUyM8VyyDDeo65d 6HjYE79OOCGEhkIRfXLqrz 3G7MgLuWLzUJQflWOCDZit 1vvoCAUWVRBjCarEvB6Khd 1ZPeaPDjQOOC8hw1mNjyjF 1bvENXZkfwczh5twv5wVYQ 02HyFYmpzt02VJ8k0CqxKj 6bHo2Z2WrmB03XFMbr5E9m 0NqmROY1BA3g9A7ZqF8D6O 2NtidJuimmXzUsExfMYcvk 21LtZQQMQYwVIxc9O9Ygq8 4Aw8n6r2vuU0KUo1a2nftp 5q288Nbf39kqh2HtI2H2op'.split(' ').map((v,i)=>{const u='spotify:track:'+v;cue[u]=starts[i]-.5;moodOf[u]=moods[i];return[Math.random(),u]}).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+// Everything floats a little: as the page scrolls down the content drifts down behind it, scrolling up lets it drift up, and it settles softly once the scrolling stops.
+// Pieces drift by slightly different amounts, and pictures inside a piece a touch more
+{const REACH=38,calmer=still,parts=[];
+for(const [q,k] of [['.hi>*',.8],['.zone',.75],['.box',1],['.lanes>div',.9],['.times',1.05],['#music .two>div',1],['.sk',.9],['footer .links',1],['.box .photo,#bot,.chart',.3],['.facts div',.2]])document.querySelectorAll(q).forEach((n,i)=>parts.push({n,k:k*(q==='.facts div'?1+i%3*.22:1),lag:i%3,near:false,set:false}));
+const seen=new IntersectionObserver(es=>{for(const e of es){const p=parts.find(p=>p.n===e.target);p.near=e.isIntersecting}},{rootMargin:'15% 0px'});for(const p of parts)seen.observe(p.n);
+const off=[0,0,0];let was=scrollY,last=0,run=0,push=0;
+const clear=()=>{for(const p of parts)if(p.set){p.n.style.translate='';p.set=false}};
+const step=t=>{run=0;const dt=Math.min(50,last?t-last:16);last=t;const d=scrollY-was;was=scrollY;
+// A jump, such as switching looks, is not a scroll
+const v=Math.abs(d)>innerHeight*.9?0:d/dt;push+=(Math.tanh(v*.55)*REACH-push)*(1-Math.exp(-dt/90));let rest=Math.abs(push)<.05;
+off.forEach((o,i)=>{off[i]=o+(push-o)*(1-Math.exp(-dt/(170+i*55)));if(Math.abs(off[i])>.08)rest=false});
+if(rest||calmer.matches){off.fill(0);push=0;last=0;clear();return}
+for(const p of parts)if(p.near){p.n.style.translate=`0 ${(off[p.lag]*p.k).toFixed(2)}px`;p.set=true}else if(p.set){p.n.style.translate='';p.set=false}
+run=requestAnimationFrame(step)};
+addEventListener('scroll',()=>{if(calmer.matches){was=scrollY;return}if(!run)run=requestAnimationFrame(step)},{passive:true})}
 const cd=$('cd'),say=$('say'),float=$('float');
 // Soft surf, made in the browser: it starts with the page, swells on the way to the music section, then fades slowly under the song.
 // Spotify’s embed has no volume control, so this crossfade is what eases the song in.
