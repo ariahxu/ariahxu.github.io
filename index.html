@@ -24,6 +24,9 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(24px,3.4vw,48px);width:fit-content;m
 .whale{position:absolute;right:5%;bottom:calc(var(--crest)*.8);width:clamp(210px,32vw,430px);height:auto;pointer-events:none}
 /* Clouds fade in with the page and float across the whole sky, right to left */
 #clouds{opacity:.6;animation:arrive 4s ease-out both}@keyframes arrive{from{opacity:0}}.cloud{animation:cloud 130s linear infinite}@keyframes cloud{from{transform:translateX(1460px)}to{transform:translateX(-700px)}}
+/* The ink boat crosses the visible water from right to left, then comes round again */
+.sail{transform:translateX(var(--rest,1046px));animation:sail var(--trip,90s) linear var(--begin,-20s) infinite}@keyframes sail{from{transform:translateX(var(--from,1550px))}to{transform:translateX(var(--to,-110px))}}
+.bob{transform-box:fill-box;transform-origin:50% 70%;animation:bob 5.5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-1px) rotate(-.7deg)}to{transform:translateY(1.5px) rotate(.8deg)}}
 .drift{animation:drift 16s ease-in-out infinite alternate}.drift.b{animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
 :root{--crest:clamp(84px,12vw,240px)}section,footer{position:relative;padding-block:clamp(36px,5vw,72px)}section{padding-bottom:calc(var(--crest) + clamp(56px,7vw,110px))}#swim{padding-bottom:calc(var(--crest) + clamp(96px,14vw,200px))}
@@ -88,7 +91,7 @@ footer .links a{font-size:21px}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}#cd{justify-self:center}}
 @media(max-width:620px){nav{gap:0 10px;justify-content:space-between;width:auto;margin:0 -10px;padding:6px 10px}.now{flex:1 0 calc(100% - 60px);justify-content:flex-end}#now .zone{flex-wrap:wrap;gap:4px 18px}#now h2{flex-basis:100%}}
 @media(max-width:480px){.bough{top:-36px;width:270px;right:-16px}.mt{transform:scale(.66);transform-origin:1440px 530px}.hi{margin-top:36px}.whale{right:-6px;width:180px;bottom:calc(var(--crest)*.9)}nav a{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drift,.disc,.ray,.wave,#clouds{animation:none}.cloud{animation-play-state:paused}.plate,.cad,.times{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sail,.bob,.drift,.disc,.ray,.wave,#clouds{animation:none}.cloud{animation-play-state:paused}.plate,.cad,.times{transition:none}}
 </style></head><body>
 <header class="hero" id="top"><svg viewBox="0 -90 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5e5e4"/><stop offset=".56" stop-color="#fbe5db"/></linearGradient>
@@ -97,7 +100,7 @@ footer .links a{font-size:21px}
 </defs>
 <rect y="-90" width="1440" height="1000" fill="url(#sky)"/><rect id="sunset" y="-90" width="1440" height="1000" fill="url(#dusk)" opacity="0"/><g id="sun"><image href="art/sun.webp" x="955" y="112" width="430" height="430"/></g><g id="clouds"><image class="cloud" href="art/cloud-1.webp" y="10" width="620" height="198" style="animation-duration:125s;animation-delay:-21s"/><image class="cloud" href="art/cloud-2.webp" y="125" width="560" height="179" style="animation-duration:150s;animation-delay:-84s"/><image class="cloud" href="art/cloud-3.webp" y="185" width="430" height="138" style="animation-duration:135s;animation-delay:-40s"/></g>
 <g data-k="-.12"><image class="mt" href="art/peaks-far.webp" y="156" width="1440" height="374.400"/></g><g data-k="-.05"><image class="mt" href="art/peaks-near.webp" y="158" width="1440" height="374.400"/></g>
-<rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="boat" id="boat" transform="translate(1046 584)"><image href="art/boat.webp" x="-60" y="-48" width="124" height="84"/></g></g>
+<rect y="600" width="1440" height="900" fill="#3a8fa5"/><image href="art/sea.webp" y="530" width="1440" height="247.500"/><rect id="shine" y="530" width="1440" height="190" fill="url(#gleam)" opacity="0"/><g data-k=".05"><g class="sail" id="sail"><g id="boat" transform="translate(0 584)"><image class="bob" href="art/sampan.webp" x="-112" y="-50" width="212" height="84"/></g></g></g>
 <g data-k=".12"><g class="drift"><rect x="-120" y="910" width="1680" height="900" fill="#0f6680"/><image href="art/wave-3.webp" x="-120" y="613" width="1680" height="300"/></g></g></svg>
 <div class="bough"><img class="blossom" src="art/blossom.webp" width="1600" height="1216" alt=""></div><div class="in"><nav aria-label="Main"><a class="mark" href="#top"><img src="logo.svg" width="64" height="64" alt="Aria Xu, back to top"></a><a class="now" href="#now">Current project</a><a href="#robot">Robot</a><a href="#swim">Swimming</a><a href="#music">Music</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hi"><h1>Aria Xu</h1><p>I’m a student at Troy High School. I led Troy Rex to make a compact four-motor robot, and I swim for Troy High and Lifetime Swim.</p></div></div></header>
@@ -153,8 +156,9 @@ $('wheels').innerHTML=[[46,74,1],[412,74,-1],[46,268,-1],[412,268,1]].map(([x,y,
 // Scrolling lifts the scene in layers and drives the robot upward
 const layers=[...document.querySelectorAll('[data-k]')],rolls=[...document.querySelectorAll('.roll')],bot=$('bot'),drifters=[...document.querySelectorAll('.deck,.say')],whale=$('whale'),still=matchMedia('(prefers-reduced-motion:reduce)');
 let queued=false;
-// Narrow screens only show the right part of the scene, so the boat moves over to stay in view
-const place=()=>{const w=innerWidth,z=Math.max(w/1440,$('top').clientHeight/900);$('boat').setAttribute('transform',`translate(${Math.max(1046,1440-w/z*.32).toFixed(1)} 584)`)};
+// Narrow screens only show the right part of the scene, so the boat's trip runs from edge to edge of what is visible, always at the same easy pace
+const place=()=>{const w=innerWidth,z=Math.max(w/1440,$('top').clientHeight/900),k=w<=480?.72:1,from=1440+112*k,to=1440-w/z-102*k,rest=1440-w/z*.3,pace=18,g=$('sail').style;$('boat').setAttribute('transform',`translate(0 584) scale(${k})`);
+for(const [n,v] of [['--from',from+'px'],['--to',to+'px'],['--rest',rest+'px'],['--trip',(from-to)/pace+'s'],['--begin',(rest-from)/pace+'s']])g.setProperty(n,v)};
 place();for(const n of ['resize','look'])addEventListener(n,place,{passive:true});
 const move=()=>{queued=false;const on=!still.matches&&!plain(),y=on?Math.max(0,scrollY):0,vh=innerHeight;
 // The sun starts high and sets into the sea over the first part of the scroll, then rises again on the way back up
