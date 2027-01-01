@@ -71,7 +71,7 @@ button{font:500 17px "Alegreya Sans",system-ui,sans-serif;color:inherit;backgrou
 .say{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;font-size:17px;color:var(--soft)}#next{min-height:44px;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 footer .links a{font-size:21px}
 /* The ocean floor at the very bottom: a watercolor reef whose corals and weeds sway, and a dumbo octopus. Its animations only run while it is on screen */
-.floor{position:absolute;left:0;bottom:0;width:100%;height:clamp(220px,23vw,350px);pointer-events:none}html:not(.plain) footer{padding-bottom:clamp(250px,25vw,390px)}.plain .deep{display:none}
+.floor{position:absolute;left:0;bottom:0;width:100%;height:clamp(220px,23vw,350px);-webkit-tap-highlight-color:transparent}html:not(.plain) footer{padding-bottom:clamp(250px,25vw,390px)}.plain .deep{display:none}
 .floor *{transform-box:fill-box}.floor:not(.seen) *{animation-play-state:paused!important}
 .floor .snow circle{fill:#d9f6fa;opacity:0;animation:snow var(--d) linear var(--t) infinite}@keyframes snow{15%{opacity:.55}85%{opacity:.4}to{transform:translateY(170px);opacity:0}}
 .floor .sw{animation:csway var(--d) ease-in-out var(--t) infinite alternate}@keyframes csway{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(var(--a))}}
@@ -631,6 +631,23 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()}).observe(im
 cv.addEventListener('webglcontextlost',()=>{seen=false;cv.remove();im.style.visibility=''})};
 if(gl)im.decode().then(()=>plain()?addEventListener('look',start,{once:true}):start()).catch(()=>{})}
 
+// Click a coral or seaweed on the reef: it gives a little shake and a soft underwater rustle. Bigger plants sound deeper, and the sound comes from the plant's side. Quiet when sounds are muted
+{const f=$('floor'),plants=[...f.querySelectorAll('.sw')],maps=new Map(),calm=matchMedia('(prefers-reduced-motion: reduce)');
+// Only painted parts count, not the empty water around each picture
+const load=im=>{let m=maps.get(im);if(m)return m;m={};maps.set(im,m);const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);m.d=x.getImageData(0,0,c.width,c.height).data;m.w=c.width;m.h=c.height}catch{m.box=true}};i.src=im.getAttribute('href');return m};
+const hit=(cx,cy)=>{const q=f.createSVGPoint();q.x=cx;q.y=cy;const M=f.getScreenCTM();if(!M)return null;const p=q.matrixTransform(M.inverse());
+for(let k=plants.length-1;k>=0;k--){const im=plants[k],X=+im.getAttribute('x'),Y=+im.getAttribute('y'),W=+im.getAttribute('width'),H=+im.getAttribute('height'),u=(p.x-X)/W,v=(p.y-Y)/H;if(u<0||u>=1||v<0||v>=1)continue;
+const m=load(im);if(m.box)return im;if(m.d&&m.d[(Math.floor(v*m.h)*m.w+Math.floor(u*m.w))*4+3]>60)return im}return null};
+const rustle=(size,side)=>{if(hush||document.hidden||!audio())return;const t=ac.currentTime+.01,sr=ac.sampleRate,len=.42+.2*size,b=ac.createBuffer(1,Math.ceil(sr*len),sr),d=b.getChannelData(0);
+for(let i=0;i<d.length;i++){const u=i/d.length;d[i]=(Math.random()*2-1)*.2*Math.min(1,u*8)*(1-u)**1.5}
+const n=26+Math.floor(Math.random()*16);for(let j=0;j<n;j++){const at=Math.floor(d.length*.85*Math.random()**1.7),L=Math.floor(sr*(.003+Math.random()*.011)),a=.35+Math.random()*.65;for(let i=0;i<L&&at+i<d.length;i++)d[at+i]+=(Math.random()*2-1)*a*(1-i/L)**2}
+const src=ac.createBufferSource(),bp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain(),pan=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();if(pan.pan)pan.pan.value=side;
+src.buffer=b;bp.type='bandpass';bp.frequency.value=(2000-800*size)*(.85+Math.random()*.3);bp.Q.value=.75;lp.type='lowpass';lp.frequency.value=3400;g.gain.setValueAtTime(.26,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+src.connect(bp).connect(lp).connect(g).connect(pan).connect(ac.destination);src.start(t)};
+const ruffle=im=>{if(calm.matches||!im.animate)return;const k=Math.min(7,(parseFloat(im.style.getPropertyValue('--a'))||2)*1.8+2.5);im.animate([0,1,-.75,.5,-.28,.1,0].map(v=>({rotate:(v*k).toFixed(2)+'deg'})),{duration:950,easing:'ease-out'})};
+let primed=0;const prime=()=>{if(!primed){primed=1;plants.forEach(load)}};
+f.addEventListener('pointerenter',prime);f.addEventListener('pointermove',e=>{prime();f.style.cursor=hit(e.clientX,e.clientY)?'pointer':''});
+f.addEventListener('click',e=>{prime();const im=hit(e.clientX,e.clientY);if(!im)return;ruffle(im);const x=+im.getAttribute('x')+im.getAttribute('width')/2;rustle(Math.min(1,im.getAttribute('height')/190),Math.max(-.7,Math.min(.7,(x-720)/720*.8)))})}
 // The ocean floor only animates while it can be seen. // The dumbo octopus wanders over the reef in slow swimming strokes, dipping behind the front corals now and then
 {const f=$('floor'),oc=f.querySelector('.octo'),calm=matchMedia('(prefers-reduced-motion: reduce)');let run=0,t0=0,px=null,py=0,tilt=0;
 const spot=t=>{const r=f.getBoundingClientRect(),k=Math.max(r.width/1440,r.height/300),half=Math.min(720,r.width/k/2)-60;
